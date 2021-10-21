@@ -1,3 +1,6 @@
 {
-    "helloWorld": "¡Hola Mundo!"
+    "login": "Login",
+    "email": "Email",
+    "password": "Password",
+    "forgotPassword": "Forgot the password?"
 }

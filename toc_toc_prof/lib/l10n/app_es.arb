@@ -1,6 +1,18 @@
 {
-    "helloWorld": "Hello World!",
-    "@helloWorld": {
-      "description": "The conventional newborn programmer greeting"
-    }
+    "login": "Ingresar",
+    "@login": {
+      "description": "Ingresar a la app"
+    },
+    "email": "Correo electrónico",
+    "@email":{
+          "description":"correo electronico del usuario"
+    },
+    "password": "Contraseña",
+    "@password":{
+          "description":"contraseña del usuario"
+    },
+    "forgotPassword": "¿Olvidaste tu contraseña?",
+    "@forgotPassword":{
+          "description":"El usuario olvido su contraseña"
+         }
 }

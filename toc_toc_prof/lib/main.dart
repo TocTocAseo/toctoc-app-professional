@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:toc_toc_prof/src/widgets/home_page.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:toc_toc_prof/src/widgets/login.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 void main() {
   runApp(const MyApp());
@@ -15,6 +16,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'Flutter professional',
       localizationsDelegates: [
+        AppLocalizations.delegate,
         GlobalMaterialLocalizations.delegate,
         GlobalWidgetsLocalizations.delegate,
         GlobalCupertinoLocalizations.delegate,
@@ -23,7 +25,7 @@ class MyApp extends StatelessWidget {
         Locale('en', ''), // English, no country code
         Locale('es', ''), // Spanish, no country code
       ],
-      home: HomePage(),
+      home: Login(),
     );
   }
 }
