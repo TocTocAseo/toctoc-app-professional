@@ -42,7 +42,7 @@ class Login extends StatelessWidget {
                               AppLocalizations.of(context)!.login,
                               style: TextStyle(
                                   color: CustomColors.white,
-                                  fontFamily: "DosisSemiBold",
+                                  fontFamily: "Dosis-SemiBold",
                                   fontSize: 30),
                             ),
                           ],
@@ -58,22 +58,24 @@ class Login extends StatelessWidget {
                             color: CustomColors.white,
                             boxShadow: [
                               BoxShadow(
-                                  color: CustomColors.white_800, spreadRadius: 0.2)
+                                  color: CustomColors.white_800.withOpacity(0.5), spreadRadius: 0.1,
+                                blurRadius: 7,
+                                offset: Offset(0,1),)
                             ]),
                         margin: EdgeInsets.symmetric(horizontal: 30),
                         child: Column(
                           children: [
-                            SizedBox(height: 20),
+                            SizedBox(height: 40),
                             //Email
                             Row(
                               mainAxisAlignment: MainAxisAlignment.start,
                               children: [
-                                SizedBox(width: 10),
-                                SizedBox(width: 5),
+                                SizedBox(width: 20),
                                 Text(
                                   AppLocalizations.of(context)!.email,
                                   style:
-                                  TextStyle(color: CustomColors.dark_blue_300),
+                                  TextStyle(color: CustomColors.dark_blue_300,
+                                  fontFamily: "Dosis-Book"),
                                 )
                               ],
                             ),
@@ -82,15 +84,21 @@ class Login extends StatelessWidget {
                               padding: EdgeInsets.all(16),
                               child: TextField(
                                 decoration: InputDecoration(
-                                  enabledBorder: OutlineInputBorder(
-                                      borderSide: BorderSide(color: CustomColors.gray)
+                                  filled: true,
+                                  fillColor: CustomColors.white_100.withOpacity(0.585),
+                                  enabledBorder: const OutlineInputBorder(
+                                      borderSide: BorderSide(color: CustomColors.white_900)
                                   ),
                                   focusedBorder: OutlineInputBorder(
                                       borderSide: BorderSide(color: CustomColors.dark_blue_300)
                                   ),
                                   prefixIcon: Image.asset('assets/imgs/ic_email.png'),
                                   hintText: AppLocalizations.of(context)!.email,
+                                  hintStyle: TextStyle(
+                                      color: CustomColors.gray.withOpacity(0.65)
+                                  ),
                                 ),
+
                               ),
                             ),
                             SizedBox(height: 10),
@@ -103,7 +111,7 @@ class Login extends StatelessWidget {
                                 Text(
                                   AppLocalizations.of(context)!.password,
                                   style:
-                                  TextStyle(color: CustomColors.dark_blue_300),
+                                  TextStyle(color: CustomColors.dark_blue_300, fontFamily: "Dosis-Book"),
                                 )
                               ],
                             ),
@@ -113,35 +121,61 @@ class Login extends StatelessWidget {
                                 obscureText: true,
                                 decoration: InputDecoration(
                                   filled: true,
-                                  fillColor: CustomColors.white_100,
+                                  fillColor: CustomColors.white_100.withOpacity(0.585),
                                   enabledBorder: OutlineInputBorder(
-                                      borderSide: BorderSide(color: CustomColors.gray)
+                                      borderSide: BorderSide(color: CustomColors.white_900)
                                   ),
                                   focusedBorder: OutlineInputBorder(
                                     borderSide: BorderSide(color: CustomColors.dark_blue_300)
                                   ),
                                   prefixIcon: Image.asset('assets/imgs/ic_lock.png'),
-                                  suffixIcon: Icon(Icons.visibility_off, color: CustomColors.gray,),
+                                  suffixIcon: Icon(Icons.visibility_off, color: CustomColors.gray.withOpacity(0.65),),
                                   hintText: AppLocalizations.of(context)!.password,
                                   hintStyle: TextStyle(
-                                      color: CustomColors.gray
+                                      color: CustomColors.gray.withOpacity(0.65)
                                   ),
                                 ),
                               ),
                             ),
                             SizedBox(height: 10),
-                            Text(AppLocalizations.of(context)!.forgotPassword),
+                            Text(AppLocalizations.of(context)!.forgotPassword,
+                            style: TextStyle(
+                              decoration: TextDecoration.underline,
+                                fontFamily: "Dosis-Medium",
+                              fontSize: 15
+                            ),),
+                            SizedBox(height: 10),
                             Container(
                               padding: EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                              child: ElevatedButton(
-                                onPressed: () {  },
-                                child: Text(AppLocalizations.of(context)!.login, style: TextStyle(
-                                  fontSize: 15
-                                ),),
+                              child: Container(
+                                decoration: BoxDecoration(
+                                  boxShadow: <BoxShadow>[
+                                    BoxShadow(
+                                      color: CustomColors.shadow_blue,
+                                      spreadRadius: 0.1,
+                                      blurRadius: 7,
+                                      offset: Offset(0,2),
+                                    ),
+                                  ],
+                                ),
+                                child: ElevatedButton(
 
+                                  style: ButtonStyle(
+                                    backgroundColor: MaterialStateProperty.all<Color>(CustomColors.dark_blue_300)
+                                  ),
+                                  onPressed: () {  },
+                                  child: Padding(
+                                    padding: EdgeInsets.symmetric(horizontal: 40, vertical: 10),
+                                    child: Text(AppLocalizations.of(context)!.login, style: TextStyle(
+                                      fontSize: 19, color: CustomColors.white,
+                                      fontFamily: "Dosis-Medium"
+                                    ),),
+                                  ),
+
+                                ),
                               ),
-                            )
-                            //Input email
+                            ),
+                            SizedBox(height: 10),
                           ],
                         ),
                       ),

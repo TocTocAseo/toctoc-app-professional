@@ -80,9 +80,15 @@ flutter:
   # list giving the asset and other descriptors for the font. For
   # example:
   fonts:
-    - family: Dosis
+    - family: Dosis-SemiBold
       fonts:
-        - asset: fonts/Dosis-semiBold.ttf
+        - asset: fonts/Dosis-SemiBold.ttf
+    - family: Dosis-Medium
+      fonts:
+        - asset: fonts/Dosis-Medium.ttf
+    - family: Dosis-Book
+      fonts:
+        - asset: fonts/Dosis-Book.ttf
   #       - asset: fonts/Schyler-Italic.ttf
   #         style: italic
   #   - family: Trajan Pro
