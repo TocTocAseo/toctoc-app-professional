@@ -3,9 +3,15 @@ import 'package:flutter/material.dart';
 import 'package:toc_toc_prof/src/utils/colors.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
-class Login extends StatelessWidget {
+class Login extends StatefulWidget {
   const Login({Key? key}) : super(key: key);
 
+  @override
+  State<Login> createState() => _LoginState();
+}
+
+class _LoginState extends State<Login>{
+bool _isObscure = true;
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -118,7 +124,7 @@ class Login extends StatelessWidget {
                             Container(
                               padding: EdgeInsets.all(16),
                               child: TextField(
-                                obscureText: true,
+                                obscureText: _isObscure,
                                 decoration: InputDecoration(
                                   filled: true,
                                   fillColor: CustomColors.white_100.withOpacity(0.585),
@@ -129,7 +135,14 @@ class Login extends StatelessWidget {
                                     borderSide: BorderSide(color: CustomColors.dark_blue_300)
                                   ),
                                   prefixIcon: Image.asset('assets/imgs/ic_lock.png'),
-                                  suffixIcon: Icon(Icons.visibility_off, color: CustomColors.gray.withOpacity(0.65),),
+                                  suffixIcon: IconButton(
+                                    icon: Icon( _isObscure ? Icons.visibility : Icons.visibility_off),
+                                    onPressed: (){
+                                      setState(() {
+                                        _isObscure = !_isObscure;
+                                      });
+                                    },
+                                  ),
                                   hintText: AppLocalizations.of(context)!.password,
                                   hintStyle: TextStyle(
                                       color: CustomColors.gray.withOpacity(0.65)
