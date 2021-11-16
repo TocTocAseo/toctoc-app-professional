@@ -2,5 +2,8 @@
     "login": "Login",
     "email": "Email",
     "password": "Password",
-    "forgotPassword": "Forgot the password?"
+    "forgotPassword": "Forgot the password?",
+    "welcome":"Welcome!",
+    "invitation":"We invite you to be part of our toc toc family",
+    "start":"Start"
 }

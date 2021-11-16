@@ -10,4 +10,5 @@ class CustomColors {
   static const gray=                      Color(0xFF767676);
   static const dark_blue_300 =            Color(0xFF111B38);
   static const shadow_blue=               Color(0xFFC3C5D4);
+  static const light_blue=                Color(0xFF1BABCB);
 }

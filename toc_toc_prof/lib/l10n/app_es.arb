@@ -14,5 +14,17 @@
     "forgotPassword": "¿Olvidaste tu contraseña?",
     "@forgotPassword":{
           "description":"El usuario olvido su contraseña"
-         }
+         },
+    "welcome": "¡Bienvenido!",
+     "@welcome":{
+           "description":"Bienvenido"
+          },
+    "invitation": "Te invitamos a hacer parte de nuestra familia toc toc",
+       "@invitation":{
+             "description":"Te invitamos a hacer parte de nuestra familia toc toc"
+            },
+    "start": "Iniciar",
+           "@start":{
+                 "description":"Iniciar"
+                }
 }
