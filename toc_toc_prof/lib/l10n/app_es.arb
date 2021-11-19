@@ -26,5 +26,17 @@
     "start": "Iniciar",
            "@start":{
                  "description":"Iniciar"
+                },
+    "recoverPassword": "Recupera tu contraseña",
+           "@recoverPassword":{
+                 "description":"Recupera tu contraseña"
+                },
+    "pleaseEmail": "Por favor ingresa tu correo electrónico",
+           "@pleaseEmail":{
+                 "description":"Por favor ingresa tu correo electrónico"
+                },
+    "send": "Enviar",
+           "@send":{
+                 "description":"Enviar"
                 }
 }
