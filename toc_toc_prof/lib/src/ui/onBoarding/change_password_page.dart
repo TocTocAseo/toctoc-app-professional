@@ -1,15 +1,20 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:toc_toc_prof/src/Services/provider_on_boarding.dart';
 import 'package:toc_toc_prof/src/ui/onBoarding/login.dart';
-import 'package:toc_toc_prof/src/ui/onBoarding/validate_code_page.dart';
+import 'package:toc_toc_prof/src/ui/widgets/loading_progress.dart';
+
 import 'package:toc_toc_prof/src/ui/widgets/widgets_generic.dart';
 import 'package:toc_toc_prof/src/utils/colors.dart';
 import 'package:toc_toc_prof/src/utils/fonts.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:toc_toc_prof/src/utils/functions_utils.dart';
 import 'package:toc_toc_prof/src/utils/strings.dart';
 
 class ChangePasswordPage extends StatefulWidget {
-  const ChangePasswordPage({Key? key}) : super(key: key);
+  final String email;
+  const ChangePasswordPage({Key? key, required this.email}) : super(key: key);
 
   @override
   State<ChangePasswordPage> createState() => _ChangePasswordPageState();
@@ -18,6 +23,8 @@ class ChangePasswordPage extends StatefulWidget {
 class _ChangePasswordPageState extends State<ChangePasswordPage> {
   final _controllerPassword = TextEditingController();
   final _controllerPasswordRepeat = TextEditingController();
+  String msgError = '';
+  final providerOnBoarding = Get.find<ProviderOnBoarding>();
 
   @override
   Widget build(BuildContext context) {
@@ -40,7 +47,6 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
                 ),
               ],
             ),
-
             SingleChildScrollView(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
@@ -114,14 +120,14 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
                             margin: const EdgeInsets.symmetric(
                                 horizontal: 16, vertical: 8),
                             height: 50,
-                            child: inputTexFieldPwd(_controllerPassword, false, (){}, Strings.hintPwd),
+                            child: inputTexFieldPwd(_controllerPasswordRepeat, false, (){}, Strings.hintPwd),
                           ),
                           const SizedBox(height: 20),
                           Container(
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 10, vertical: 5),
                             child: buttonCustom(
-                                    ()=>pushReplaceAllPageCustom(const Login()),
+                                    ()=>callChangePWD(),
                                 Strings.accept,
                                 CustomColors.dark_blue_300),
                           ),
@@ -134,9 +140,51 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
               ),
             ),
             aapBarOnlyBack(context),
+            Obx(()=> Visibility(
+                visible: providerOnBoarding.isLoading.value,
+                child: const LoadingProgress()))
           ],
         ),
       ),
     );
   }
+
+  void callChangePWD(){
+    if(validateFields()){
+     actionChangePassword();
+    }else{
+      showSnackBar(msgError);
+    }
+  }
+
+  bool validateFields(){
+    if(_controllerPassword.text.isEmpty){
+      msgError = Strings.emptyPwdNew;
+      return false;
+    }else if(_controllerPasswordRepeat.text.isEmpty){
+      msgError = Strings.emptyPwdRepeat;
+      return false;
+    }else if(_controllerPasswordRepeat.text != _controllerPassword.text){
+      msgError = Strings.incorrectPwd;
+      return false;
+    }
+    return true;
+  }
+
+  void actionChangePassword() {
+    checkConnection().then((value) async {
+      if (value) {
+        Future callOnBoarding = providerOnBoarding.changePassword(widget.email, _controllerPassword.text);
+        await callOnBoarding.then((response) {
+          showSnackBar(response);
+          pushReplaceAllPageCustom(const Login());
+          }, onError: (error) {
+          showSnackBar(error);
+        });
+      } else {
+        showSnackBar(Strings.errorInternet);
+      }
+    });
+  }
+
 }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:toc_toc_prof/src/models/order.dart';
 import 'package:toc_toc_prof/src/ui/widgets/widgets_generic.dart';
 import 'package:toc_toc_prof/src/utils/colors.dart';
 import 'package:toc_toc_prof/src/utils/fonts.dart';
@@ -30,7 +31,7 @@ Widget itemService(String label,String textItem){
   );
 }
 
-Widget itemListService(){
+Widget itemListService(Order order){
   return SizedBox(
     width: double.infinity,
     child: Padding(
@@ -79,9 +80,9 @@ Widget itemListService(){
                               ),
                             ],
                           ),
-                          const Text(
-                            Strings.serviceNum,
-                            style: TextStyle(
+                          Text(
+                            Strings.serviceNum+"${order.id??'0'}",
+                            style: const TextStyle(
                                 fontSize: 16,
                                 fontFamily: Fonts.fontBook,
                                 color: CustomColors.dark_blue_300),
@@ -89,7 +90,7 @@ Widget itemListService(){
                         ],
                       ),
                       const SizedBox(height: 10,),
-                      itemService(Strings.zone, "Casa"),
+                      itemService(Strings.zone, order.type??''),
                       itemService(Strings.service, "Casa"),
                       itemService(Strings.date, "Casa"),
                       itemService(Strings.hour, "Casa"),

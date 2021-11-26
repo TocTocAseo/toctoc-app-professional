@@ -4,7 +4,10 @@ import 'package:flutter_zoom_drawer/flutter_zoom_drawer.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:get/get_navigation/src/routes/transitions_type.dart';
+import 'package:get/get_navigation/src/snackbar/snack.dart';
+import 'package:lottie/lottie.dart';
 import 'package:page_transition/page_transition.dart';
+import 'package:toc_toc_prof/src/animations/animate_button.dart';
 import 'package:toc_toc_prof/src/utils/colors.dart';
 import 'package:toc_toc_prof/src/utils/fonts.dart';
 import 'package:toc_toc_prof/src/utils/strings.dart';
@@ -108,6 +111,30 @@ Widget inputTexFieldPwd(TextEditingController controllerText,bool statePwd,Funct
   );
 }
 
+Widget btnCustom(double? width,String nameButton, Color colorBackground, Color colorText, Function? action) {
+  return SizedBox(
+    width: width,
+    height: 40,
+    child: AnimateButton(
+      pressEvent: action,
+      body: Container(
+        decoration: BoxDecoration(
+            color: colorBackground,
+            borderRadius: const BorderRadius.all(Radius.circular(5))),
+        child: Center(
+          child: Text(
+            nameButton,
+            style: TextStyle(
+              fontFamily: Fonts.fontMedium,
+              color: colorText,
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
 Widget buttonCustom(Function action,String textBtn,Color bgColor){
   return Container(
     decoration: const BoxDecoration(
@@ -152,6 +179,33 @@ Widget buttonCustomOutLine(Function action,String textBtn,Color bgColor){
           fontFamily: Fonts.fontSemiBold,
           color: bgColor
         ),
+      ),
+    ),
+  );
+}
+
+Widget buttonCustomIconOutLine(Function action,String textBtn,Color bgColor,IconData icon){
+  return Container(
+    decoration: BoxDecoration(
+        border: Border.all(color:bgColor),
+        color: bgColor.withOpacity(.1),
+        borderRadius: const BorderRadius.all(Radius.circular(5))
+    ),
+    child: Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 20,vertical: 6),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            textBtn,
+            style: TextStyle(
+                fontFamily: Fonts.fontSemiBold,
+                color: bgColor
+            ),
+          ),
+          const SizedBox(width: 10,),
+          Icon(icon,color: bgColor,size: 15,)
+        ],
       ),
     ),
   );
@@ -250,5 +304,108 @@ BoxDecoration get decorationTextFieldCodePhone {
     color: CustomColors.grayBackground,
     border: Border.all(color: CustomColors.grayBorder,width: 1),
     borderRadius: BorderRadius.circular(10.0),
+  );
+}
+
+showSnackBar(String message){
+  Get.snackbar("Informacion",message,backgroundColor: Colors.white,snackPosition: SnackPosition.BOTTOM,margin: const EdgeInsets.all(10),dismissDirection:  SnackDismissDirection.HORIZONTAL);
+}
+
+Widget loadingWidget(AnimationController controller){
+  controller.duration = const Duration(milliseconds: 1200);
+  controller.repeat();
+  return Lottie.asset(
+    'assets/lottie/loading.json',
+    width: 200,
+    height: 200,
+    controller: controller,
+    fit: BoxFit.contain,
+    repeat: true,
+    onLoaded: (composition) {
+      controller.duration = composition.duration;
+    },
+  );
+}
+
+Widget alertCustomMessage(String image, String titleAlert, String textAlert,
+    Function actionNegative, Function actionPositive) {
+  return WillPopScope(
+    onWillPop: () async => false,
+    child: Scaffold(
+      backgroundColor: Colors.transparent,
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: <Widget>[
+            Container(
+              margin: const EdgeInsets.symmetric(horizontal: 35),
+              decoration: const BoxDecoration(
+                borderRadius: BorderRadius.all(Radius.circular(15)),
+                color: CustomColors.white,
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: <Widget>[
+                  const SizedBox(height: 20),
+                  Center(
+                    child: Image.asset(
+                      image,
+                      fit: BoxFit.fill,
+                      height: 50,
+                      width: 50,
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  Visibility(
+                    visible: titleAlert.isNotEmpty?true:false,
+                    child: Center(
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 20),
+                        child: Text(
+                          titleAlert,
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(
+                              fontFamily: Fonts.fontBook,
+                              color: CustomColors.dark_blue_300,
+                              fontSize: 18),
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  Visibility(
+                    visible: textAlert.isNotEmpty?true:false,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 50),
+                      child: Text(
+                        textAlert,
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(
+                            fontFamily: Fonts.fontBook,
+                            color: CustomColors.dark_blue_300,
+                            fontSize: 15),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 15),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 20),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.max,
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: <Widget>[
+                        btnCustom(120, Strings.cancel, CustomColors.light_blue, Colors.white, actionNegative),
+                        btnCustom(120, Strings.accept, CustomColors.dark_blue_300, Colors.white, actionPositive)
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    ),
   );
 }

@@ -1,14 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:toc_toc_prof/src/ui/onBoarding/login.dart';
+import 'package:toc_toc_prof/src/ui/widgets/widgets_generic.dart';
 import 'package:toc_toc_prof/src/utils/colors.dart';
-import 'package:toc_toc_prof/src/ui/home/home_page.dart';
+import 'package:toc_toc_prof/src/utils/preferences.dart';
 
 class Tour extends StatelessWidget {
+
   const Tour({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
+    final _prefs = Preferences();
     return Scaffold(
         body: Stack(children: <Widget>[
           Container(
@@ -54,10 +57,8 @@ class Tour extends StatelessWidget {
                       backgroundColor: MaterialStateProperty.all<Color>(
                           CustomColors.light_blue)),
                   onPressed: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(builder: (context) => Login()),
-                    );
+                        _prefs.tourShowed = true;
+                        pushPageCustom(const Login());
                   },
                   child: Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 70, vertical: 10),

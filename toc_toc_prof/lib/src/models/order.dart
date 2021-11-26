@@ -1,0 +1,55 @@
+import 'package:toc_toc_prof/src/models/professional.dart';
+import 'package:toc_toc_prof/src/models/order/status_order.dart';
+import 'package:toc_toc_prof/src/models/order/suborder.dart';
+
+import 'address.dart';
+
+class Order {
+  Order({
+    this.id,
+    this.comments,
+    this.tip,
+    this.total,
+    this.discount,
+    this.couponValue,
+    this.meters,
+    this.paymentStatus,
+    this.type,
+    this.suborders,
+    this.address,
+    this.orderStatus,
+    this.professional,
+  });
+
+  int? id;
+  String? comments;
+  String? tip;
+  String? total;
+  String? discount;
+  String? couponValue;
+  String? meters;
+  String? paymentStatus;
+  String? type;
+  List<Suborder>? suborders;
+  Address? address;
+  OrderStatus? orderStatus;
+  Professional? professional;
+
+  factory Order.fromJson(Map<String, dynamic> json) => Order(
+    id: json["id"],
+    comments: json["comments"],
+    tip: json["tip"].toString(),
+    total: json["total"].toString(),
+    discount: json["discount"].toString(),
+    couponValue: json["couponValue"].toString(),
+    meters: json["meters"].toString(),
+    paymentStatus: json["paymentStatus"],
+    type: json["type"],
+    suborders: List<Suborder>.from(json["suborders"].map((x) => Suborder.fromJson(x))),
+    address: Address.fromJson(json["address"]),
+    orderStatus: json["orderStatus"]==null?null:OrderStatus.fromJson(json["orderStatus"]),
+    professional: Professional.fromJson(json["professional"]),
+  );
+
+
+}

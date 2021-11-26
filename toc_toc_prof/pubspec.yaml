@@ -44,6 +44,9 @@ dependencies:
   page_transition: ^2.0.4
   animate_do: ^2.0.0
   pinput: ^1.2.0
+  http: ^0.13.4
+  encrypt: ^5.0.1
+  simple_animations: ^4.0.1
 
 dev_dependencies:
   flutter_test:

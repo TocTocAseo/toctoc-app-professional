@@ -1,15 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:get/get.dart';
 import 'package:pinput/pin_put/pin_put.dart';
+import 'package:toc_toc_prof/src/Services/provider_on_boarding.dart';
 import 'package:toc_toc_prof/src/ui/onBoarding/change_password_page.dart';
+import 'package:toc_toc_prof/src/ui/widgets/loading_progress.dart';
 import 'package:toc_toc_prof/src/ui/widgets/widgets_generic.dart';
 import 'package:toc_toc_prof/src/utils/colors.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:toc_toc_prof/src/utils/fonts.dart';
+import 'package:toc_toc_prof/src/utils/functions_utils.dart';
 import 'package:toc_toc_prof/src/utils/strings.dart';
 
 class ValidateCodePage extends StatefulWidget {
-  const ValidateCodePage({Key? key}) : super(key: key);
+  final String email;
+
+  const ValidateCodePage({Key? key, required this.email}) : super(key: key);
+
 
   @override
   State<ValidateCodePage> createState() => _ValidateCodePageState();
@@ -18,6 +25,8 @@ class ValidateCodePage extends StatefulWidget {
 class _ValidateCodePageState extends State<ValidateCodePage> {
   final _controllerCode = TextEditingController();
   final _codeFocus = FocusNode();
+  String msgError = '';
+  final providerOnBoarding = Get.find<ProviderOnBoarding>();
 
   @override
   Widget build(BuildContext context) {
@@ -103,7 +112,7 @@ class _ValidateCodePageState extends State<ValidateCodePage> {
                            padding: const EdgeInsets.symmetric(
                                horizontal: 10, vertical: 5),
                            child: buttonCustom(
-                                   ()=>pushPageCustom(const ChangePasswordPage()),
+                                   ()=>callValidateCode(),
                                Strings.verify,
                                CustomColors.dark_blue_300),
                          ),
@@ -116,6 +125,9 @@ class _ValidateCodePageState extends State<ValidateCodePage> {
              ),
            ),
            aapBarOnlyBack(context),
+           Obx(()=> Visibility(
+               visible: providerOnBoarding.isLoading.value,
+               child: const LoadingProgress()))
          ],
        ),
      ),
@@ -125,7 +137,7 @@ class _ValidateCodePageState extends State<ValidateCodePage> {
   Widget textFieldCode () {
     return PinPut(
       fieldsCount: 4,
-      autofocus: true,
+      autofocus: false,
       inputFormatters: const <TextInputFormatter>[
       ],
       fieldsAlignment: MainAxisAlignment.center,
@@ -152,5 +164,40 @@ class _ValidateCodePageState extends State<ValidateCodePage> {
         ),
       ),
     );
+  }
+
+  void callValidateCode(){
+    if(validateFields()){
+     actionValidateCode();
+    }else{
+      showSnackBar(msgError);
+    }
+  }
+
+  bool validateFields(){
+    if(_controllerCode.text.isEmpty){
+      msgError = Strings.emptyEmail;
+      return false;
+    }else if(_controllerCode.text.length != 4){
+      msgError = Strings.invalidEmail;
+      return false;
+    }
+    return true;
+  }
+
+  void actionValidateCode() {
+    checkConnection().then((value) async {
+      if (value) {
+        Future callOnBoarding = providerOnBoarding.validateCode(widget.email, _controllerCode.text);
+        await callOnBoarding.then((response) {
+          showSnackBar(response);
+          pushPageCustom(ChangePasswordPage(email:widget.email ,));
+          }, onError: (error) {
+          showSnackBar(error);
+        });
+      } else {
+        showSnackBar(Strings.errorInternet);
+      }
+    });
   }
 }

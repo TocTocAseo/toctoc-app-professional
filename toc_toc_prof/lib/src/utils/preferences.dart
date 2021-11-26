@@ -13,9 +13,34 @@ class Preferences {
     _sharedPreferences = await SharedPreferences.getInstance();
   }
 
+  clearPrefs()async{
+    await _sharedPreferences.clear();
+  }
+
   bool get tourShowed => _sharedPreferences.getBool("tourShowed")??false;
+  set tourShowed( bool value ) {
+    _sharedPreferences.setBool("tourShowed", value);
+  }
 
   Preferences._internal();
+
+ String get tokenAuth=> _sharedPreferences.getString('token') ?? '0';
+
+  set tokenAuth( String value ) {
+    _sharedPreferences.setString('token', value);
+  }
+
+   String get tokenPush => _sharedPreferences.getString('tokenPush') ?? '';
+
+  set tokenPush( String value ) {
+    _sharedPreferences.setString('tokenPush', value);
+  }
+
+ String get tokenApp  => _sharedPreferences.getString('tokenApp') ?? '';
+
+  set tokenApp( String value ) {
+    _sharedPreferences.setString('tokenApp', value);
+  }
 
 
 }

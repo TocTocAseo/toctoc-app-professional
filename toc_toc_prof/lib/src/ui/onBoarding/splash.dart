@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:lottie/lottie.dart';
+import 'package:toc_toc_prof/src/ui/onBoarding/login.dart';
+import 'package:toc_toc_prof/src/ui/widgets/widgets_generic.dart';
 import 'package:toc_toc_prof/src/utils/preferences.dart';
-import 'package:toc_toc_prof/src/ui/home/home_page.dart';
+import 'package:toc_toc_prof/src/ui/home/menuDrawer/home_page.dart';
 import 'package:toc_toc_prof/src/ui/onBoarding/tour.dart';
 
 
@@ -22,7 +24,10 @@ class _SplashState extends State<Splash> with SingleTickerProviderStateMixin {
     _animationController = AnimationController(vsync: this);
     _animationController.addStatusListener((status) {
       if( status == AnimationStatus.completed){
-        Get.off(()=>  preferences.tourShowed ? const HomePage() :const Tour());
+        Get.off(()=>  preferences.tourShowed == true && preferences.tokenAuth != '0'
+            ? const HomePage():
+        preferences.tourShowed == true ? const Login():
+        const Tour());
       }
     });
     super.initState();
@@ -31,9 +36,8 @@ class _SplashState extends State<Splash> with SingleTickerProviderStateMixin {
   Widget build(BuildContext context) {
     return Scaffold(
       body: SizedBox(
-        height: double.infinity,
-        width: double.infinity,
-        child: Lottie.asset('assets/lottie/splashtoctoc.json',fit: BoxFit.fill,
+        child: Lottie.asset(
+            'assets/lottie/splash.json',fit: BoxFit.fill,
         controller: _animationController, onLoaded: (composition){
           _animationController
           ..duration = composition.duration
@@ -42,4 +46,17 @@ class _SplashState extends State<Splash> with SingleTickerProviderStateMixin {
       ),
     );
   }
+
+  Widget validateInitApp(){
+    if(preferences.tourShowed == true && preferences.tokenAuth != '0' ){
+     return pushReplaceAllPageCustom( const HomePage());
+    }else if(!preferences.tourShowed ){
+      return pushReplaceAllPageCustom(const Login());
+    }else{
+      return pushReplaceAllPageCustom(const Tour());
+    }
+
+  }
+
+
 }

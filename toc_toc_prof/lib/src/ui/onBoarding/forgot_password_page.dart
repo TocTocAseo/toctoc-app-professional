@@ -1,10 +1,19 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_instance/src/extension_instance.dart';
+import 'package:get/get_utils/src/get_utils/get_utils.dart';
+import 'package:toc_toc_prof/src/Services/provider_on_boarding.dart';
+
 import 'package:toc_toc_prof/src/ui/onBoarding/validate_code_page.dart';
+import 'package:toc_toc_prof/src/ui/widgets/loading_progress.dart';
 import 'package:toc_toc_prof/src/ui/widgets/widgets_generic.dart';
 import 'package:toc_toc_prof/src/utils/colors.dart';
 import 'package:toc_toc_prof/src/utils/fonts.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:toc_toc_prof/src/utils/functions_utils.dart';
+import 'package:toc_toc_prof/src/utils/strings.dart';
 
 class ForgotPasswordPage extends StatefulWidget {
   const ForgotPasswordPage({Key? key}) : super(key: key);
@@ -15,6 +24,8 @@ class ForgotPasswordPage extends StatefulWidget {
 
 class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
   var controllerEmail = TextEditingController();
+  String msgError = '';
+  final providerOnBoarding = Get.find<ProviderOnBoarding>();
 
   @override
   Widget build(BuildContext context) {
@@ -37,7 +48,6 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
                 ),
               ],
             ),
-
             SingleChildScrollView(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
@@ -104,7 +114,7 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 10, vertical: 5),
                             child: buttonCustom(
-                                ()=>pushPageCustom(const ValidateCodePage()),
+                                ()=>callRecoveryPWD(),
                                 AppLocalizations.of(context)!.send,
                                 CustomColors.dark_blue_300),
                           ),
@@ -117,9 +127,47 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
               ),
             ),
             aapBarOnlyBack(context),
+            Obx(()=> Visibility(
+                visible: providerOnBoarding.isLoading.value,
+                child: const LoadingProgress()))
           ],
         ),
       ),
     );
   }
+
+  void callRecoveryPWD(){
+    if(validateFields()){
+     actionRecoveryPassword();
+    }else{
+      showSnackBar(msgError);
+    }
+  }
+
+  bool validateFields(){
+    if(controllerEmail.text.isEmpty){
+      msgError = Strings.emptyEmail;
+      return false;
+    }else if(!GetUtils.isEmail(controllerEmail.text)){
+      msgError = Strings.invalidEmail;
+      return false;
+    }
+    return true;
+  }
+
+  void actionRecoveryPassword() {
+    checkConnection().then((value) async {
+      if (value) {
+        Future callOnBoarding = providerOnBoarding.recoveryPassword(controllerEmail.text);
+        await callOnBoarding.then((response) {
+          showSnackBar(response);
+          pushPageCustom( ValidateCodePage(email:controllerEmail.text,));}, onError: (error) {
+          showSnackBar(error);
+        });
+      } else {
+        showSnackBar(Strings.errorInternet);
+      }
+    });
+  }
+
 }
