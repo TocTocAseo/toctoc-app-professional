@@ -1,13 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_zoom_drawer/flutter_zoom_drawer.dart';
+import 'package:toc_toc_prof/src/models/order.dart';
+import 'package:toc_toc_prof/src/models/order/area.dart';
 import 'package:toc_toc_prof/src/ui/home/widgetsServicesSchedule/widgets.dart';
 import 'package:toc_toc_prof/src/ui/widgets/widgets_generic.dart';
 import 'package:toc_toc_prof/src/utils/colors.dart';
 import 'package:toc_toc_prof/src/utils/fonts.dart';
+import 'package:toc_toc_prof/src/utils/functions_utils.dart';
 import 'package:toc_toc_prof/src/utils/strings.dart';
 
 class DetailServicePage extends StatelessWidget {
-  const DetailServicePage({Key? key}) : super(key: key);
+  final Order order;
+  const DetailServicePage({Key? key, required this.order}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -31,84 +35,7 @@ class DetailServicePage extends StatelessWidget {
             child: SingleChildScrollView(
               child: Column(
                 children: [
-                  Container(
-                    width: double.infinity,
-                    margin: const EdgeInsets.all(15),
-                    decoration: const BoxDecoration(
-                        borderRadius: BorderRadius.all(Radius.circular(15)),
-                        color: CustomColors.light_blue),
-                    child: SizedBox(
-                      child: Padding(
-                        padding: const EdgeInsets.all(10),
-                        child: Column(
-                          children: [
-                            const SizedBox(
-                              height: 10,
-                            ),
-                            Row(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              mainAxisSize: MainAxisSize.max,
-                              children: [
-                                const Padding(
-                                  padding: EdgeInsets.only(
-                                    left: 20,
-                                  ),
-                                  child: CircleAvatar(
-                                    radius: 30,
-                                    backgroundColor: Colors.redAccent,
-                                  ),
-                                ),
-                                Expanded(
-                                  child: Padding(
-                                    padding: const EdgeInsets.symmetric(
-                                      horizontal: 15,
-                                    ),
-                                    child: Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.start,
-                                      children: [
-                                        const Text(
-                                          Strings.client,
-                                          style: TextStyle(
-                                              fontSize: 16,
-                                              fontFamily: Fonts.fontBook,
-                                              color: Colors.white),
-                                        ),
-                                        const Text(
-                                          "Pepito Perez",
-                                          style: TextStyle(
-                                              fontSize: 16,
-                                              fontFamily: Fonts.fontSemiBold,
-                                              color: Colors.white),
-                                        ),
-                                        const Text(
-                                          "Cra. 86 a # 12g - 23",
-                                          style: TextStyle(
-                                              fontSize: 16,
-                                              fontFamily: Fonts.fontBook,
-                                              color: Colors.white),
-                                        ),
-                                        const SizedBox(
-                                          height: 10,
-                                        ),
-                                        buttonCustomIconOutLine(() {},
-                                            Strings.viewService, Colors.white,Icons.arrow_forward_ios_rounded),
-                                        const SizedBox(
-                                          height: 10,
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
+                  itemHeaderClient(order),
                   itemDataService(),
                   sectionOtherActivities(),
                   sectionComments(),
@@ -126,6 +53,87 @@ class DetailServicePage extends StatelessWidget {
             ),
           )
         ],
+      ),
+    );
+  }
+
+  Widget itemHeaderClient(Order order){
+    return Container(
+      width: double.infinity,
+      margin: const EdgeInsets.all(15),
+      decoration: const BoxDecoration(
+          borderRadius: BorderRadius.all(Radius.circular(15)),
+          color: CustomColors.light_blue),
+      child: SizedBox(
+        child: Padding(
+          padding: const EdgeInsets.all(10),
+          child: Column(
+            children: [
+              const SizedBox(
+                height: 10,
+              ),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.max,
+                children: [
+                  const Padding(
+                    padding: EdgeInsets.only(
+                      left: 20,
+                    ),
+                    child: CircleAvatar(
+                      radius: 30,
+                      backgroundColor: Colors.redAccent,
+                    ),
+                  ),
+                  Expanded(
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 15,
+                      ),
+                      child: Column(
+                        crossAxisAlignment:
+                        CrossAxisAlignment.start,
+                        mainAxisAlignment:
+                        MainAxisAlignment.start,
+                        children: [
+                          const Text(
+                            Strings.client,
+                            style: TextStyle(
+                                fontSize: 16,
+                                fontFamily: Fonts.fontBook,
+                                color: Colors.white),
+                          ),
+                          Text(
+                            order.client?.fullName??'',
+                            style: const TextStyle(
+                                fontSize: 16,
+                                fontFamily: Fonts.fontSemiBold,
+                                color: Colors.white),
+                          ),
+                           Text(
+                             addressClient(order.address!),
+                            style: const TextStyle(
+                                fontSize: 16,
+                                fontFamily: Fonts.fontBook,
+                                color: Colors.white),
+                          ),
+                          const SizedBox(
+                            height: 10,
+                          ),
+                          buttonCustomIconOutLine(() {},
+                              Strings.viewLocation, Colors.white,Icons.arrow_forward_ios_rounded),
+                          const SizedBox(
+                            height: 10,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }
@@ -151,27 +159,18 @@ class DetailServicePage extends StatelessWidget {
                     color: CustomColors.light_blue),
               ),
               const Divider(),
-              const SizedBox(
-                height: 10,
-              ),
-              itemService(Strings.date, "2020-12-24"),
-              itemService(Strings.service, "kk uajuq"),
-              itemService(Strings.hour, "kk uajuq"),
-              itemService(Strings.zone, "kk uajuq"),
-              const SizedBox(
-                height: 20,
-              ),
-              itemService(Strings.neighborhood, "2020-12-24"),
-              itemService(Strings.location, "kk uajuq"),
-              itemService(Strings.innerLock, "kk uajuq"),
-              const SizedBox(
-                height: 10,
-              ),
-              itemService(Strings.indications,
-                  "kk uajuq hìohiow  ++qw+9ey  aYD+ìoyaD90 d +A9D +90d9WQD +a d9d90qw 0yqwdy9"),
-              const SizedBox(
-                height: 10,
-              ),
+              const SizedBox(height: 10,),
+              itemService(Strings.date,formatDate(order.createdAt??DateTime.now(),  'dd-MM-yyyy', "es_CO")),
+              itemService(Strings.service, typeService(order.type??'')),
+              itemService(Strings.hour,  formatDate(order.createdAt??DateTime.now(),  'h:mm a', "es_CO")),
+              itemService(Strings.zone, order.address?.typeHouse??''),
+              const SizedBox(height: 20,),
+              itemService(Strings.neighborhood, order.address?.neighborhood??''),
+              //itemService(Strings.location, "kk uajuq"),
+              itemService(Strings.innerLock,order.address?.interior??''),
+              const SizedBox(height: 10,),
+              itemService(Strings.indications,order.address?.indication??''),
+              const SizedBox(height: 10,),
             ],
           ),
         ),
@@ -181,17 +180,17 @@ class DetailServicePage extends StatelessWidget {
 
   Widget listItemsOtherActivities() {
     return ListView.builder(
-      itemCount: 3,
+      itemCount: order.suborders!.isNotEmpty?  order.suborders![0].areas!.isNotEmpty ?order.suborders![0].areas!.length:0:0,
       padding: const EdgeInsets.only(top: 8),
       physics: const NeverScrollableScrollPhysics(),
       shrinkWrap: true,
       itemBuilder: (_, int index) {
-        return itemOtherActivities();
+        return itemOtherActivities(order.suborders![0].areas![index].area!);
       },
     );
   }
 
-  Widget itemOtherActivities() {
+  Widget itemOtherActivities(Area area) {
     return Column(
       children: [
         Row(
@@ -200,9 +199,8 @@ class DetailServicePage extends StatelessWidget {
               borderRadius: const BorderRadius.all(Radius.circular(5)),
               child: FadeInImage.assetNetwork(
                 fit: BoxFit.cover,
-                placeholder: '',
-                image:
-                    'https://www.milideas.net/wp-content/uploads/colores-relajantes-dormitorio-640x480.jpg',
+                placeholder:  "assets/imgs/ic_star_discount.png",
+                image: area.photoUrl??'',
                 height: 55,
                 width: 60,
               ),
@@ -210,9 +208,9 @@ class DetailServicePage extends StatelessWidget {
             const SizedBox(
               width: 10,
             ),
-            const Text(
-              "Cocinar",
-              style: TextStyle(
+             Text(
+              area.name??'',
+              style: const TextStyle(
                   fontSize: 17,
                   fontFamily: Fonts.fontBook,
                   color: CustomColors.dark_blue_300),
@@ -333,9 +331,9 @@ class DetailServicePage extends StatelessWidget {
                 ],
               ),
               const Divider(),
-              const Text(
-                "Cocinar ´´doAHOAPDH D OA aou coasu csa  O XUOAPUDASPDU   ouop us cusw0c  aò du``u d0qu   du0u d0qwu d0qw  0du0qwud0qwd",
-                style: TextStyle(
+               Text(
+                order.comments??'',
+                style: const TextStyle(
                     fontSize: 17,
                     fontFamily: Fonts.fontBook,
                     color: CustomColors.dark_blue_300),
