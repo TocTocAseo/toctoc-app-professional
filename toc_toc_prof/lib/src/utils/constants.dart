@@ -8,6 +8,20 @@ class Constants{
 
   static const String keyEncrypt    = 'UnMgmGNjuM8LjmMKWznskPBdhMwnablJ';
 
+  //typeService
+
+  static const String  specific    = 'Específico';
+  static const String  general    = 'General';
+  static const String  gang       = 'Brigada';
+
+  //tags tutorial
+  static const String keyHome          = 'keyHome';
+  static const String keyProfile       = 'keyProfile';
+  static const String keyNotifications = 'keyNotifications';
+  static const String keyHistory      = 'keyHistory';
+  static const String keyHelp         = 'keyHelp';
+  static const String keyLogout       = 'keyLogOut';
+
 
 
 }

@@ -15,6 +15,8 @@ class  ProviderOnBoarding extends GetxController{
   final _prefs = Preferences();
   var isLoading  = false.obs;
 
+  var isViewPWD  = false.obs;
+
   Future getAccessTokenApp() async {
     final response = await http.get(Uri.parse(Constants.urlBaseAPI+'/toc/generate-access-token')).timeout(const Duration(seconds: 25))
         .catchError((value) {

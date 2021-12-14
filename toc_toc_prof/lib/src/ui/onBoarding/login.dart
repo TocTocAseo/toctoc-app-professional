@@ -183,8 +183,8 @@ class _LoginState extends State<Login> {
                                     color: CustomColors.gray.withOpacity(0.65),
                                     fontFamily: Fonts.fontBook),
                               ),
-                                style:const TextStyle(fontFamily: Fonts.fontBook)
-                            ),
+                                style: const TextStyle(
+                                    fontFamily: Fonts.fontBook)),
                           ),
                           const SizedBox(height: 30),
                           InkWell(
@@ -257,7 +257,7 @@ class _LoginState extends State<Login> {
     if(validateFields()){
       actionLogin();
     }else{
-      showSnackBar(msgError);
+      showSnackBarError(msgError);
     }
   }
 
@@ -281,10 +281,10 @@ class _LoginState extends State<Login> {
       if (value) {
         Future callOnBoarding = providerOnBoarding.loginApi(_controllerEmail.text.trim(), _controllerPassword.text.trim());
         await callOnBoarding.then((response) {Get.to(const HomePage());}, onError: (error) {
-          showSnackBar(error);
+          showSnackBarError(error);
         });
       } else {
-        showSnackBar(Strings.errorInternet);
+        showSnackBarError(Strings.errorInternet);
       }
     });
   }

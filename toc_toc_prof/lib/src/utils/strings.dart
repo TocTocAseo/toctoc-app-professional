@@ -22,6 +22,7 @@ class Strings {
   static const String date = 'Fecha:';
   static const String hour = 'Hora:';
   static const String viewService = 'Ver servicio';
+  static const String viewLocation = 'Ver ubicación';
 
   static const String neighborhood = 'Barrio:';
   static const String location = 'Localidad:';
@@ -39,10 +40,31 @@ class Strings {
 
   static const String cancel = 'Cancelar';
 
+  /*OnBoarding*/
+  static const String resendCode  =    'Reenviar código';
+
   /*LogOut*/
   static const String logOutMessage        = '¿Está seguro que deseas cerrar sesión?';
   static const String exitApp              =  "Cerrar sesión";
 
+  /*Service*/
+  static const String howGoToService        = '¿Cómo llegar a tu servicio?';
+  static const String addressService        = 'Dirección de servicio';
+
+  /*ActionsRoute*/
+  static const String waze              = 'Waze';
+  static const String googleMaps        = 'Google maps';
+
+  /*status*/
+  static const String status              = 'Estado';
+  static const String next              = 'Siguiente';
+
+  static const String msgTutorialHomeMenu    =    'En este menú, podrás ver tus servicios programados.';
+  static const String msgTutorialHomeProfile  =    'Encontraras informacion de tu perfil.';
+  static const String msgTutorialHomeNot     =    'Podrás ver las notificaciones de la aplicación toc toc.';
+  static const String msgTutorialHomeHistory =    'Podrás ver tus servicios finalizados.';
+  static const String msgTutorialHomeHelp    =    'Aquí, podemos ayudarte a resolver las preguntas y problemas en la aplicación o tus servicios.';
+  static const String msgTutorialHomeLogout  =    'Al dar clic aquí podrás salir de la aplicación.';
 
 
   /*Errors*/
@@ -55,4 +77,5 @@ class Strings {
   static const String emptyPwdNew =             'Por favor escribe tu nueva contraseña.';
   static const String emptyPwdRepeat =          'Por favor escribe nuevamente tu contraseña.';
   static const String incorrectPwd =             'Por favor verifica que sean iguales las contraseñas.';
+  static const String regexPwd =             'Tu contraseña debe contener una letra mayúscula, una letra minúscula, un número y 8 carácteres como mínimo.';
 }

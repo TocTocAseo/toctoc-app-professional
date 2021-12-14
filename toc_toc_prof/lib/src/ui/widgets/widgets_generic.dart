@@ -99,7 +99,7 @@ Widget inputTexFieldPwd(TextEditingController controllerText,bool statePwd,Funct
       ),
       prefixIcon: const Icon(Icons.lock_outline,color: CustomColors.dark_blue_300,),
       suffixIcon: IconButton(
-        icon: Icon(statePwd ? Icons.visibility : Icons.visibility_off),
+        icon: Icon(statePwd ? Icons.visibility_off:Icons.visibility ),
         onPressed: ()=>changeView(),
       ),
       hintText: hintPwd,
@@ -108,6 +108,7 @@ Widget inputTexFieldPwd(TextEditingController controllerText,bool statePwd,Funct
           fontFamily: Fonts.fontBook
       ),
     ),
+      style:const TextStyle(fontFamily: Fonts.fontBook)
   );
 }
 
@@ -185,27 +186,30 @@ Widget buttonCustomOutLine(Function action,String textBtn,Color bgColor){
 }
 
 Widget buttonCustomIconOutLine(Function action,String textBtn,Color bgColor,IconData icon){
-  return Container(
-    decoration: BoxDecoration(
-        border: Border.all(color:bgColor),
-        color: bgColor.withOpacity(.1),
-        borderRadius: const BorderRadius.all(Radius.circular(5))
-    ),
-    child: Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 20,vertical: 6),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(
-            textBtn,
-            style: TextStyle(
-                fontFamily: Fonts.fontSemiBold,
-                color: bgColor
+  return InkWell(
+    onTap: () =>action(),
+    child: Container(
+      decoration: BoxDecoration(
+          border: Border.all(color:bgColor),
+          color: bgColor.withOpacity(.1),
+          borderRadius: const BorderRadius.all(Radius.circular(5))
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 20,vertical: 6),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              textBtn,
+              style: TextStyle(
+                  fontFamily: Fonts.fontSemiBold,
+                  color: bgColor
+              ),
             ),
-          ),
-          const SizedBox(width: 10,),
-          Icon(icon,color: bgColor,size: 15,)
-        ],
+            const SizedBox(width: 10,),
+            Icon(icon,color: bgColor,size: 15,)
+          ],
+        ),
       ),
     ),
   );
@@ -308,7 +312,83 @@ BoxDecoration get decorationTextFieldCodePhone {
 }
 
 showSnackBar(String message){
-  Get.snackbar("Informacion",message,backgroundColor: Colors.white,snackPosition: SnackPosition.BOTTOM,margin: const EdgeInsets.all(10),dismissDirection:  SnackDismissDirection.HORIZONTAL);
+  Get.snackbar(
+      "",
+      message,
+      titleText:
+      Container(),
+      messageText: Row(
+        children: [
+          Lottie.asset(
+            'assets/lottie/good_green.json',
+            width: 40,
+            height: 40,
+            fit: BoxFit.fill,
+          ),
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 15),
+              child: Text(
+                message,
+                maxLines: 2,
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  fontFamily: Fonts.fontBook,
+                  color: CustomColors.dark_blue_300,
+                ),
+              ),
+            ),
+          )
+        ],
+      ),
+      boxShadows:   [BoxShadow(
+        color: Colors.grey.withOpacity(0.5),
+        spreadRadius: 5,
+        blurRadius: 7,
+        offset: const Offset(0, 3), // changes position of shadow
+      )],
+      backgroundColor: Colors.white,
+      snackPosition: SnackPosition.BOTTOM,margin: const EdgeInsets.all(10),dismissDirection:  SnackDismissDirection.HORIZONTAL);
+}
+
+showSnackBarError(String message){
+  Get.snackbar(
+      "",
+      message,
+      titleText:
+      Container(),
+      messageText: Row(
+        children: [
+          Lottie.asset(
+            'assets/lottie/bad.json',
+            width: 40,
+            height: 40,
+            fit: BoxFit.fill,
+          ),
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 15),
+              child: Text(
+                message,
+                maxLines: 2,
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                    fontFamily: Fonts.fontBook,
+                    color: CustomColors.dark_blue_300,
+                    ),
+              ),
+            ),
+          )
+        ],
+      ),
+      boxShadows:   [BoxShadow(
+        color: Colors.grey.withOpacity(0.5),
+        spreadRadius: 5,
+        blurRadius: 7,
+        offset: const Offset(0, 3), // changes position of shadow
+      )],
+      backgroundColor: Colors.white,
+      snackPosition: SnackPosition.BOTTOM,margin: const EdgeInsets.all(10),dismissDirection:  SnackDismissDirection.HORIZONTAL);
 }
 
 Widget loadingWidget(AnimationController controller){

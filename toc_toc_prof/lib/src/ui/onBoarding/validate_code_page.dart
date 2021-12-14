@@ -104,9 +104,21 @@ class _ValidateCodePageState extends State<ValidateCodePage> {
                            ),
                          ),
                          Container(
-                           margin: const EdgeInsets.symmetric(
-                               horizontal: 16, vertical: 50),
+                           margin: const EdgeInsets.only(left: 16,right: 16,top: 50,bottom: 20,),
                            child: textFieldCode(),
+                         ),
+                         InkWell(
+                           onTap: ()=>resendCode(),
+                           child: Container(
+                             margin: const EdgeInsets.symmetric(vertical: 20),
+                             child: const Text(
+                               Strings.resendCode,
+                               style: TextStyle(
+                                   decoration: TextDecoration.underline,
+                                   fontFamily: Fonts.fontMedium,
+                                   fontSize: 15),
+                             ),
+                           ),
                          ),
                          Container(
                            padding: const EdgeInsets.symmetric(
@@ -170,16 +182,16 @@ class _ValidateCodePageState extends State<ValidateCodePage> {
     if(validateFields()){
      actionValidateCode();
     }else{
-      showSnackBar(msgError);
+      showSnackBarError(msgError);
     }
   }
 
   bool validateFields(){
     if(_controllerCode.text.isEmpty){
-      msgError = Strings.emptyEmail;
+      msgError = Strings.invalidCode;
       return false;
     }else if(_controllerCode.text.length != 4){
-      msgError = Strings.invalidEmail;
+      msgError = Strings.invalidCode;
       return false;
     }
     return true;
@@ -193,10 +205,25 @@ class _ValidateCodePageState extends State<ValidateCodePage> {
           showSnackBar(response);
           pushPageCustom(ChangePasswordPage(email:widget.email ,));
           }, onError: (error) {
-          showSnackBar(error);
+          showSnackBarError(error);
         });
       } else {
-        showSnackBar(Strings.errorInternet);
+        showSnackBarError(Strings.errorInternet);
+      }
+    });
+  }
+
+  void resendCode() {
+    checkConnection().then((value) async {
+      if (value) {
+        Future callOnBoarding = providerOnBoarding.recoveryPassword(widget.email);
+        await callOnBoarding.then((response) {
+          showSnackBar(response);
+          }, onError: (error) {
+          showSnackBarError(error);
+        });
+      } else {
+        showSnackBarError(Strings.errorInternet);
       }
     });
   }

@@ -16,4 +16,5 @@ class CustomColors {
   static const grayLightBackground =       Color(0xFFF9F9FB);
   static const grayBorder =               Color(0xFFEAEAEA);
   static const backgroundColor =               Color(0xFFF5F5FD);
+
 }

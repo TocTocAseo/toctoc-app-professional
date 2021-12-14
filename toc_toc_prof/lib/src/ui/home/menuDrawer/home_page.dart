@@ -1,3 +1,4 @@
+import 'package:feature_discovery/feature_discovery.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_zoom_drawer/flutter_zoom_drawer.dart';
 import 'package:toc_toc_prof/src/models/data_menu.dart';
@@ -17,7 +18,10 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
+
   DataMenu currentItem = getMenu().elementAt(0);
+
+
 
   @override
   Widget build(BuildContext context) {
@@ -37,6 +41,7 @@ class _HomePageState extends State<HomePage> {
       borderRadius: 24.0,
       mainScreenScale: .3,
       slideWidth: 160,
+      showShadow: true,
     );
   }
 
@@ -54,4 +59,6 @@ class _HomePageState extends State<HomePage> {
         return const HelpCenterPage();
     }
   }
+
+
 }

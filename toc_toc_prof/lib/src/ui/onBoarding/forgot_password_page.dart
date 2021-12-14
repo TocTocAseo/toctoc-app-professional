@@ -140,7 +140,7 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
     if(validateFields()){
      actionRecoveryPassword();
     }else{
-      showSnackBar(msgError);
+      showSnackBarError(msgError);
     }
   }
 
@@ -162,10 +162,10 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
         await callOnBoarding.then((response) {
           showSnackBar(response);
           pushPageCustom( ValidateCodePage(email:controllerEmail.text,));}, onError: (error) {
-          showSnackBar(error);
+          showSnackBarError(error);
         });
       } else {
-        showSnackBar(Strings.errorInternet);
+        showSnackBarError(Strings.errorInternet);
       }
     });
   }

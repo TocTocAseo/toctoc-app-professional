@@ -1,14 +1,17 @@
+import 'package:feature_discovery/feature_discovery.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_zoom_drawer/flutter_zoom_drawer.dart';
 import 'package:get/get.dart';
 import 'package:toc_toc_prof/src/Services/controller_order.dart';
-import 'package:toc_toc_prof/src/ui/home/detail_service_page.dart';
+import 'package:toc_toc_prof/src/models/order.dart';
+import 'package:toc_toc_prof/src/ui/home/sectionsMenu/order/detail_service_page.dart';
 import 'package:toc_toc_prof/src/ui/home/widgetsServicesSchedule/widgets.dart';
 import 'package:toc_toc_prof/src/ui/widgets/loading_progress.dart';
 import 'package:toc_toc_prof/src/ui/widgets/widgets_generic.dart';
 import 'package:toc_toc_prof/src/utils/colors.dart';
 import 'package:toc_toc_prof/src/utils/fonts.dart';
 import 'package:toc_toc_prof/src/utils/functions_utils.dart';
+import 'package:toc_toc_prof/src/utils/preferences.dart';
 import 'package:toc_toc_prof/src/utils/strings.dart';
 
 class ScheduleServicePage extends StatefulWidget {
@@ -20,95 +23,100 @@ class ScheduleServicePage extends StatefulWidget {
 
 class _ScheduleServicePageState extends State<ScheduleServicePage> {
   final controllerOrder = Get.put(ControllerOrder());
+  final _prefs = Preferences();
 
   @override
   void initState() {
-    //getServices();
+    getServices();
     super.initState();
   }
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-        body: Scaffold(
-          body: Stack(
-            children: [
-              Column(
-                children: [
-                  appBarCustom(
-                      context,
-                      Strings.schedule,
-                      IconButton(
-                        icon: const Icon(
-                          Icons.menu,
-                          color: Colors.white,
+  Widget build(BuildContext context) {
+   if(!_prefs.tourShowed) ZoomDrawer.of(context)!.toggle();
+    return Scaffold(
+      body: Scaffold(
+        body: Stack(
+          children: [
+            Column(
+              children: [
+                appBarCustom(
+                    context,
+                    Strings.schedule,
+                    IconButton(
+                      icon: const Icon(
+                        Icons.menu,
+                        color: Colors.white,
+                      ),
+                      onPressed: () => ZoomDrawer.of(context)!.toggle(),
+                    ),
+                    IconButton(
+                        icon: Image.asset("assets/imgs/ic_notifications.png"),
+                        onPressed: ()=>showSnackBar("Hola"))),
+                Container(
+                  width: double.infinity,
+                  margin: const EdgeInsets.all(15),
+                  decoration: const BoxDecoration(
+                      borderRadius: BorderRadius.all(Radius.circular(15)),
+                      color: Colors.white),
+                  child: Padding(
+                    padding: const EdgeInsets.all(15),
+                    child: Column(
+                      children: const [
+                        Text(
+                          "Hola, Test",
+                          style: TextStyle(
+                              fontSize: 20,
+                              fontFamily: Fonts.fontSemiBold,
+                              color: CustomColors.light_blue),
                         ),
-                        onPressed: () => ZoomDrawer.of(context)!.toggle(),
-                      ),
-                      IconButton(
-                          icon: Image.asset("assets/imgs/ic_notifications.png"),
-                          onPressed: null)),
-                  Container(
-                    width: double.infinity,
-                    margin: const EdgeInsets.all(15),
-                    decoration: const BoxDecoration(
-                        borderRadius: BorderRadius.all(Radius.circular(15)),
-                        color: Colors.white),
-                    child: Padding(
-                      padding: const EdgeInsets.all(15),
-                      child: Column(
-                        children: const [
-                          Text(
-                            "Hola, Test",
-                            style: TextStyle(
-                                fontSize: 20,
-                                fontFamily: Fonts.fontSemiBold,
-                                color: CustomColors.light_blue),
-                          ),
-                          SizedBox(
-                            height: 12,
-                          ),
-                          Text(
-                            Strings.great,
-                            style: TextStyle(
-                                fontSize: 16,
-                                fontFamily: Fonts.fontSemiBold,
-                                color: CustomColors.dark_blue_300),
-                          ),
-                          Text(
-                            Strings.newServiceSchedule,
-                            style: TextStyle(
-                                fontSize: 16,
-                                fontFamily: Fonts.fontBook,
-                                color: CustomColors.dark_blue_300),
-                          ),
-                          Text(
-                            Strings.letsGo,
-                            style: TextStyle(
-                                fontSize: 16,
-                                fontFamily: Fonts.fontSemiBold,
-                                color: CustomColors.dark_blue_300),
-                          ),
-                        ],
-                      ),
+                        SizedBox(
+                          height: 12,
+                        ),
+                        Text(
+                          Strings.great,
+                          style: TextStyle(
+                              fontSize: 16,
+                              fontFamily: Fonts.fontSemiBold,
+                              color: CustomColors.dark_blue_300),
+                        ),
+                        Text(
+                          Strings.newServiceSchedule,
+                          style: TextStyle(
+                              fontSize: 16,
+                              fontFamily: Fonts.fontBook,
+                              color: CustomColors.dark_blue_300),
+                        ),
+                        Text(
+                          Strings.letsGo,
+                          style: TextStyle(
+                              fontSize: 16,
+                              fontFamily: Fonts.fontSemiBold,
+                              color: CustomColors.dark_blue_300),
+                        ),
+                      ],
                     ),
                   ),
-                  Expanded(
-                    child: Container(
-                        margin: const EdgeInsets.symmetric(horizontal: 15),
-                        decoration: const BoxDecoration(
-                            borderRadius: BorderRadius.all(Radius.circular(15)),
-                            color: Colors.white),
-                        child: listItemsService()),
-                  )
-                ],
-              ),
-              Obx(()=> Visibility(
-                  visible: controllerOrder.isLoading.value,
-                  child: const LoadingProgress()))
-            ],
-          ),
+                ),
+                Expanded(
+                  child: Container(
+                      margin: const EdgeInsets.symmetric(horizontal: 15),
+                      decoration: const BoxDecoration(
+                          borderRadius: BorderRadius.all(Radius.circular(15)),
+                          color: Colors.white),
+                      child: listItemsService()),
+                )
+              ],
+            ),
+            Obx(() =>
+                Visibility(
+                    visible: controllerOrder.isLoading.value,
+                    child: const LoadingProgress()))
+          ],
         ),
-      );
+      ),
+    );
+  }
 
   Widget listItemsService() {
     return Obx(
@@ -117,14 +125,14 @@ class _ScheduleServicePageState extends State<ScheduleServicePage> {
         physics: const BouncingScrollPhysics(),
         shrinkWrap: true,
         itemBuilder: (_, int index) {
-          return InkWell(onTap: () => openDetail(), child: itemListService(controllerOrder.listOrderSchedule[index]));
+          return InkWell(onTap: () => openDetail(controllerOrder.listOrderSchedule[index]), child: itemListService(controllerOrder.listOrderSchedule[index]));
         },
       ),
     );
   }
 
-  void openDetail() {
-    pushPageCustom(const DetailServicePage());
+  void openDetail(Order order) {
+    pushPageCustom( DetailServicePage(order: order,));
   }
 
   void getServices() {
@@ -132,10 +140,10 @@ class _ScheduleServicePageState extends State<ScheduleServicePage> {
       if (value) {
         Future callOrders = controllerOrder.getLtsOrders();
         await callOrders.then((response) {}, onError: (error) {
-          showSnackBar(error);
+          showSnackBarError(error);
         });
       } else {
-        showSnackBar(Strings.errorInternet);
+        showSnackBarError(Strings.errorInternet);
       }
     });
   }

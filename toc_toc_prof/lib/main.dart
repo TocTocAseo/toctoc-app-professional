@@ -1,3 +1,4 @@
+import 'package:feature_discovery/feature_discovery.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -12,7 +13,7 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Preferences().initPrefs();
   final providerOnBoarding = ProviderOnBoarding();
-  await providerOnBoarding.getAccessTokenApp();
+//  await providerOnBoarding.getAccessTokenApp();
   runApp(const MyApp());
 }
 
@@ -31,6 +32,16 @@ class MyApp extends StatelessWidget {
     ]);
 
     return  GetMaterialApp(
+      builder: (BuildContext context, Widget? child) {
+        final MediaQueryData data = MediaQuery.of(context);
+        return FeatureDiscovery(
+          recordStepsInSharedPreferences: false,
+          child: MediaQuery(
+            data: data.copyWith(textScaleFactor: 1.0),
+            child: child!,
+          ),
+        );
+      },
       debugShowCheckedModeBanner: false,
       title: 'TocToc Professional',
       theme: ThemeData(

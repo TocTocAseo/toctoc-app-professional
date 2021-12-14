@@ -1,4 +1,4 @@
-import 'package:toc_toc_prof/src/models/order/status_order.dart';
+import 'package:toc_toc_prof/src/models/order/status_tracking.dart';
 
 class Address {
   Address({
@@ -25,7 +25,7 @@ class Address {
   String? indication;
   String? latitude;
   String? longitude;
-  OrderStatus? city;
+  StatusTracking? city;
 
   factory Address.fromJson(Map<String, dynamic> json) => Address(
     typeStreet: json["typeStreet"],
@@ -38,7 +38,7 @@ class Address {
     indication: json["Indication"],
     latitude: json["latitude"],
     longitude: json["longitude"],
-    city: OrderStatus.fromJson(json["city"]),
+    city: StatusTracking.fromJson(json["city"]),
   );
 
 }

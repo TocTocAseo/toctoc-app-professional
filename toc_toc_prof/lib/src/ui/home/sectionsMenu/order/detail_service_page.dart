@@ -1,57 +1,76 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_zoom_drawer/flutter_zoom_drawer.dart';
+import 'package:get/get.dart';
+import 'package:toc_toc_prof/src/Services/controller_order.dart';
 import 'package:toc_toc_prof/src/models/order.dart';
 import 'package:toc_toc_prof/src/models/order/area.dart';
+import 'package:toc_toc_prof/src/ui/home/sectionsMenu/order/location_order_page.dart';
+import 'package:toc_toc_prof/src/ui/home/sectionsMenu/order/status_order_page.dart';
 import 'package:toc_toc_prof/src/ui/home/widgetsServicesSchedule/widgets.dart';
+import 'package:toc_toc_prof/src/ui/widgets/loading_progress.dart';
 import 'package:toc_toc_prof/src/ui/widgets/widgets_generic.dart';
 import 'package:toc_toc_prof/src/utils/colors.dart';
 import 'package:toc_toc_prof/src/utils/fonts.dart';
 import 'package:toc_toc_prof/src/utils/functions_utils.dart';
 import 'package:toc_toc_prof/src/utils/strings.dart';
 
-class DetailServicePage extends StatelessWidget {
+class DetailServicePage extends StatefulWidget {
   final Order order;
   const DetailServicePage({Key? key, required this.order}) : super(key: key);
 
   @override
+  State<DetailServicePage> createState() => _DetailServicePageState();
+}
+
+class _DetailServicePageState extends State<DetailServicePage> {
+  final controllerOrder = Get.put(ControllerOrder());
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Column(
+      body: Stack(
         children: [
-          appBarCustom(
-              context,
-              Strings.schedule,
-              IconButton(
-                icon: const Icon(
-                  Icons.arrow_back_ios_new,
-                  color: Colors.white,
-                ),
-                onPressed: () => Navigator.pop(context),
-              ),
-              IconButton(
-                  icon: Image.asset("assets/imgs/ic_notifications.png"),
-                  onPressed: null)),
-          Expanded(
-            child: SingleChildScrollView(
-              child: Column(
-                children: [
-                  itemHeaderClient(order),
-                  itemDataService(),
-                  sectionOtherActivities(),
-                  sectionComments(),
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 10, vertical: 5),
-                    child: buttonCustom(
-                            (){},
-                        Strings.startRoute,
-                        CustomColors.dark_blue_300),
+          Column(
+            children: [
+              appBarCustom(
+                  context,
+                  Strings.schedule,
+                  IconButton(
+                    icon: const Icon(
+                      Icons.arrow_back_ios_new,
+                      color: Colors.white,
+                    ),
+                    onPressed: () => Navigator.pop(context),
                   ),
-                  const SizedBox(height: 30),
-                ],
-              ),
-            ),
-          )
+                  IconButton(
+                      icon: Image.asset("assets/imgs/ic_notifications.png"),
+                      onPressed: null)),
+              Expanded(
+                child: SingleChildScrollView(
+                  child: Column(
+                    children: [
+                      itemHeaderClient(widget.order),
+                      itemDataService(),
+                      sectionOtherActivities(),
+                      sectionComments(),
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 10, vertical: 5),
+                        child: buttonCustom(
+                                ()=>pushPageCustom(  StatusOrderPage(order: widget.order,)),
+                            Strings.startRoute,
+                            CustomColors.dark_blue_300),
+                      ),
+                      const SizedBox(height: 30),
+                    ],
+                  ),
+                ),
+              )
+            ],
+          ),
+          Obx(()=> Visibility(
+              visible: controllerOrder.isLoading.value,
+              child: const LoadingProgress()))
         ],
       ),
     );
@@ -61,7 +80,7 @@ class DetailServicePage extends StatelessWidget {
     return Container(
       width: double.infinity,
       margin: const EdgeInsets.all(15),
-      decoration: const BoxDecoration(
+      decoration:  const BoxDecoration(
           borderRadius: BorderRadius.all(Radius.circular(15)),
           color: CustomColors.light_blue),
       child: SizedBox(
@@ -120,7 +139,9 @@ class DetailServicePage extends StatelessWidget {
                           const SizedBox(
                             height: 10,
                           ),
-                          buttonCustomIconOutLine(() {},
+                          buttonCustomIconOutLine((){
+                            pushPageCustom( LocationOrderPage(address: order.address!,));
+                          },
                               Strings.viewLocation, Colors.white,Icons.arrow_forward_ios_rounded),
                           const SizedBox(
                             height: 10,
@@ -151,25 +172,25 @@ class DetailServicePage extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text(
-                Strings.serviceNum,
-                style: TextStyle(
+               Text(
+                Strings.serviceNum+"${widget.order.id??'0'}",
+                style: const TextStyle(
                     fontSize: 19,
                     fontFamily: Fonts.fontSemiBold,
                     color: CustomColors.light_blue),
               ),
               const Divider(),
               const SizedBox(height: 10,),
-              itemService(Strings.date,formatDate(order.createdAt??DateTime.now(),  'dd-MM-yyyy', "es_CO")),
-              itemService(Strings.service, typeService(order.type??'')),
-              itemService(Strings.hour,  formatDate(order.createdAt??DateTime.now(),  'h:mm a', "es_CO")),
-              itemService(Strings.zone, order.address?.typeHouse??''),
+              itemService(Strings.date, widget.order.suborders!.isNotEmpty?widget.order.suborders![0].dateOrder??'':'dd-MM-yyyy'),
+              itemService(Strings.service, typeService(widget.order.type??'')),
+              itemService(Strings.hour,  widget.order.suborders!.isNotEmpty?widget.order.suborders![0].startHour??'':'h:mm a'),
+              itemService(Strings.zone, widget.order.address?.typeHouse??''),
               const SizedBox(height: 20,),
-              itemService(Strings.neighborhood, order.address?.neighborhood??''),
+              itemService(Strings.neighborhood, widget.order.address?.neighborhood??''),
               //itemService(Strings.location, "kk uajuq"),
-              itemService(Strings.innerLock,order.address?.interior??''),
+              itemService(Strings.innerLock,widget.order.address?.interior??''),
               const SizedBox(height: 10,),
-              itemService(Strings.indications,order.address?.indication??''),
+              itemService(Strings.indications,widget.order.address?.indication??''),
               const SizedBox(height: 10,),
             ],
           ),
@@ -180,12 +201,12 @@ class DetailServicePage extends StatelessWidget {
 
   Widget listItemsOtherActivities() {
     return ListView.builder(
-      itemCount: order.suborders!.isNotEmpty?  order.suborders![0].areas!.isNotEmpty ?order.suborders![0].areas!.length:0:0,
+      itemCount: widget.order.suborders!.isNotEmpty?  widget.order.suborders![0].areas!.isNotEmpty ?widget.order.suborders![0].areas!.length:0:0,
       padding: const EdgeInsets.only(top: 8),
       physics: const NeverScrollableScrollPhysics(),
       shrinkWrap: true,
       itemBuilder: (_, int index) {
-        return itemOtherActivities(order.suborders![0].areas![index].area!);
+        return itemOtherActivities(widget.order.suborders![0].areas![index].area!);
       },
     );
   }
@@ -332,7 +353,7 @@ class DetailServicePage extends StatelessWidget {
               ),
               const Divider(),
                Text(
-                order.comments??'',
+                widget.order.comments??'',
                 style: const TextStyle(
                     fontSize: 17,
                     fontFamily: Fonts.fontBook,

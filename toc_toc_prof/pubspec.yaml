@@ -47,6 +47,11 @@ dependencies:
   http: ^0.13.4
   encrypt: ^5.0.1
   simple_animations: ^4.0.1
+  google_maps_flutter: ^2.0.11
+  url_launcher: ^6.0.0
+  dotted_line: ^3.1.0
+  tutorial_coach_mark: ^1.2.0
+  feature_discovery: ^0.14.0
 
 dev_dependencies:
   flutter_test:

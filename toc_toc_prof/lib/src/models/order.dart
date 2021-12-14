@@ -1,5 +1,6 @@
+import 'package:toc_toc_prof/src/models/order/client.dart';
+import 'package:toc_toc_prof/src/models/order/status_tracking.dart';
 import 'package:toc_toc_prof/src/models/professional.dart';
-import 'package:toc_toc_prof/src/models/order/status_order.dart';
 import 'package:toc_toc_prof/src/models/order/suborder.dart';
 
 import 'address.dart';
@@ -19,6 +20,8 @@ class Order {
     this.address,
     this.orderStatus,
     this.professional,
+    this.client,
+    this.createdAt
   });
 
   int? id;
@@ -32,8 +35,10 @@ class Order {
   String? type;
   List<Suborder>? suborders;
   Address? address;
-  OrderStatus? orderStatus;
+  StatusTracking? orderStatus;
   Professional? professional;
+  Client? client;
+  DateTime? createdAt;
 
   factory Order.fromJson(Map<String, dynamic> json) => Order(
     id: json["id"],
@@ -47,8 +52,10 @@ class Order {
     type: json["type"],
     suborders: List<Suborder>.from(json["suborders"].map((x) => Suborder.fromJson(x))),
     address: Address.fromJson(json["address"]),
-    orderStatus: json["orderStatus"]==null?null:OrderStatus.fromJson(json["orderStatus"]),
+    orderStatus: json["orderStatus"]==null?null:StatusTracking.fromJson(json["orderStatus"]),
     professional: Professional.fromJson(json["professional"]),
+    client: Client.fromJson(json["user"]),
+    createdAt: DateTime.parse(json["createdAt"]),
   );
 
 

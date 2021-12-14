@@ -57,7 +57,6 @@ class Tour extends StatelessWidget {
                       backgroundColor: MaterialStateProperty.all<Color>(
                           CustomColors.light_blue)),
                   onPressed: () {
-                        _prefs.tourShowed = true;
                         pushPageCustom(const Login());
                   },
                   child: Padding(

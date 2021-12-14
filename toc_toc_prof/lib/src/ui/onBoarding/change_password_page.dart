@@ -105,7 +105,9 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
                             margin: const EdgeInsets.symmetric(
                                 horizontal: 16, vertical: 8),
                             height: 50,
-                            child: inputTexFieldPwd(_controllerPassword, false, (){}, Strings.hintPwd),
+                            child: Obx(()=> inputTexFieldPwd(_controllerPassword, providerOnBoarding.isViewPWD.value, (){
+                              providerOnBoarding.isViewPWD.value =!providerOnBoarding.isViewPWD.value;
+                            }, Strings.hintPwd)),
                           ),
                           const SizedBox(height: 5),
                           Container(
@@ -120,7 +122,18 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
                             margin: const EdgeInsets.symmetric(
                                 horizontal: 16, vertical: 8),
                             height: 50,
-                            child: inputTexFieldPwd(_controllerPasswordRepeat, false, (){}, Strings.hintPwd),
+                            child: Obx(()=> inputTexFieldPwd(_controllerPasswordRepeat,providerOnBoarding.isViewPWD.value, (){
+                                providerOnBoarding.isViewPWD.value =!providerOnBoarding.isViewPWD.value;
+                              }, Strings.hintPwd),
+                            ),
+                          ),
+                          Container(
+                            alignment: Alignment.centerLeft,
+                            margin: const EdgeInsets.symmetric(horizontal: 17),
+                            child: const Text(
+                              Strings.regexPwd,
+                              style: TextStyle(color: CustomColors.dark_blue_300, fontFamily: Fonts.fontBook,fontSize: 11),
+                            ),
                           ),
                           const SizedBox(height: 20),
                           Container(
@@ -153,7 +166,7 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
     if(validateFields()){
      actionChangePassword();
     }else{
-      showSnackBar(msgError);
+      showSnackBarError(msgError);
     }
   }
 
@@ -168,6 +181,10 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
       msgError = Strings.incorrectPwd;
       return false;
     }
+    else if(!validatePwd(_controllerPassword.text)){
+      msgError = Strings.regexPwd;
+      return false;
+    }
     return true;
   }
 
@@ -179,10 +196,10 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
           showSnackBar(response);
           pushReplaceAllPageCustom(const Login());
           }, onError: (error) {
-          showSnackBar(error);
+          showSnackBarError(error);
         });
       } else {
-        showSnackBar(Strings.errorInternet);
+        showSnackBarError(Strings.errorInternet);
       }
     });
   }

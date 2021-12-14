@@ -6,7 +6,7 @@ import 'package:toc_toc_prof/src/ui/widgets/widgets_generic.dart';
 import 'package:toc_toc_prof/src/utils/preferences.dart';
 import 'package:toc_toc_prof/src/ui/home/menuDrawer/home_page.dart';
 import 'package:toc_toc_prof/src/ui/onBoarding/tour.dart';
-
+import 'package:toc_toc_prof/src/Services/provider_on_boarding.dart';
 
 class Splash extends StatefulWidget {
   const Splash({Key? key}) : super(key: key);
@@ -16,47 +16,50 @@ class Splash extends StatefulWidget {
 }
 
 class _SplashState extends State<Splash> with SingleTickerProviderStateMixin {
-  late final AnimationController _animationController;
+  AnimationController? _animationController;
   Preferences preferences = Preferences();
 
   @override
-  void initState(){
-    _animationController = AnimationController(vsync: this);
-    _animationController.addStatusListener((status) {
-      if( status == AnimationStatus.completed){
-        Get.off(()=>  preferences.tourShowed == true && preferences.tokenAuth != '0'
-            ? const HomePage():
-        preferences.tourShowed == true ? const Login():
-        const Tour());
-      }
-    });
+  void dispose() {
+    _animationController!.dispose();
+    super.dispose();
+  }
+
+  @override
+  void initState() {
+    _animationController = AnimationController(vsync: this, duration: const Duration(milliseconds: 1700));
+    _animationController!.value = 0;
+    _initAnimation();
+    Future.delayed(const Duration(milliseconds: 3000),(){validateInitApp();});
     super.initState();
   }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: SizedBox(
-        child: Lottie.asset(
-            'assets/lottie/splash.json',fit: BoxFit.fill,
-        controller: _animationController, onLoaded: (composition){
-          _animationController
-          ..duration = composition.duration
-            ..forward();
-            }),
+        child: Lottie.asset('assets/lottie/splash.json',
+            fit: BoxFit.contain,
+            controller: _animationController,
+            repeat: true,
+            onLoaded: (composition) {
+          _animationController!..duration = composition.duration;
+        }),
       ),
     );
   }
 
-  Widget validateInitApp(){
-    if(preferences.tourShowed == true && preferences.tokenAuth != '0' ){
-     return pushReplaceAllPageCustom( const HomePage());
-    }else if(!preferences.tourShowed ){
-      return pushReplaceAllPageCustom(const Login());
-    }else{
-      return pushReplaceAllPageCustom(const Tour());
-    }
-
+   validateInitApp() async{
+     final providerOnBoarding = ProviderOnBoarding();
+     await providerOnBoarding.getAccessTokenApp();
+    Get.off(()=>  preferences.tourShowed == true && preferences.tokenAuth != '0' ? const HomePage():
+    preferences.tourShowed == true ? const Login():
+    const Tour());
   }
 
-
+  /*Init Animation*/
+  _initAnimation() async {
+    _animationController!.duration = const Duration(milliseconds: 1700);
+    _animationController!.repeat();
+  }
 }
