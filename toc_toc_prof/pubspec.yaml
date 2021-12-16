@@ -104,6 +104,9 @@ flutter:
     - family: Dosis-Book
       fonts:
         - asset: fonts/Dosis-Book.ttf
+    - family: Dosis-Regular
+      fonts:
+        - asset: fonts/Dosis-Regular.ttf
   #       - asset: fonts/Schyler-Italic.ttf
   #         style: italic
   #   - family: Trajan Pro

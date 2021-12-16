@@ -1,31 +1,319 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_zoom_drawer/flutter_zoom_drawer.dart';
-import 'package:toc_toc_prof/src/ui/widgets/widgets_generic.dart';
+import 'package:toc_toc_prof/src/utils/colors.dart';
+import 'package:toc_toc_prof/src/utils/fonts.dart';
+import 'package:toc_toc_prof/src/utils/preferences.dart';
 import 'package:toc_toc_prof/src/utils/strings.dart';
 
-class ProfilePage extends StatelessWidget {
+class ProfilePage extends StatefulWidget {
   const ProfilePage({Key? key}) : super(key: key);
 
   @override
+  State<ProfilePage> createState() => _ProfilePageState();
+}
+
+class _ProfilePageState extends State<ProfilePage> {
+  final _controllerName = TextEditingController();
+  final _controllerEmail= TextEditingController();
+  final _controllerphone= TextEditingController();
+  final _prefs = Preferences();
+
+  @override
+  void initState() {
+  }
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Column(
-        children: [
-          appBarCustom(context, Strings.profile,  IconButton(
-            icon: const Icon(
-              Icons.menu,
-              color: Colors.white,
-            ),
-            onPressed: () => ZoomDrawer.of(context)!.toggle(),
-          ), const IconButton(
-              icon: Icon(
-                  Icons.menu,
-                  color: Colors.transparent,
+        backgroundColor: CustomColors.dark_blue_300,
+        body: SafeArea(
+          child: Stack(
+            children: <Widget>[
+              Column(
+                children: [
+                  Container(
+                    color: CustomColors.dark_blue_300,
+                    height: MediaQuery.of(context).size.height * 0.40,
+                  ),
+                  Expanded(
+                      child: Container(
+                    color: CustomColors.white_500,
+                  ))
+                ],
               ),
-              onPressed: null)),
-        ],
-      ),
-    );
+              SingleChildScrollView(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    SizedBox(
+                      height: MediaQuery.of(context).size.height * 0.28,
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.all(12),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.start,
+                              children: [
+                                InkWell(
+                                  onTap: () => ZoomDrawer.of(context)!.toggle(),
+                                  child: const Align(
+                                    alignment: Alignment.centerLeft,
+                                    child: Image(
+                                      fit: BoxFit.cover,
+                                      image: AssetImage(
+                                          'assets/imgs/ic_arrow_back.png'),
+                                      height: 30,
+                                      width: 30,
+                                    ),
+                                  ),
+                                ),
+                                SizedBox(
+                                    width: MediaQuery.of(context).size.width *
+                                        0.3),
+                                const Text(
+                                  Strings.profile,
+                                  style: TextStyle(
+                                      color: Colors.white,
+                                      fontSize: 22,
+                                      fontFamily: Fonts.fontSemiBold),
+                                ),
+                              ],
+                            ),
+                          ),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Container(
+                                height: 120,
+                                width: 120,
+                                decoration: const BoxDecoration(
+                                  shape: BoxShape.circle,
+                                ),
+                                child: const Image(
+                                  image: AssetImage(
+                                    "assets/imgs/ic_logo.png",
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(width: 5),
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                mainAxisAlignment: MainAxisAlignment.start,
+                                children:  [
+                                  const Text("Alejandra Molina",
+                                      style: TextStyle(
+                                          color: Colors.white,
+                                          fontSize: 18,
+                                          fontFamily: Fonts.fontBook)),
+                                  const Text("profesional de limpieza",
+                                      style: TextStyle(
+                                          color: Colors.white,
+                                          fontSize: 12,
+                                          fontFamily: Fonts.fontBook)),
+                                  const SizedBox(height: 3),
+                                  Container(
+                                    width: MediaQuery.of(context).size.width*0.35,
+                                    height: 1,
+                                    color: CustomColors.white,
+                                    child:const Text("eeee")
+                                  ),
+                                  const SizedBox(height: 2),
+                                  Row(
+                                    mainAxisAlignment: MainAxisAlignment.start,
+                                    children: const [
+                                      Text(
+                                        Strings.rating,
+                                        style: TextStyle(
+                                            color: Colors.white,
+                                            fontSize: 16,
+                                            fontFamily: Fonts.fontBook),
+                                      ),
+                                      SizedBox(width: 5),
+                                      Image(
+                                        width: 15,
+                                        height: 15,
+                                        image: AssetImage(
+                                          "assets/imgs/ic_rating.png",
+                                        ),
+                                      ),
+                                      SizedBox(
+                                        width: 1,
+                                      ),
+                                      Text(
+                                        "5",
+                                        style: TextStyle(
+                                            color: Colors.white,
+                                            fontSize: 16,
+                                            fontFamily: Fonts.fontRegular),
+                                      ),
+                                    ],
+                                  )
+                                ],
+                              )
+                            ],
+                          )
+                        ],
+                      ),
+                    ),
+                    //Form Data
+                    Form(
+                      child: Container(
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(23),
+                          color: CustomColors.white,
+                            boxShadow: [
+                              BoxShadow(
+                                color: CustomColors.white_800.withOpacity(0.2),
+                                spreadRadius: 0.1,
+                                blurRadius: 7,
+                                offset: const Offset(0, 1),
+                              )
+                            ]
+                        ),
+                        margin:const EdgeInsets.symmetric(horizontal: 20),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 40),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              //Name
+                              const Padding(
+                                padding:  EdgeInsets.symmetric(horizontal: 16),
+                                child: Text(
+                                    Strings.name_completed,
+                                  style: TextStyle(
+                                      color: CustomColors.dark_blue_300,
+                                      fontSize: 16,
+                                      fontFamily: Fonts.fontRegular),
+                                ),
+                              ),
+                              Container(
+                                margin: const EdgeInsets.symmetric(
+                                    horizontal: 16, vertical: 5),
+                                height: 50,
+                                child: TextField(
+                                  controller: _controllerName,
+                                  enabled: false,
+                                  decoration: InputDecoration(
+                                    filled: true,
+                                    fillColor:
+                                    CustomColors.white_100.withOpacity(0.3),
+                                    enabledBorder: const OutlineInputBorder(
+                                        borderSide: BorderSide(
+                                            color: CustomColors.white)),
+                                    focusedBorder: const OutlineInputBorder(
+                                        borderSide: BorderSide(
+                                            color: CustomColors.dark_blue_300)),
+                                    prefixIcon: const Icon(
+                                      CupertinoIcons.person,
+                                      color: CustomColors.dark_blue_300,
+                                    ),
+                                    hintText: "Alejandra Molina",
+                                    hintStyle: TextStyle(
+                                        color: CustomColors.gray.withOpacity(0.65),
+                                        fontFamily: Fonts.fontBook),
+                                  ),
+                                  style:
+                                  const TextStyle(fontFamily: Fonts.fontBook),
+                                ),
+                              ),
+                              SizedBox(height: 10),
+                              //Email
+                              const Padding(
+                                padding:  EdgeInsets.symmetric(horizontal: 16),
+                                child: Text(
+                                  Strings.email,
+                                  style: TextStyle(
+                                      color: CustomColors.dark_blue_300,
+                                      fontSize: 16,
+                                      fontFamily: Fonts.fontRegular),
+                                ),
+                              ),
+                              Container(
+                                margin: const EdgeInsets.symmetric(
+                                    horizontal: 16, vertical: 5),
+                                height: 50,
+                                child: TextField(
+                                  controller: _controllerEmail,
+                                  decoration: InputDecoration(
+                                    filled: true,
+                                    enabled: false,
+                                    fillColor:
+                                    CustomColors.white_100.withOpacity(0.3),
+                                    enabledBorder: const OutlineInputBorder(
+                                        borderSide: BorderSide(
+                                            color: CustomColors.white)),
+                                    focusedBorder: const OutlineInputBorder(
+                                        borderSide: BorderSide(
+                                            color: CustomColors.dark_blue_300)),
+                                    prefixIcon: const Icon(
+                                      CupertinoIcons.mail,
+                                      color: CustomColors.dark_blue_300,
+                                    ),
+                                    hintText: "Alejandra@gmail.com",
+                                    hintStyle: TextStyle(
+                                        color: CustomColors.gray.withOpacity(0.65),
+                                        fontFamily: Fonts.fontBook),
+                                  ),
+                                  style:
+                                  const TextStyle(fontFamily: Fonts.fontBook),
+                                ),
+                              ),
+                              SizedBox(height: 10),
+                              //Phone
+                              const Padding(
+                                padding:  EdgeInsets.symmetric(horizontal: 16),
+                                child: Text(
+                                  Strings.phone,
+                                  style: TextStyle(
+                                      color: CustomColors.dark_blue_300,
+                                      fontSize: 16,
+                                      fontFamily: Fonts.fontRegular),
+                                ),
+                              ),
+                              Container(
+                                margin: const EdgeInsets.symmetric(
+                                    horizontal: 16, vertical: 5),
+                                height: 50,
+                                child: TextField(
+                                  controller: _controllerphone,
+                                  decoration: InputDecoration(
+                                    filled: true,
+                                    enabled: false,
+                                    fillColor:
+                                    CustomColors.white_100.withOpacity(0.3),
+                                    enabledBorder: const OutlineInputBorder(
+                                        borderSide: BorderSide(
+                                            color: CustomColors.white)),
+                                    focusedBorder: const OutlineInputBorder(
+                                        borderSide: BorderSide(
+                                            color: CustomColors.dark_blue_300)),
+                                    prefixIcon: const Icon(
+                                      CupertinoIcons.phone,
+                                      color: CustomColors.dark_blue_300,
+                                    ),
+                                    hintText: "3124831095",
+                                    hintStyle: TextStyle(
+                                        color: CustomColors.gray.withOpacity(0.65),
+                                        fontFamily: Fonts.fontBook),
+                                  ),
+                                  style:
+                                  const TextStyle(fontFamily: Fonts.fontBook),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    )
+                  ],
+                ),
+              )
+            ],
+          ),
+        ));
   }
-
 }

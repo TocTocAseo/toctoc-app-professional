@@ -23,6 +23,7 @@ class Strings {
   static const String hour = 'Hora:';
   static const String viewService = 'Ver servicio';
   static const String viewLocation = 'Ver ubicación';
+  static const String rating = 'Mi calificación';
 
   static const String neighborhood = 'Barrio:';
   static const String location = 'Localidad:';
@@ -78,4 +79,9 @@ class Strings {
   static const String emptyPwdRepeat =          'Por favor escribe nuevamente tu contraseña.';
   static const String incorrectPwd =             'Por favor verifica que sean iguales las contraseñas.';
   static const String regexPwd =             'Tu contraseña debe contener una letra mayúscula, una letra minúscula, un número y 8 carácteres como mínimo.';
+
+  /*Profile*/
+  static const String name_completed =   'Nombre completo';
+  static const String email =   'Correo electrónico';
+  static const String phone =   'Numero de celular';
 }
