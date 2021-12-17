@@ -53,13 +53,15 @@ Widget appBarCustom(BuildContext context, String title,Widget iconLeft, Widget i
                 fontFamily: Fonts.fontSemiBold
             ),
           ),
-          iconRight,
+          Padding(
+            padding: const EdgeInsets.only(right: 15),
+            child: iconRight,
+          ),
         ],
       ),
     ),
   );
 }
-
 Widget inputTexField(TextEditingController controllerText,IconData icon, Color colorIcon,String textHint){
   return TextField(
     controller: controllerText ,
@@ -156,7 +158,7 @@ Widget buttonCustom(Function action,String textBtn,Color bgColor){
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 10),
         child: Text(textBtn, style: const TextStyle(
-            fontSize: 19, color: CustomColors.white,
+            fontSize: 21, color: CustomColors.white,
             fontFamily: Fonts.fontMedium
         ),),
       ),
@@ -178,6 +180,7 @@ Widget buttonCustomOutLine(Function action,String textBtn,Color bgColor){
         textBtn,
         style: TextStyle(
           fontFamily: Fonts.fontSemiBold,
+          fontSize: 16,
           color: bgColor
         ),
       ),
@@ -302,6 +305,54 @@ Widget emptySchedule(){
   );
 }
 
+Widget isEmpty(BuildContext context , String title, String subTitle){
+  return   Padding(padding: const EdgeInsets.only( top: 20, left:10, right: 10),
+    child: Container(
+      height: MediaQuery.of(context).size.height*0.85,
+      decoration: const BoxDecoration(
+          borderRadius: BorderRadius.only(
+              topLeft: Radius.circular(12),
+              topRight: Radius.circular(12)),
+          color: CustomColors.white),
+      child:  Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Image(
+            width: MediaQuery.of(context).size.width*0.5,
+            height: MediaQuery.of(context).size.width*0.5,
+            image: AssetImage('assets/imgs/ic_empty.png'),
+          ),
+          const SizedBox(
+            height: 20,
+          ),
+           Text(
+            title,
+            style: const TextStyle(
+                color: CustomColors.dark_blue_300,
+                fontSize: 21,
+                fontFamily: Fonts.fontSemiBold),
+          ),const SizedBox(
+            height: 20,
+          ),
+           Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 40),
+            child: Text(
+             subTitle,
+              style: const TextStyle(
+                  color: CustomColors.dark_gray,
+                  fontSize: 18,
+                  fontFamily: Fonts.fontBook),
+              textAlign: TextAlign.center,
+
+            ),
+          )
+
+        ],
+      ),
+    ),
+  );
+}
+
 /*Decoration textField code phone*/
 BoxDecoration get decorationTextFieldCodePhone {
   return BoxDecoration(
@@ -374,6 +425,7 @@ showSnackBarError(String message){
                 textAlign: TextAlign.center,
                 style: const TextStyle(
                     fontFamily: Fonts.fontBook,
+                    fontSize: 16,
                     color: CustomColors.dark_blue_300,
                     ),
               ),

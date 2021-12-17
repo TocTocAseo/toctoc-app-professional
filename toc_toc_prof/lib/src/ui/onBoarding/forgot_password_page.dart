@@ -11,7 +11,7 @@ import 'package:toc_toc_prof/src/ui/widgets/loading_progress.dart';
 import 'package:toc_toc_prof/src/ui/widgets/widgets_generic.dart';
 import 'package:toc_toc_prof/src/utils/colors.dart';
 import 'package:toc_toc_prof/src/utils/fonts.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+//import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:toc_toc_prof/src/utils/functions_utils.dart';
 import 'package:toc_toc_prof/src/utils/strings.dart';
 
@@ -86,17 +86,17 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
                       child: Column(
                         children: [
                           const SizedBox(height: 25),
-                          Text(
-                            AppLocalizations.of(context)!.recoverPassword,
-                            style: const TextStyle(
+                          const Text(
+                            Strings.recoverPassword,
+                            style: TextStyle(
                                 color: CustomColors.light_blue,
                                 fontFamily: Fonts.fontSemiBold,
                                 fontSize: 24),
                           ),
                           const SizedBox(height: 8),
-                          Text(
-                            AppLocalizations.of(context)!.pleaseEmail,
-                            style: const TextStyle(
+                          const Text(
+                           Strings.pleaseEmail,
+                            style: TextStyle(
                                 color: CustomColors.dark_blue_300,
                                 fontFamily: Fonts.fontMedium),
                           ),
@@ -108,14 +108,14 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
                                 controllerEmail,
                                 CupertinoIcons.mail,
                                 CustomColors.dark_blue_300,
-                                AppLocalizations.of(context)!.email),
+                                Strings.email),
                           ),
                           Container(
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 10, vertical: 5),
                             child: buttonCustom(
                                 ()=>callRecoveryPWD(),
-                                AppLocalizations.of(context)!.send,
+                                Strings.send,
                                 CustomColors.dark_blue_300),
                           ),
                           const SizedBox(height: 30),

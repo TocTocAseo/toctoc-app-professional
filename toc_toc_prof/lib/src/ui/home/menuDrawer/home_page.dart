@@ -48,15 +48,15 @@ class _HomePageState extends State<HomePage> {
   getScreen() {
     switch (currentItem.index) {
       case 1:
-        return const ScheduleServicePage();
+        return  const ScheduleServicePage();
       case 2:
         return const ProfilePage();
       case 3:
-        return const NotificationsPage();
+        return  const NotificationsPage();
       case 4:
-        return const HistoryPage();
+        return const  HistoryPage();
       case 5:
-        return const HelpCenterPage();
+        return  const HelpCenterPage();
     }
   }
 

@@ -66,7 +66,7 @@ class _ScheduleServicePageState extends State<ScheduleServicePage> {
                         Text(
                           "Hola, Test",
                           style: TextStyle(
-                              fontSize: 20,
+                              fontSize: 23,
                               fontFamily: Fonts.fontSemiBold,
                               color: CustomColors.light_blue),
                         ),
@@ -76,21 +76,27 @@ class _ScheduleServicePageState extends State<ScheduleServicePage> {
                         Text(
                           Strings.great,
                           style: TextStyle(
-                              fontSize: 16,
+                              fontSize: 19,
                               fontFamily: Fonts.fontSemiBold,
                               color: CustomColors.dark_blue_300),
+                        ),
+                        SizedBox(
+                          height:3,
                         ),
                         Text(
                           Strings.newServiceSchedule,
                           style: TextStyle(
-                              fontSize: 16,
+                              fontSize: 18,
                               fontFamily: Fonts.fontBook,
                               color: CustomColors.dark_blue_300),
+                        ),
+                        SizedBox(
+                          height: 3,
                         ),
                         Text(
                           Strings.letsGo,
                           style: TextStyle(
-                              fontSize: 16,
+                              fontSize: 19,
                               fontFamily: Fonts.fontSemiBold,
                               color: CustomColors.dark_blue_300),
                         ),

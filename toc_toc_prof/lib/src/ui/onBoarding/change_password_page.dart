@@ -8,7 +8,7 @@ import 'package:toc_toc_prof/src/ui/widgets/loading_progress.dart';
 import 'package:toc_toc_prof/src/ui/widgets/widgets_generic.dart';
 import 'package:toc_toc_prof/src/utils/colors.dart';
 import 'package:toc_toc_prof/src/utils/fonts.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+//import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:toc_toc_prof/src/utils/functions_utils.dart';
 import 'package:toc_toc_prof/src/utils/strings.dart';
 
@@ -85,9 +85,9 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
                       child: Column(
                         children: [
                           const SizedBox(height: 25),
-                          Text(
-                            AppLocalizations.of(context)!.recoverPassword,
-                            style: const TextStyle(
+                          const Text(
+                            Strings.recoverPassword,
+                            style: TextStyle(
                                 color: CustomColors.light_blue,
                                 fontFamily: Fonts.fontSemiBold,
                                 fontSize: 24),
@@ -96,9 +96,9 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
                           Container(
                             alignment: Alignment.centerLeft,
                             margin: const EdgeInsets.symmetric(horizontal: 16),
-                            child: Text(
-                              AppLocalizations.of(context)!.password,
-                              style: const TextStyle(color: CustomColors.dark_blue_300, fontFamily: Fonts.fontBook),
+                            child: const Text(
+                              Strings.password,
+                              style: TextStyle(color: CustomColors.dark_blue_300, fontFamily: Fonts.fontBook),
                             ),
                           ),
                           Container(

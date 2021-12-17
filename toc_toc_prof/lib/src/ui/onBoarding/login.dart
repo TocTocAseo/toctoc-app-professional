@@ -9,7 +9,7 @@ import 'package:toc_toc_prof/src/ui/onBoarding/forgot_password_page.dart';
 import 'package:toc_toc_prof/src/ui/widgets/loading_progress.dart';
 import 'package:toc_toc_prof/src/ui/widgets/widgets_generic.dart';
 import 'package:toc_toc_prof/src/utils/colors.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+//import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:toc_toc_prof/src/utils/fonts.dart';
 import 'package:toc_toc_prof/src/utils/functions_utils.dart';
 import 'package:toc_toc_prof/src/utils/strings.dart';
@@ -66,9 +66,9 @@ class _LoginState extends State<Login> {
                         const SizedBox(
                           height: 18,
                         ),
-                        Text(
-                          AppLocalizations.of(context)!.login,
-                          style: const TextStyle(
+                        const Text(
+                          Strings.login,
+                          style: TextStyle(
                               color: CustomColors.white,
                               fontFamily: "Dosis-SemiBold",
                               fontSize: 28),
@@ -97,9 +97,9 @@ class _LoginState extends State<Login> {
                           Container(
                             alignment: Alignment.centerLeft,
                             margin: const EdgeInsets.symmetric(horizontal: 16),
-                            child: Text(
-                              AppLocalizations.of(context)!.email,
-                              style: const TextStyle(
+                            child: const Text(
+                              Strings.email,
+                              style: TextStyle(
                                   color: CustomColors.dark_blue_300,
                                   fontFamily: "Dosis-Book"),
                             ),
@@ -125,7 +125,7 @@ class _LoginState extends State<Login> {
                                   CupertinoIcons.mail,
                                   color: CustomColors.dark_blue_300,
                                 ),
-                                hintText: AppLocalizations.of(context)!.email,
+                                hintText: Strings.email,
                                 hintStyle: TextStyle(
                                     color: CustomColors.gray.withOpacity(0.65),
                                     fontFamily: Fonts.fontBook),
@@ -141,9 +141,9 @@ class _LoginState extends State<Login> {
                             alignment: Alignment.centerLeft,
                             margin: const EdgeInsets.symmetric(
                                 horizontal: 16, vertical: 8),
-                            child: Text(
-                              AppLocalizations.of(context)!.password,
-                              style: const TextStyle(
+                            child: const Text(
+                              Strings.password,
+                              style: TextStyle(
                                   color: CustomColors.dark_blue_300,
                                   fontFamily: Fonts.fontBook),
                             ),
@@ -178,7 +178,7 @@ class _LoginState extends State<Login> {
                                   },
                                 ),
                                 hintText:
-                                    AppLocalizations.of(context)!.password,
+                                    Strings.password,
                                 hintStyle: TextStyle(
                                     color: CustomColors.gray.withOpacity(0.65),
                                     fontFamily: Fonts.fontBook),
@@ -192,9 +192,9 @@ class _LoginState extends State<Login> {
                                 transition: Transition.rightToLeft,
                                 curve: Curves.decelerate,
                                 duration: const Duration(milliseconds: 500)),
-                            child: Text(
-                              AppLocalizations.of(context)!.forgotPassword,
-                              style: const TextStyle(
+                            child: const Text(
+                              Strings.forgotPassword,
+                              style: TextStyle(
                                   decoration: TextDecoration.underline,
                                   fontFamily: "Dosis-Medium",
                                   fontSize: 15),
@@ -221,12 +221,12 @@ class _LoginState extends State<Login> {
                                         MaterialStateProperty.all<Color>(
                                             CustomColors.dark_blue_300)),
                                 onPressed: ()=> callLogin(),
-                                child: Padding(
-                                  padding: const EdgeInsets.symmetric(
+                                child: const Padding(
+                                  padding: EdgeInsets.symmetric(
                                       horizontal: 40, vertical: 10),
                                   child: Text(
-                                    AppLocalizations.of(context)!.login,
-                                    style: const TextStyle(
+                                    Strings.login,
+                                    style: TextStyle(
                                         fontSize: 19,
                                         color: CustomColors.white,
                                         fontFamily: "Dosis-Medium"),

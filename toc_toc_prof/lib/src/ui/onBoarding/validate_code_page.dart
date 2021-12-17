@@ -7,7 +7,7 @@ import 'package:toc_toc_prof/src/ui/onBoarding/change_password_page.dart';
 import 'package:toc_toc_prof/src/ui/widgets/loading_progress.dart';
 import 'package:toc_toc_prof/src/ui/widgets/widgets_generic.dart';
 import 'package:toc_toc_prof/src/utils/colors.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+//import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:toc_toc_prof/src/utils/fonts.dart';
 import 'package:toc_toc_prof/src/utils/functions_utils.dart';
 import 'package:toc_toc_prof/src/utils/strings.dart';
@@ -85,9 +85,9 @@ class _ValidateCodePageState extends State<ValidateCodePage> {
                      child: Column(
                        children: [
                          const SizedBox(height: 25),
-                         Text(
-                           AppLocalizations.of(context)!.recoverPassword,
-                           style: const TextStyle(
+                         const Text(
+                           Strings.recoverPassword,
+                           style: TextStyle(
                                color: CustomColors.light_blue,
                                fontFamily: Fonts.fontSemiBold,
                                fontSize: 24),

@@ -13,7 +13,7 @@ Widget itemService(String label,String textItem){
       Text(
         label,
         style: const TextStyle(
-            fontSize: 16,
+            fontSize: 18,
             fontFamily: Fonts.fontSemiBold,
             color: CustomColors.dark_blue_300),
       ),
@@ -23,7 +23,7 @@ Widget itemService(String label,String textItem){
           textItem,
           maxLines: 2,
           style: const TextStyle(
-              fontSize: 16,
+              fontSize: 18,
               fontFamily: Fonts.fontBook,
               color: CustomColors.dark_blue_300),
         ),
@@ -46,7 +46,7 @@ Widget itemListService(Order order, BuildContext context){
                Padding(
                 padding: const EdgeInsets.only(left: 10,),
                 child: CircleAvatar(
-                  radius: 30,
+                  radius: 35,
                   backgroundColor: Colors.grey.withOpacity(.3),
                   child: validateUrl(order.client?.photoUrl??'null')?Container():Image.asset("assets/imgs/img_not_found.png",width: 30,),
                 ),
@@ -73,15 +73,15 @@ Widget itemListService(Order order, BuildContext context){
                                   const Text(
                                     Strings.client,
                                     style: TextStyle(
-                                        fontSize: 16,
+                                        fontSize: 18,
                                         fontFamily: Fonts.fontBook,
                                         color: CustomColors.dark_blue_300),
                                   ),
-                                  SizedBox(width: MediaQuery.of(context).size.width*0.2,),
+                                  SizedBox(width: MediaQuery.of(context).size.width*0.1,),
                                   Text(
                                     Strings.serviceNum+"${order.id??'0'}",
                                     style: const TextStyle(
-                                        fontSize: 16,
+                                        fontSize: 18,
                                         fontFamily: Fonts.fontBook,
                                         color: CustomColors.dark_blue_300),
                                   ),
@@ -90,7 +90,7 @@ Widget itemListService(Order order, BuildContext context){
                               Text(
                                 order.client?.fullName??'',
                                 style: const TextStyle(
-                                    fontSize: 16,
+                                    fontSize: 18,
                                     fontFamily: Fonts.fontSemiBold,
                                     color: CustomColors.dark_blue_300),
                               ),

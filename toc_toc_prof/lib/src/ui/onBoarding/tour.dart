@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+//import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:toc_toc_prof/src/ui/onBoarding/login.dart';
 import 'package:toc_toc_prof/src/ui/widgets/widgets_generic.dart';
 import 'package:toc_toc_prof/src/utils/colors.dart';
 import 'package:toc_toc_prof/src/utils/preferences.dart';
+import 'package:toc_toc_prof/src/utils/strings.dart';
 
 class Tour extends StatelessWidget {
 
@@ -29,9 +30,9 @@ class Tour extends StatelessWidget {
             children: [
               Container(
                 alignment: Alignment.center,
-                child: Text(
-                  AppLocalizations.of(context)!.welcome,
-                  style: const TextStyle(
+                child: const Text(
+                  Strings.welcome,
+                  style: TextStyle(
                       color: CustomColors.white,
                       fontSize: 24,
                       fontFamily: "Dosis-SemiBold"),
@@ -41,10 +42,10 @@ class Tour extends StatelessWidget {
               Container(
                 margin: const EdgeInsets.symmetric(horizontal: 20),
                 alignment: Alignment.center,
-                child: Text(
-                  AppLocalizations.of(context)!.invitation,
+                child: const Text(
+                  Strings.invitation,
                   textAlign: TextAlign.center,
-                  style: const TextStyle(
+                  style: TextStyle(
                       color: CustomColors.white,
                       fontSize: 20,
                       fontFamily: "Dosis-Book"),
@@ -59,10 +60,10 @@ class Tour extends StatelessWidget {
                   onPressed: () {
                         pushPageCustom(const Login());
                   },
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 70, vertical: 10),
-                    child: Text(AppLocalizations.of(context)!.start,
-                        style: const TextStyle(
+                  child: const Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 70, vertical: 10),
+                    child: Text(Strings.start,
+                        style: TextStyle(
                             color: CustomColors.white,
                             fontSize: 21,
                             fontFamily: "Dosis-SemiBold")),

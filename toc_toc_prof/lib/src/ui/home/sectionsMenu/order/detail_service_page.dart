@@ -118,21 +118,21 @@ class _DetailServicePageState extends State<DetailServicePage> {
                           const Text(
                             Strings.client,
                             style: TextStyle(
-                                fontSize: 16,
+                                fontSize: 18,
                                 fontFamily: Fonts.fontBook,
                                 color: Colors.white),
                           ),
                           Text(
                             order.client?.fullName??'',
                             style: const TextStyle(
-                                fontSize: 16,
+                                fontSize: 18,
                                 fontFamily: Fonts.fontSemiBold,
                                 color: Colors.white),
                           ),
                            Text(
                              addressClient(order.address!),
                             style: const TextStyle(
-                                fontSize: 16,
+                                fontSize: 18,
                                 fontFamily: Fonts.fontBook,
                                 color: Colors.white),
                           ),
@@ -175,7 +175,7 @@ class _DetailServicePageState extends State<DetailServicePage> {
                Text(
                 Strings.serviceNum+"${widget.order.id??'0'}",
                 style: const TextStyle(
-                    fontSize: 19,
+                    fontSize: 21,
                     fontFamily: Fonts.fontSemiBold,
                     color: CustomColors.light_blue),
               ),
@@ -232,7 +232,7 @@ class _DetailServicePageState extends State<DetailServicePage> {
              Text(
               area.name??'',
               style: const TextStyle(
-                  fontSize: 17,
+                  fontSize: 19,
                   fontFamily: Fonts.fontBook,
                   color: CustomColors.dark_blue_300),
             ),
@@ -274,7 +274,7 @@ class _DetailServicePageState extends State<DetailServicePage> {
           const Text(
             "Cocinar",
             style: TextStyle(
-                fontSize: 17,
+                fontSize: 19,
                 fontFamily: Fonts.fontBook,
                 color: CustomColors.dark_blue_300),
           ),
@@ -299,7 +299,7 @@ class _DetailServicePageState extends State<DetailServicePage> {
               const Text(
                 Strings.otherActivities,
                 style: TextStyle(
-                    fontSize: 19,
+                    fontSize: 21,
                     fontFamily: Fonts.fontSemiBold,
                     color: CustomColors.dark_blue_300),
               ),
@@ -355,7 +355,7 @@ class _DetailServicePageState extends State<DetailServicePage> {
                Text(
                 widget.order.comments??'',
                 style: const TextStyle(
-                    fontSize: 17,
+                    fontSize: 19,
                     fontFamily: Fonts.fontBook,
                     color: CustomColors.dark_blue_300),
               )

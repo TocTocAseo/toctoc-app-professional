@@ -33,7 +33,7 @@ class _ProfilePageState extends State<ProfilePage> {
                 children: [
                   Container(
                     color: CustomColors.dark_blue_300,
-                    height: MediaQuery.of(context).size.height * 0.40,
+                    height: MediaQuery.of(context).size.height * 0.45,
                   ),
                   Expanded(
                       child: Container(
@@ -72,7 +72,7 @@ class _ProfilePageState extends State<ProfilePage> {
                                 ),
                                 SizedBox(
                                     width: MediaQuery.of(context).size.width *
-                                        0.3),
+                                        0.35),
                                 const Text(
                                   Strings.profile,
                                   style: TextStyle(
@@ -83,22 +83,28 @@ class _ProfilePageState extends State<ProfilePage> {
                               ],
                             ),
                           ),
+                          SizedBox(height: 20),
                           Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               Container(
-                                height: 120,
-                                width: 120,
+                                height: 80,
+                                width: 80,
                                 decoration: const BoxDecoration(
                                   shape: BoxShape.circle,
                                 ),
-                                child: const Image(
-                                  image: AssetImage(
-                                    "assets/imgs/ic_logo.png",
+                                child: Container(
+                                  decoration: const BoxDecoration(
+                                      color: Colors.red,
+                                      borderRadius: BorderRadius.all(Radius.circular(100))),
+                                  child: const Image(
+                                    image: AssetImage(
+                                      "assets/imgs/ic_logo.png",
+                                    ),
                                   ),
                                 ),
                               ),
-                              const SizedBox(width: 5),
+                              const SizedBox(width: 10),
                               Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 mainAxisAlignment: MainAxisAlignment.start,
@@ -106,12 +112,12 @@ class _ProfilePageState extends State<ProfilePage> {
                                   const Text("Alejandra Molina",
                                       style: TextStyle(
                                           color: Colors.white,
-                                          fontSize: 18,
+                                          fontSize: 20,
                                           fontFamily: Fonts.fontBook)),
                                   const Text("profesional de limpieza",
                                       style: TextStyle(
                                           color: Colors.white,
-                                          fontSize: 12,
+                                          fontSize: 14,
                                           fontFamily: Fonts.fontBook)),
                                   const SizedBox(height: 3),
                                   Container(
@@ -128,7 +134,7 @@ class _ProfilePageState extends State<ProfilePage> {
                                         Strings.rating,
                                         style: TextStyle(
                                             color: Colors.white,
-                                            fontSize: 16,
+                                            fontSize: 18,
                                             fontFamily: Fonts.fontBook),
                                       ),
                                       SizedBox(width: 5),
@@ -146,7 +152,7 @@ class _ProfilePageState extends State<ProfilePage> {
                                         "5",
                                         style: TextStyle(
                                             color: Colors.white,
-                                            fontSize: 16,
+                                            fontSize: 18,
                                             fontFamily: Fonts.fontRegular),
                                       ),
                                     ],
@@ -158,6 +164,7 @@ class _ProfilePageState extends State<ProfilePage> {
                         ],
                       ),
                     ),
+                    SizedBox(height: 10),
                     //Form Data
                     Form(
                       child: Container(
@@ -186,7 +193,7 @@ class _ProfilePageState extends State<ProfilePage> {
                                     Strings.name_completed,
                                   style: TextStyle(
                                       color: CustomColors.dark_blue_300,
-                                      fontSize: 16,
+                                      fontSize: 18,
                                       fontFamily: Fonts.fontRegular),
                                 ),
                               ),
@@ -214,6 +221,7 @@ class _ProfilePageState extends State<ProfilePage> {
                                     hintText: "Alejandra Molina",
                                     hintStyle: TextStyle(
                                         color: CustomColors.gray.withOpacity(0.65),
+                                        fontSize: 18,
                                         fontFamily: Fonts.fontBook),
                                   ),
                                   style:
@@ -228,7 +236,7 @@ class _ProfilePageState extends State<ProfilePage> {
                                   Strings.email,
                                   style: TextStyle(
                                       color: CustomColors.dark_blue_300,
-                                      fontSize: 16,
+                                      fontSize: 18,
                                       fontFamily: Fonts.fontRegular),
                                 ),
                               ),
@@ -256,6 +264,7 @@ class _ProfilePageState extends State<ProfilePage> {
                                     hintText: "Alejandra@gmail.com",
                                     hintStyle: TextStyle(
                                         color: CustomColors.gray.withOpacity(0.65),
+                                        fontSize: 18,
                                         fontFamily: Fonts.fontBook),
                                   ),
                                   style:
@@ -270,7 +279,7 @@ class _ProfilePageState extends State<ProfilePage> {
                                   Strings.phone,
                                   style: TextStyle(
                                       color: CustomColors.dark_blue_300,
-                                      fontSize: 16,
+                                      fontSize: 18,
                                       fontFamily: Fonts.fontRegular),
                                 ),
                               ),
@@ -298,6 +307,7 @@ class _ProfilePageState extends State<ProfilePage> {
                                     hintText: "3124831095",
                                     hintStyle: TextStyle(
                                         color: CustomColors.gray.withOpacity(0.65),
+                                        fontSize: 18,
                                         fontFamily: Fonts.fontBook),
                                   ),
                                   style:

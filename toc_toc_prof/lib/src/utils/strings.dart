@@ -23,6 +23,7 @@ class Strings {
   static const String hour = 'Hora:';
   static const String viewService = 'Ver servicio';
   static const String viewLocation = 'Ver ubicación';
+  static const String viewDetail = 'Ver detalle';
   static const String rating = 'Mi calificación';
 
   static const String neighborhood = 'Barrio:';
@@ -43,6 +44,24 @@ class Strings {
 
   /*OnBoarding*/
   static const String resendCode  =    'Reenviar código';
+
+  /*Password*/
+  static const String recoverPassword = 'Recupera tu contraseña';
+  static const String password = 'Contraseña';
+  static const String forgotPassword = '¿Olvidaste tu contraseña?';
+
+  /*Email*/
+  static const String pleaseEmail = 'Por favor ingresa tu correo electrónico';
+  static const String email = 'Correo electrónico';
+  static const String send = 'Enviar';
+
+  /*Login*/
+  static const String login = 'Ingresar';
+
+  /*Tour*/
+  static const String welcome = '¡Bienvenido!';
+  static const String invitation = 'Te invitamos a hacer parte de nuestra familia toc toc';
+  static const String start = 'Iniciar';
 
   /*LogOut*/
   static const String logOutMessage        = '¿Está seguro que deseas cerrar sesión?';
@@ -71,17 +90,19 @@ class Strings {
   /*Errors*/
   static const String errorServeTimeOut                   = "Ha ocurrido un error de parte nuestra, por favor vuelve a intentarlo.";
   static const String errorInternet                       = "Parece que tienes problemas de conexion, por favor vuelve a intentarlo.";
-  static const String emptyEmail =               'Por favor escribe un correo electrónico.';
-  static const String invalidEmail =             'Por favor escribe un correo electrónico válido.';
-  static const String emptyPwd =                 'Por favor escribe tu contraseña.';
-  static const String invalidCode =              'Por favor escribe un código válido.';
-  static const String emptyPwdNew =             'Por favor escribe tu nueva contraseña.';
-  static const String emptyPwdRepeat =          'Por favor escribe nuevamente tu contraseña.';
-  static const String incorrectPwd =             'Por favor verifica que sean iguales las contraseñas.';
-  static const String regexPwd =             'Tu contraseña debe contener una letra mayúscula, una letra minúscula, un número y 8 carácteres como mínimo.';
-
+  static const String emptyEmail =                  'Por favor escribe un correo electrónico.';
+  static const String invalidEmail =                'Por favor escribe un correo electrónico válido.';
+  static const String emptyPwd =                    'Por favor escribe tu contraseña.';
+  static const String invalidCode =                 'Por favor escribe un código válido.';
+  static const String emptyPwdNew =                 'Por favor escribe tu nueva contraseña.';
+  static const String emptyPwdRepeat =              'Por favor escribe nuevamente tu contraseña.';
+  static const String incorrectPwd =                'Por favor verifica que sean iguales las contraseñas.';
+  static const String regexPwd =                    'Tu contraseña debe contener una letra mayúscula, una letra minúscula, un número y 8 carácteres como mínimo.';
+  static const String ohNo =                        '¡Oh Oh!';
+  static const String noData =                      'Actualmente no tenemos datos que mostrarte, por favor, regresa más tarde.';
+  static const String sorry =                       'Lo sentimos';
+  static const String noServices =                  'No has realizado ningún servicio';
   /*Profile*/
   static const String name_completed =   'Nombre completo';
-  static const String email =   'Correo electrónico';
   static const String phone =   'Numero de celular';
 }
