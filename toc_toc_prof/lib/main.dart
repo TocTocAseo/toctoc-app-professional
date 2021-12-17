@@ -4,12 +4,10 @@ import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:get/get_navigation/src/root/get_material_app.dart';
 import 'package:toc_toc_prof/src/Services/provider_on_boarding.dart';
-import 'package:toc_toc_prof/src/providers/userProvider.dart';
 import 'package:toc_toc_prof/src/utils/colors.dart';
 import 'package:toc_toc_prof/src/utils/preferences.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+//import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:toc_toc_prof/src/ui/onBoarding/splash.dart';
-import 'package:provider/provider.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -33,48 +31,35 @@ class MyApp extends StatelessWidget {
       DeviceOrientation.portraitDown,
     ]);
 
-    return /* FutureBuilder<Object>(
-      builder: (context, snap){
-        return MultiProvider(
-          providers:[
-            ChangeNotifierProvider(
-              create: (_) => ProviderUser(),
-            ),
-          ]
+    return  GetMaterialApp(
+      builder: (BuildContext context, Widget? child) {
+        final MediaQueryData data = MediaQuery.of(context);
+        return FeatureDiscovery(
+          recordStepsInSharedPreferences: false,
+          child: MediaQuery(
+            data: data.copyWith(textScaleFactor: 1.0),
+            child: child!,
+          ),
         );
       },
-      child:*/ GetMaterialApp(
-        builder: (BuildContext context, Widget? child) {
-          final MediaQueryData data = MediaQuery.of(context);
-          return FeatureDiscovery(
-            recordStepsInSharedPreferences: false,
-            child: MediaQuery(
-              data: data.copyWith(textScaleFactor: 1.0),
-              child: child!,
-            ),
-          );
-        },
-        debugShowCheckedModeBanner: false,
-        title: 'TocToc Professional',
-        theme: ThemeData(
-          scaffoldBackgroundColor: CustomColors.backgroundColor,
-          visualDensity: VisualDensity.adaptivePlatformDensity,
-        ),
-        localizationsDelegates:  [
-          AppLocalizations.delegate,
-          GlobalMaterialLocalizations.delegate,
-          GlobalWidgetsLocalizations.delegate,
-          GlobalCupertinoLocalizations.delegate,
-        ],
-        supportedLocales: const [
-          Locale('en', ''), // English, no country code
-          Locale('es', ''), // Spanish, no country code
-        ],
-        home: const Splash(),
-      );
-
+      debugShowCheckedModeBanner: false,
+      title: 'TocToc Professional',
+      theme: ThemeData(
+        scaffoldBackgroundColor: CustomColors.backgroundColor,
+        visualDensity: VisualDensity.adaptivePlatformDensity,
+      ),
+      localizationsDelegates: const [
+      //  AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      supportedLocales: const [
+        Locale('en', ''), // English, no country code
+        Locale('es', ''), // Spanish, no country code
+      ],
+      home: const Splash(),
+    );
   }
 }
-
-
 

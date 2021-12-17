@@ -279,7 +279,7 @@ class _LoginState extends State<Login> {
   void actionLogin() {
     checkConnection().then((value) async {
       if (value) {
-        Future callOnBoarding = providerOnBoarding.loginApi(_controllerEmail.text.trim(), _controllerPassword.text.trim());
+        Future callOnBoarding = providerOnBoarding.loginApi(context,_controllerEmail.text.trim(), _controllerPassword.text.trim());
         await callOnBoarding.then((response) {Get.to(const HomePage());}, onError: (error) {
           showSnackBarError(error);
         });

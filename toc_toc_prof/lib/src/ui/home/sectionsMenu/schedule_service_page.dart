@@ -125,7 +125,7 @@ class _ScheduleServicePageState extends State<ScheduleServicePage> {
         physics: const BouncingScrollPhysics(),
         shrinkWrap: true,
         itemBuilder: (_, int index) {
-          return InkWell(onTap: () => openDetail(controllerOrder.listOrderSchedule[index]), child: itemListService(controllerOrder.listOrderSchedule[index]));
+          return InkWell(onTap: () => openDetail(controllerOrder.listOrderSchedule[index]), child: itemListService(controllerOrder.listOrderSchedule[index], context));
         },
       ),
     );

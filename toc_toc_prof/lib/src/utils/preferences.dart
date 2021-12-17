@@ -41,6 +41,4 @@ class Preferences {
   set tokenApp( String value ) {
     _sharedPreferences.setString('tokenApp', value);
   }
-
-
 }

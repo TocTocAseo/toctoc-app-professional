@@ -2,6 +2,7 @@
 import 'dart:convert';
 
 
+import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
 import 'package:toc_toc_prof/src/models/Response/response_user.dart';
@@ -35,7 +36,7 @@ class  ProviderOnBoarding extends GetxController{
     }
   }
 
-  Future loginApi(String email, String password) async {
+  Future loginApi(BuildContext context, String email, String password) async {
     isLoading.value = true;
     var mapEncrypt = encryptPwdIv(password);
     Map params = {

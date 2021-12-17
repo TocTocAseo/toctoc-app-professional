@@ -32,9 +32,9 @@ Widget itemService(String label,String textItem){
   );
 }
 
-Widget itemListService(Order order){
+Widget itemListService(Order order, BuildContext context){
   return SizedBox(
-    width: double.infinity,
+    width: MediaQuery.of(context).size.width*0.9,
     child: Padding(
       padding: const EdgeInsets.all(10),
       child: Column(
@@ -44,7 +44,7 @@ Widget itemListService(Order order){
             mainAxisSize: MainAxisSize.max,
             children: [
                Padding(
-                padding: const EdgeInsets.only(left: 20,),
+                padding: const EdgeInsets.only(left: 10,),
                 child: CircleAvatar(
                   radius: 30,
                   backgroundColor: Colors.grey.withOpacity(.3),
@@ -53,25 +53,39 @@ Widget itemListService(Order order){
               ),
               Expanded(
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 15),
+                  padding: const EdgeInsets.symmetric(horizontal: 10),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisAlignment: MainAxisAlignment.start,
                     children: [
                       Row(
                         mainAxisSize: MainAxisSize.max,
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        mainAxisAlignment: MainAxisAlignment.start,
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children:  [
-                              const Text(
-                                Strings.client,
-                                style: TextStyle(
-                                    fontSize: 16,
-                                    fontFamily: Fonts.fontBook,
-                                    color: CustomColors.dark_blue_300),
+                              Row(
+                                mainAxisSize: MainAxisSize.max,
+                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                children: [
+                                  const Text(
+                                    Strings.client,
+                                    style: TextStyle(
+                                        fontSize: 16,
+                                        fontFamily: Fonts.fontBook,
+                                        color: CustomColors.dark_blue_300),
+                                  ),
+                                  SizedBox(width: MediaQuery.of(context).size.width*0.2,),
+                                  Text(
+                                    Strings.serviceNum+"${order.id??'0'}",
+                                    style: const TextStyle(
+                                        fontSize: 16,
+                                        fontFamily: Fonts.fontBook,
+                                        color: CustomColors.dark_blue_300),
+                                  ),
+                                ],
                               ),
                               Text(
                                 order.client?.fullName??'',
@@ -81,13 +95,6 @@ Widget itemListService(Order order){
                                     color: CustomColors.dark_blue_300),
                               ),
                             ],
-                          ),
-                          Text(
-                            Strings.serviceNum+"${order.id??'0'}",
-                            style: const TextStyle(
-                                fontSize: 16,
-                                fontFamily: Fonts.fontBook,
-                                color: CustomColors.dark_blue_300),
                           ),
                         ],
                       ),
