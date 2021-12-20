@@ -62,7 +62,7 @@ class ControllerOrder extends GetxController {
     };
     final response = await http
         .get(Uri.parse(Constants.urlBaseAPI + '/order/list-status'),
-        headers: header)
+            headers: header)
         .timeout(const Duration(seconds: 25))
         .catchError((value) {
       isLoading.value = false;
@@ -89,8 +89,8 @@ class ControllerOrder extends GetxController {
     }
   }
 
-  Future changeStatusOrder(String userId,String subOrderId, String statusId) async {
-
+  Future changeStatusOrder(
+      String userId, String subOrderId, String statusId) async {
     Map params = {
       "suborder": subOrderId,
       "userId": userId,
@@ -102,7 +102,12 @@ class ControllerOrder extends GetxController {
       Constants.authToken: _prefs.tokenAuth.toString()
     };
     var body = jsonEncode(params);
-    final response = await http.post(Uri.parse(Constants.urlBaseAPI + '/order/change-status'), headers: header,body: body).timeout(const Duration(seconds: 25)).catchError((value) {
+
+    final response = await http
+        .post(Uri.parse(Constants.urlBaseAPI + '/order/change-status'),
+            headers: header, body: body)
+        .timeout(const Duration(seconds: 25))
+        .catchError((value) {
       isLoading.value = false;
       throw Strings.errorServeTimeOut;
     });

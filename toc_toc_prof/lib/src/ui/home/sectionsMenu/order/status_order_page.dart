@@ -22,7 +22,7 @@ class StatusOrderPage extends StatefulWidget {
 
 class _StatusOrderPageState extends State<StatusOrderPage> {
   final controllerOrder = Get.find<ControllerOrder>();
-  List status = [1,2,3];
+  List status = [1, 2, 3];
 
   @override
   void initState() {
@@ -44,7 +44,7 @@ class _StatusOrderPageState extends State<StatusOrderPage> {
                 sectionStatus()
               ],
             ),
-            Obx(()=> Visibility(
+            Obx(() => Visibility(
                 visible: controllerOrder.isLoading.value,
                 child: const LoadingProgress()))
           ],
@@ -121,7 +121,6 @@ class _StatusOrderPageState extends State<StatusOrderPage> {
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
-
                     children: [
                       Text(
                         Strings.serviceNum + "${order.id ?? '0'}",
@@ -151,7 +150,7 @@ class _StatusOrderPageState extends State<StatusOrderPage> {
     );
   }
 
-  Widget sectionStatus(){
+  Widget sectionStatus() {
     return Container(
       width: double.infinity,
       margin: const EdgeInsets.all(15),
@@ -164,9 +163,7 @@ class _StatusOrderPageState extends State<StatusOrderPage> {
           child: SingleChildScrollView(
             child: Column(
               mainAxisSize: MainAxisSize.min,
-              children: [
-                listItemsStatus()
-              ],
+              children: [listItemsStatus()],
             ),
           ),
         ),
@@ -174,20 +171,28 @@ class _StatusOrderPageState extends State<StatusOrderPage> {
     );
   }
 
-  Widget itemStatusOrder(StatusTracking status,StatusTracking statusNext){
+  Widget itemStatusOrder(StatusTracking status, StatusTracking statusNext) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Row(
           children: [
-            Image.asset(status.isActive?"assets/imgs/ic_state_active.png":"assets/imgs/ic_state_inactive.png",width: 40,),
-            const SizedBox(width: 10,),
+            Image.asset(
+              status.isActive
+                  ? "assets/imgs/ic_state_active.png"
+                  : "assets/imgs/ic_state_inactive.png",
+              width: 40,
+            ),
+            const SizedBox(
+              width: 10,
+            ),
             Text(
-              status.name??'',
+              status.name ?? '',
               style: TextStyle(
-                color: status.isActive?CustomColors.dark_blue_300:CustomColors.gray,
-                fontFamily: Fonts.fontBook
-              ),
+                  color: status.isActive
+                      ? CustomColors.dark_blue_300
+                      : CustomColors.gray,
+                  fontFamily: Fonts.fontBook),
             )
           ],
         ),
@@ -196,36 +201,45 @@ class _StatusOrderPageState extends State<StatusOrderPage> {
           children: [
             Container(
               margin: const EdgeInsets.symmetric(horizontal: 20),
-              child:  DottedLine(
-                dashColor: status.isActive?CustomColors.dark_blue_300:CustomColors.gray,
+              child: DottedLine(
+                dashColor: status.isActive
+                    ? CustomColors.dark_blue_300
+                    : CustomColors.gray,
                 direction: Axis.vertical,
                 lineLength: 70,
               ),
             ),
             Visibility(
-              visible: status==statusNext,
-              child: btnCustom(140, Strings.accept,  CustomColors.dark_blue_300, Colors.white, (){
+              visible: status == statusNext,
+              child: btnCustom(
+                  140, Strings.accept, CustomColors.dark_blue_300, Colors.white,
+                  () {
                 changeStatusTracking(statusNext);
               }),
             ),
           ],
         )
-
       ],
     );
   }
 
   Widget listItemsStatus() {
     return Obx(
-      ()=> ListView.builder(
-          itemCount:controllerOrder.listStatusTrackingOrder.isEmpty?0:controllerOrder.listStatusTrackingOrder.length,
-          physics: const BouncingScrollPhysics(),
-          shrinkWrap: true,
-          itemBuilder: (_, int index) {
-            return itemStatusOrder(controllerOrder.listStatusTrackingOrder[index],
-                controllerOrder.listStatusTrackingOrder.firstWhere((status) => status.isActive == false, orElse: () => controllerOrder.listStatusTrackingOrder[index]));
-          },
-        ),
+      () => ListView.builder(
+        itemCount: controllerOrder.listStatusTrackingOrder.isEmpty
+            ? 0
+            : controllerOrder.listStatusTrackingOrder.length,
+        physics: const BouncingScrollPhysics(),
+        shrinkWrap: true,
+        itemBuilder: (_, int index) {
+          return itemStatusOrder(
+              controllerOrder.listStatusTrackingOrder[index],
+              controllerOrder.listStatusTrackingOrder.firstWhere(
+                  (status) => status.isActive == false,
+                  orElse: () =>
+                      controllerOrder.listStatusTrackingOrder[index]));
+        },
+      ),
     );
   }
 
@@ -234,7 +248,8 @@ class _StatusOrderPageState extends State<StatusOrderPage> {
       if (value) {
         Future callOrders = controllerOrder.getLtsStatusTracking();
         await callOrders.then((response) {
-          controllerOrder.listStatusTrackingOrder.value = validateStatusOrder(response,widget.order.suborders![0].suborderStatus!);
+          controllerOrder.listStatusTrackingOrder.value = validateStatusOrder(
+              response, widget.order.suborders![0].suborderStatus!);
         }, onError: (error) {
           showSnackBarError(error);
         });
@@ -247,7 +262,10 @@ class _StatusOrderPageState extends State<StatusOrderPage> {
   void changeStatusTracking(StatusTracking tracking) {
     checkConnection().then((value) async {
       if (value) {
-        Future callOrders = controllerOrder.changeStatusOrder(widget.order.client!.id!, widget.order.suborders![0].id.toString(),tracking.id.toString());
+        Future callOrders = controllerOrder.changeStatusOrder(
+            widget.order.client!.id!,
+            widget.order.suborders![0].id.toString(),
+            tracking.id.toString());
         await callOrders.then((response) {
           showSnackBar(response.toString());
           getServices();

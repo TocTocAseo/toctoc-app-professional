@@ -1,10 +1,13 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_zoom_drawer/flutter_zoom_drawer.dart';
+import 'package:get/get.dart';
+import 'package:toc_toc_prof/src/Services/provider_on_boarding.dart';
 import 'package:toc_toc_prof/src/utils/colors.dart';
 import 'package:toc_toc_prof/src/utils/fonts.dart';
 import 'package:toc_toc_prof/src/utils/preferences.dart';
 import 'package:toc_toc_prof/src/utils/strings.dart';
+import 'package:transparent_image/transparent_image.dart';
 
 class ProfilePage extends StatefulWidget {
   const ProfilePage({Key? key}) : super(key: key);
@@ -17,13 +20,13 @@ class _ProfilePageState extends State<ProfilePage> {
   final _controllerName = TextEditingController();
   final _controllerEmail= TextEditingController();
   final _controllerphone= TextEditingController();
-  final _prefs = Preferences();
 
   @override
   void initState() {
   }
   @override
   Widget build(BuildContext context) {
+    var user =Get.find<ProviderOnBoarding>();
     return Scaffold(
         backgroundColor: CustomColors.dark_blue_300,
         body: SafeArea(
@@ -93,13 +96,26 @@ class _ProfilePageState extends State<ProfilePage> {
                                 decoration: const BoxDecoration(
                                   shape: BoxShape.circle,
                                 ),
-                                child: Container(
-                                  decoration: const BoxDecoration(
-                                      color: Colors.red,
-                                      borderRadius: BorderRadius.all(Radius.circular(100))),
-                                  child: const Image(
-                                    image: AssetImage(
-                                      "assets/imgs/ic_logo.png",
+                                child:  Container(
+                                    decoration: BoxDecoration(
+                                        color: CustomColors.purple,
+                                        border: Border.all(
+                                            color: CustomColors.purple,
+                                            width: 1),
+                                        borderRadius: BorderRadius.all(Radius.circular(100))),
+                                  child: Padding(
+                                    padding: const EdgeInsets.all(5),
+                                    child: ClipRRect(
+                                      borderRadius: BorderRadius.all(Radius.circular(100)),
+                                      child: FadeInImage.memoryNetwork(
+                                        fit: BoxFit.fill,
+                                        placeholder: kTransparentImage,
+                                        image: user.professional.value.photoUrl??
+                                        'assets/imgs/ic_empty.png',
+                                        height: 80,
+                                        width: 80,
+
+                                      ),
                                     ),
                                   ),
                                 ),
@@ -109,13 +125,13 @@ class _ProfilePageState extends State<ProfilePage> {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 mainAxisAlignment: MainAxisAlignment.start,
                                 children:  [
-                                  const Text("Alejandra Molina",
-                                      style: TextStyle(
+                                   Text(user.professional.value.fullName??"",
+                                      style: const TextStyle(
                                           color: Colors.white,
                                           fontSize: 20,
                                           fontFamily: Fonts.fontBook)),
-                                  const Text("profesional de limpieza",
-                                      style: TextStyle(
+                                   Text(user.professional.value.ocupation??"",
+                                      style: const TextStyle(
                                           color: Colors.white,
                                           fontSize: 14,
                                           fontFamily: Fonts.fontBook)),
@@ -129,28 +145,28 @@ class _ProfilePageState extends State<ProfilePage> {
                                   const SizedBox(height: 2),
                                   Row(
                                     mainAxisAlignment: MainAxisAlignment.start,
-                                    children: const [
-                                      Text(
+                                    children: [
+                                      const Text(
                                         Strings.rating,
                                         style: TextStyle(
                                             color: Colors.white,
                                             fontSize: 18,
                                             fontFamily: Fonts.fontBook),
                                       ),
-                                      SizedBox(width: 5),
-                                      Image(
+                                      const SizedBox(width: 5),
+                                      const Image(
                                         width: 15,
                                         height: 15,
                                         image: AssetImage(
                                           "assets/imgs/ic_rating.png",
                                         ),
                                       ),
-                                      SizedBox(
+                                      const SizedBox(
                                         width: 1,
                                       ),
                                       Text(
-                                        "5",
-                                        style: TextStyle(
+                                        (user.professional.value.rate??1).toString(),
+                                        style: const TextStyle(
                                             color: Colors.white,
                                             fontSize: 18,
                                             fontFamily: Fonts.fontRegular),
@@ -218,7 +234,7 @@ class _ProfilePageState extends State<ProfilePage> {
                                       CupertinoIcons.person,
                                       color: CustomColors.dark_blue_300,
                                     ),
-                                    hintText: "Alejandra Molina",
+                                    hintText: user.professional.value.fullName??"",
                                     hintStyle: TextStyle(
                                         color: CustomColors.gray.withOpacity(0.65),
                                         fontSize: 18,
@@ -261,7 +277,7 @@ class _ProfilePageState extends State<ProfilePage> {
                                       CupertinoIcons.mail,
                                       color: CustomColors.dark_blue_300,
                                     ),
-                                    hintText: "Alejandra@gmail.com",
+                                    hintText: user.professional.value.email??"",
                                     hintStyle: TextStyle(
                                         color: CustomColors.gray.withOpacity(0.65),
                                         fontSize: 18,
@@ -304,7 +320,7 @@ class _ProfilePageState extends State<ProfilePage> {
                                       CupertinoIcons.phone,
                                       color: CustomColors.dark_blue_300,
                                     ),
-                                    hintText: "3124831095",
+                                    hintText:  user.professional.value.phoneNumber??"",
                                     hintStyle: TextStyle(
                                         color: CustomColors.gray.withOpacity(0.65),
                                         fontSize: 18,
