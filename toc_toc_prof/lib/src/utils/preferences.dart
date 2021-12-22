@@ -41,4 +41,13 @@ class Preferences {
   set tokenApp( String value ) {
     _sharedPreferences.setString('tokenApp', value);
   }
+
+  /*Data user*/
+  String get dataUser {
+    return _sharedPreferences.getString('dataUser') ?? "0";
+  }
+  set dataUser(String value) {
+    _sharedPreferences.setString('dataUser', value);
+  }
+
 }

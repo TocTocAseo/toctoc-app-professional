@@ -15,5 +15,12 @@ class ResponseUser {
     authToken: json["authToken"],
   );
 
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['user'] = this.user;
+    data['authToken'] = this.authToken;
+    return data;
+  }
 }
 

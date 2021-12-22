@@ -45,5 +45,21 @@ class User {
     rate: json["rate"].toString(),
   );
 
-
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['id'] = this.id;
+    data['fullname'] = this.fullName;
+    data['ocupation'] = this.occupation;
+    data['email'] = this.email;
+    data['recoveryCode'] = this.recoveryCode;
+    data['photoUrl'] = this.photoUrl;
+    data['skill'] = this.skill;
+    data['phoneNumber'] = this.phoneNumber;
+    data['verifyAccount'] = this.verifyAccount;
+    data['pdfProsecutor'] = this.pdfProsecutor;
+    data['pdfCV'] = this.pdfCv;
+    data['type'] = this.type;
+    data['rate'] = this.rate;
+    return data;
+  }
 }

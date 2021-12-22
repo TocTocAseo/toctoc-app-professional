@@ -1,8 +1,11 @@
+import 'dart:convert';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_zoom_drawer/flutter_zoom_drawer.dart';
 import 'package:get/get.dart';
 import 'package:toc_toc_prof/src/Services/provider_on_boarding.dart';
+import 'package:toc_toc_prof/src/models/user.dart';
 import 'package:toc_toc_prof/src/utils/colors.dart';
 import 'package:toc_toc_prof/src/utils/fonts.dart';
 import 'package:toc_toc_prof/src/utils/preferences.dart';
@@ -20,13 +23,10 @@ class _ProfilePageState extends State<ProfilePage> {
   final _controllerName = TextEditingController();
   final _controllerEmail= TextEditingController();
   final _controllerphone= TextEditingController();
+  var user = User.fromJson(jsonDecode(Preferences().dataUser??"{}"));
 
   @override
-  void initState() {
-  }
-  @override
   Widget build(BuildContext context) {
-    var user =Get.find<ProviderOnBoarding>();
     return Scaffold(
         backgroundColor: CustomColors.dark_blue_300,
         body: SafeArea(
@@ -110,7 +110,7 @@ class _ProfilePageState extends State<ProfilePage> {
                                       child: FadeInImage.memoryNetwork(
                                         fit: BoxFit.fill,
                                         placeholder: kTransparentImage,
-                                        image: user.professional.value.photoUrl??
+                                        image: user.photoUrl??
                                         'assets/imgs/ic_empty.png',
                                         height: 80,
                                         width: 80,
@@ -125,12 +125,12 @@ class _ProfilePageState extends State<ProfilePage> {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 mainAxisAlignment: MainAxisAlignment.start,
                                 children:  [
-                                   Text(user.professional.value.fullName??"",
+                                   Text(user.fullName??"",
                                       style: const TextStyle(
                                           color: Colors.white,
                                           fontSize: 20,
                                           fontFamily: Fonts.fontBook)),
-                                   Text(user.professional.value.ocupation??"",
+                                   Text(user.occupation??"",
                                       style: const TextStyle(
                                           color: Colors.white,
                                           fontSize: 14,
@@ -165,7 +165,7 @@ class _ProfilePageState extends State<ProfilePage> {
                                         width: 1,
                                       ),
                                       Text(
-                                        (user.professional.value.rate??1).toString(),
+                                        (user.rate??1).toString(),
                                         style: const TextStyle(
                                             color: Colors.white,
                                             fontSize: 18,
@@ -234,7 +234,7 @@ class _ProfilePageState extends State<ProfilePage> {
                                       CupertinoIcons.person,
                                       color: CustomColors.dark_blue_300,
                                     ),
-                                    hintText: user.professional.value.fullName??"",
+                                    hintText: user.fullName??"",
                                     hintStyle: TextStyle(
                                         color: CustomColors.gray.withOpacity(0.65),
                                         fontSize: 18,
@@ -277,7 +277,7 @@ class _ProfilePageState extends State<ProfilePage> {
                                       CupertinoIcons.mail,
                                       color: CustomColors.dark_blue_300,
                                     ),
-                                    hintText: user.professional.value.email??"",
+                                    hintText: user.email??"",
                                     hintStyle: TextStyle(
                                         color: CustomColors.gray.withOpacity(0.65),
                                         fontSize: 18,
@@ -320,7 +320,7 @@ class _ProfilePageState extends State<ProfilePage> {
                                       CupertinoIcons.phone,
                                       color: CustomColors.dark_blue_300,
                                     ),
-                                    hintText:  user.professional.value.phoneNumber??"",
+                                    hintText:  user.phoneNumber??"",
                                     hintStyle: TextStyle(
                                         color: CustomColors.gray.withOpacity(0.65),
                                         fontSize: 18,

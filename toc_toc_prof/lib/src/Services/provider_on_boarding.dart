@@ -70,7 +70,11 @@ class ProviderOnBoarding extends GetxController {
       isLoading.value = false;
       if (decodeJson['code'] == 100) {
         var dataUser = ResponseUser.fromJson(decodeJson['data']);
+
+        _prefs.dataUser = jsonEncode(dataUser.toJson()['user']);
+
         _prefs.tokenAuth = dataUser.authToken!;
+
         professional.value = Professional.fromJson(decodeJson['data']['user']);
       } else {
         throw decodeJson['message'];
