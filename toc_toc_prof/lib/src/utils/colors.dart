@@ -21,5 +21,5 @@ class CustomColors {
   static const grayBorder =               Color(0xFFEAEAEA);
   static const backgroundColor =          Color(0xFFF5F5FD);
   static const purple =                   Color(0xFFD7D7F8);
-
+  static const black =                    Color(0xFF000000);
 }

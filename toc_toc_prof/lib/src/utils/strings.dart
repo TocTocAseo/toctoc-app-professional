@@ -11,6 +11,7 @@ class Strings {
   static const String hintConfirmPwd = 'Confirmar Contraseña';
   static const String schedule = 'Programación';
   static const String noSchedule = 'Aún no tienes ninguna programación.';
+  static const String noOrder = 'Aún no tienes ninguna orden.';
   static const String profile = 'Mi perfil';
   static const String great = '¡Genial!';
   static const String newServiceSchedule = 'Te han hecho una programación de servicio';
@@ -21,10 +22,12 @@ class Strings {
   static const String service = 'Servicio:';
   static const String date = 'Fecha:';
   static const String hour = 'Hora:';
+  static const String search = 'Buscar';
   static const String viewService = 'Ver servicio';
   static const String viewLocation = 'Ver ubicación';
   static const String viewDetail = 'Ver detalle';
   static const String rating = 'Mi calificación';
+  static const String tocTocInfo = 'Toc Toc te informa';
 
   static const String neighborhood = 'Barrio:';
   static const String location = 'Localidad:';
@@ -79,17 +82,18 @@ class Strings {
   static const String status              = 'Estado';
   static const String next              = 'Siguiente';
 
-  static const String msgTutorialHomeMenu    =    'En este menú, podrás ver tus servicios programados.';
+  static const String msgTutorialHomeMenu    =     'En este menú, podrás ver tus servicios programados.';
   static const String msgTutorialHomeProfile  =    'Encontraras informacion de tu perfil.';
-  static const String msgTutorialHomeNot     =    'Podrás ver las notificaciones de la aplicación toc toc.';
-  static const String msgTutorialHomeHistory =    'Podrás ver tus servicios finalizados.';
-  static const String msgTutorialHomeHelp    =    'Aquí, podemos ayudarte a resolver las preguntas y problemas en la aplicación o tus servicios.';
-  static const String msgTutorialHomeLogout  =    'Al dar clic aquí podrás salir de la aplicación.';
+  static const String msgTutorialHomeNot     =     'Podrás ver las notificaciones de la aplicación toc toc.';
+  static const String msgTutorialHomeHistory =     'Podrás ver tus servicios finalizados.';
+  static const String msgTutorialHomeHelp    =     'Aquí, podemos ayudarte a resolver las preguntas y problemas en la aplicación o tus servicios.';
+  static const String msgTutorialHomeLogout  =     'Al dar clic aquí podrás salir de la aplicación.';
 
-
+  /*History*/
+  static const String filterHistory =               'Filtra los servicios que realizas por fecha.';
   /*Errors*/
-  static const String errorServeTimeOut                   = "Ha ocurrido un error de parte nuestra, por favor vuelve a intentarlo.";
-  static const String errorInternet                       = "Parece que tienes problemas de conexion, por favor vuelve a intentarlo.";
+  static const String errorServeTimeOut  =          'Ha ocurrido un error de parte nuestra, por favor vuelve a intentarlo.';
+  static const String errorInternet  =              'Parece que tienes problemas de conexion, por favor vuelve a intentarlo.';
   static const String emptyEmail =                  'Por favor escribe un correo electrónico.';
   static const String invalidEmail =                'Por favor escribe un correo electrónico válido.';
   static const String emptyPwd =                    'Por favor escribe tu contraseña.';
@@ -102,7 +106,14 @@ class Strings {
   static const String noData =                      'Actualmente no tenemos datos que mostrarte, por favor, regresa más tarde.';
   static const String sorry =                       'Lo sentimos';
   static const String noServices =                  'No has realizado ningún servicio';
+  static const String noDeleteNotification =        'No se pudo eliminar la notificación vuelve a intentarlo más tarde';
+  static const String noDate =                      'Por favor digite el campo de la fecha';
+
+
+  /*Successfull*/
+  static const String deleteNotification =          'Tu notificación se ha eliminado de manera exitosa';
+
   /*Profile*/
-  static const String name_completed =   'Nombre completo';
-  static const String phone =   'Numero de celular';
+  static const String name_completed =               'Nombre completo';
+  static const String phone =                        'Numero de celular';
 }

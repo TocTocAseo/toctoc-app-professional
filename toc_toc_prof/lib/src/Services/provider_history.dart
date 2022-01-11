@@ -52,6 +52,7 @@ class ProviderHistory extends GetxController {
         }
         listItems.value = historyOrder;
         return historyOrder;
+
       } else {
         isLoading.value = false;
         throw decodeJson['message'];

@@ -2,18 +2,18 @@ import 'package:flutter/material.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:flutter_zoom_drawer/flutter_zoom_drawer.dart';
 import 'package:get/get.dart';
-import 'package:intl/intl.dart';
 import 'package:toc_toc_prof/src/Services/provider_history.dart';
 import 'package:toc_toc_prof/src/animations/animate_button.dart';
 import 'package:toc_toc_prof/src/models/address.dart';
 import 'package:toc_toc_prof/src/models/history/history_item.dart';
 import 'package:toc_toc_prof/src/models/user.dart';
+import 'package:toc_toc_prof/src/ui/home/sectionsMenu/History/history_detail.dart';
+import 'package:toc_toc_prof/src/ui/home/sectionsMenu/History/history_page_specific_dates.dart';
 import 'package:toc_toc_prof/src/ui/widgets/widgets_generic.dart';
 import 'package:toc_toc_prof/src/utils/colors.dart';
 import 'package:toc_toc_prof/src/utils/fonts.dart';
 import 'package:toc_toc_prof/src/utils/functions_utils.dart';
 import 'package:toc_toc_prof/src/utils/strings.dart';
-import 'package:transparent_image/transparent_image.dart';
 
 class HistoryPage extends StatefulWidget {
   const HistoryPage({Key? key}) : super(key: key);
@@ -23,15 +23,14 @@ class HistoryPage extends StatefulWidget {
 }
 
 class _HistoryPageState extends State<HistoryPage> {
-  final providerHistory = Get.put(ProviderHistory());
-  var listOrder = <HistoryItems>[].obs;
+  final controllerHistory = Get.put(ProviderHistory());
   //end day
   DateTime now = DateTime.now();
 
 
   @override
   void initState() {
-    actionLogin(context);
+    actionDateHistory();
     super.initState();
   }
 
@@ -53,7 +52,7 @@ class _HistoryPageState extends State<HistoryPage> {
               ),
               InkWell(
                 onTap: () {
-
+                  pushPageCustom( const HistoryPageSpecificDates() );
                 },
                 child: const Image(
                   image: AssetImage('assets/imgs/ic_history.png'),
@@ -70,31 +69,73 @@ class _HistoryPageState extends State<HistoryPage> {
 
   Widget hasNotifications(BuildContext context) {
     return AnimationLimiter(
-      child: ListView.builder(
-        padding: EdgeInsets.all(0.0),
-        physics: AlwaysScrollableScrollPhysics(),
-        shrinkWrap: true,
-        itemCount: listOrder.value.length,
-        scrollDirection: Axis.vertical,
-        itemBuilder: (BuildContext context, int index) {
-          return AnimationConfiguration.staggeredList(
-              position: index,
-              delay: const Duration(milliseconds: 100),
-              duration: const Duration(milliseconds: 100),
-              child: SlideAnimation(
-                verticalOffset: 10.0,
-                curve: Curves.decelerate,
-                child: FadeInAnimation(
-                  child: itemHistory(context, listOrder.value[index].user,
-                      listOrder.value[index].address),
-                ),
-              ));
-        },
+      child: ListHistory()
+    );
+  }
+  Widget ListHistory(){
+    return Obx(
+        () => controllerHistory.listItems.isEmpty?emptyHistory():ListView.builder(
+          padding: EdgeInsets.all(0.0),
+          physics: AlwaysScrollableScrollPhysics(),
+          shrinkWrap: true,
+          itemCount: controllerHistory.listItems.length,
+          scrollDirection: Axis.vertical,
+          itemBuilder: (BuildContext context, int index) {
+            return AnimationConfiguration.staggeredList(
+                position: index,
+                delay: const Duration(milliseconds: 100),
+                duration: const Duration(milliseconds: 100),
+                child: SlideAnimation(
+                  verticalOffset: 10.0,
+                  curve: Curves.decelerate,
+                  child: FadeInAnimation(
+                    child: itemHistory(context, controllerHistory.listItems[index].user,
+                        controllerHistory.listItems[index].address,
+                        controllerHistory.listItems[index]
+                    ),
+                  ),
+                ));
+          },
+        ),
+    );
+  }
+  Widget emptyHistory(){
+    return Container(
+      width: double.infinity,
+      margin: const EdgeInsets.only(left: 15,right: 15,top: 15),
+      decoration: const BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.only(
+            topLeft: Radius.circular(15),
+            topRight: Radius.circular(15),
+          )
+      ),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+
+          Image.asset( "assets/imgs/ic_empty.png",
+            width: 150,
+            fit: BoxFit.fill,),
+          const SizedBox(height: 30,),
+          Container(
+            margin: const EdgeInsets.symmetric(horizontal: 40),
+            child: const Text(
+              Strings.noOrder,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                  fontSize: 19,
+                  fontFamily: Fonts.fontBook,
+                  color: CustomColors.dark_blue_300
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
 
-  itemHistory(BuildContext context, User? user, Address? address) {
+  itemHistory(BuildContext context, User? user, Address? address, HistoryItems historyItems) {
     return Padding(
       padding: const EdgeInsets.only(top: 20, left: 10, right: 10),
       child: Container(
@@ -122,7 +163,7 @@ class _HistoryPageState extends State<HistoryPage> {
                        /* FadeInImage.memoryNetwork(
                           fit: BoxFit.fill,
                           placeholder: kTransparentImage,
-                          image: userName
+                          image: user?.photoUrl??
                               'assets/imgs/ic_empty.png',
                           height: 80,
                           width: 80,
@@ -158,7 +199,9 @@ class _HistoryPageState extends State<HistoryPage> {
                           width: 100,
                           height: 30,
                           child: AnimateButton(
-                            pressEvent: () {},
+                            pressEvent: () {
+                              pushPageCustom( HistoryDetail(historyItems: historyItems,));
+                            },
                             body: Container(
                               decoration: BoxDecoration(
                                   border: Border.all(
@@ -191,14 +234,13 @@ class _HistoryPageState extends State<HistoryPage> {
     );
   }
 
-  void actionLogin(BuildContext context) {
+  void actionDateHistory() {
     checkConnection().then((value) async {
       if (value) {
       var formattedDate =   formatDate(now,'yyyy-MM-dd', "es_CO");
-        Future <List<HistoryItems>?>getHistory = providerHistory.getHistoryOrder(
+        Future <List<HistoryItems>?>getHistory = controllerHistory.getHistoryOrder(
             context, "2021-01-01", formattedDate, "0", "10");
         await getHistory.then((response) {
-         listOrder.value = response??[];
         }, onError: (error) {
           showSnackBarError(error);
         });

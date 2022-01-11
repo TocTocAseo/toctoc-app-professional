@@ -3,8 +3,6 @@ import 'dart:convert';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_zoom_drawer/flutter_zoom_drawer.dart';
-import 'package:get/get.dart';
-import 'package:toc_toc_prof/src/Services/provider_on_boarding.dart';
 import 'package:toc_toc_prof/src/models/user.dart';
 import 'package:toc_toc_prof/src/utils/colors.dart';
 import 'package:toc_toc_prof/src/utils/fonts.dart';
@@ -23,7 +21,7 @@ class _ProfilePageState extends State<ProfilePage> {
   final _controllerName = TextEditingController();
   final _controllerEmail= TextEditingController();
   final _controllerphone= TextEditingController();
-  var user = User.fromJson(jsonDecode(Preferences().dataUser??"{}"));
+  var user = User.fromJson(jsonDecode(Preferences().dataUser??""));
 
   @override
   Widget build(BuildContext context) {
@@ -86,7 +84,7 @@ class _ProfilePageState extends State<ProfilePage> {
                               ],
                             ),
                           ),
-                          SizedBox(height: 20),
+                          const SizedBox(height: 20),
                           Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [

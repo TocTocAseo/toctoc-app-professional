@@ -38,13 +38,16 @@ class _SplashState extends State<Splash> with SingleTickerProviderStateMixin {
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
-        child: Lottie.asset('assets/lottie/splash.json',
-            fit: BoxFit.contain,
-            controller: _animationController,
-            repeat: true,
-            onLoaded: (composition) {
-          _animationController!..duration = composition.duration;
-        }),
+        child: Container(
+          height: MediaQuery.of(context).size.height,
+          child: Lottie.asset('assets/lottie/splash.json',
+              fit: BoxFit.fill,
+              controller: _animationController,
+              repeat: true,
+              onLoaded: (composition) {
+            _animationController!.duration = composition.duration;
+          }),
+        ),
       ),
     );
   }
