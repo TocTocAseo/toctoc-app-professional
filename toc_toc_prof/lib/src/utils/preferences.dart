@@ -22,6 +22,11 @@ class Preferences {
     _sharedPreferences.setBool("tourShowed", value);
   }
 
+  bool get tourShowedNotification => _sharedPreferences.getBool("tourShowedNotification")??false;
+  set tourShowedNotification( bool value ) {
+    _sharedPreferences.setBool("tourShowedNotification", value);
+  }
+
   Preferences._internal();
 
  String get tokenAuth=> _sharedPreferences.getString('token') ?? '0';

@@ -88,6 +88,7 @@ class Strings {
   static const String msgTutorialHomeHistory =     'Podrás ver tus servicios finalizados.';
   static const String msgTutorialHomeHelp    =     'Aquí, podemos ayudarte a resolver las preguntas y problemas en la aplicación o tus servicios.';
   static const String msgTutorialHomeLogout  =     'Al dar clic aquí podrás salir de la aplicación.';
+  static const String msgTutorialSearch      =     'Al dar clic saldrá un calendario donde podrás filtrar por el mes o día que desees ver.';
 
   /*History*/
   static const String filterHistory =               'Filtra los servicios que realizas por fecha.';
@@ -116,4 +117,19 @@ class Strings {
   /*Profile*/
   static const String name_completed =               'Nombre completo';
   static const String phone =                        'Numero de celular';
+
+  /*History*/
+ static const String orderHistory =                   'Orden de servicio';
+ static const String serviceType =                    'Tipo de servicio';
+ static const String subOrder =                       'Suborden';
+ static const String description =                    'Descripción del servicio';
+ static const String area =                           'Áreas';
+ static const String activity =                       'Actividades';
+ static const String photo =                          'Foto';
+
+ /*Helper center*/
+static const String contactUs =                        'Contáctate con nosotros';
+static const String attentionLines =                   'Nuestras líneas de atención son:';
+static const String whatsapp =                         'Whatsapp';
+static const String attentionLine =                    'Línea de atención';
 }

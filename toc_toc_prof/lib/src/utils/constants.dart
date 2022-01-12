@@ -23,5 +23,8 @@ class Constants{
   static const String keyLogout       = 'keyLogOut';
 
 
+  // Tutorial Data
+static const String keySearch          = 'keySearch';
+
 
 }

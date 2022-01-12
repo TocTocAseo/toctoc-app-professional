@@ -16,6 +16,7 @@ class CustomColors {
   static const shadow_blue=               Color(0xFFC3C5D4);
   static const light_blue=                Color(0xFF1BABCB);
   static const extra_light_blue =         Color(0xFF4AC3DA);
+  static const text_blue =                Color(0xFF29ABC9);
   static const grayBackground =           Color(0xFFF8F8F8);
   static const grayLightBackground =      Color(0xFFF9F9FB);
   static const grayBorder =               Color(0xFFEAEAEA);

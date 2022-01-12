@@ -62,6 +62,41 @@ Widget appBarCustom(BuildContext context, String title,Widget iconLeft, Widget i
     ),
   );
 }
+Widget appBarCustomHelper(BuildContext context, String title,Widget iconLeft, Widget iconRight){
+  return  Container(
+    width: double.infinity,
+    padding: EdgeInsets.only(top: MediaQuery.of(context).padding.top),
+    decoration: const BoxDecoration(
+        color: CustomColors.dark_blue_300,
+        borderRadius: BorderRadius.only(
+          bottomLeft: Radius.circular(20),
+          bottomRight: Radius.circular(20),
+        )
+    ),
+    child: SizedBox(
+      height: AppBar().preferredSize.height,
+      child: Row(
+        mainAxisSize: MainAxisSize.max,
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          iconLeft,
+          Text(
+            title,
+            style: const TextStyle(
+                color: CustomColors.dark_blue_300,
+                fontSize: 22,
+                fontFamily: Fonts.fontSemiBold
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.only(right: 15),
+            child: iconRight,
+          ),
+        ],
+      ),
+    ),
+  );
+}
 Widget inputTexField(TextEditingController controllerText,IconData icon, Color colorIcon,String textHint){
   return TextField(
     controller: controllerText ,

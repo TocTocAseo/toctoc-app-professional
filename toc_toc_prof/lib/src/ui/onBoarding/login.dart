@@ -9,7 +9,6 @@ import 'package:toc_toc_prof/src/ui/onBoarding/forgot_password_page.dart';
 import 'package:toc_toc_prof/src/ui/widgets/loading_progress.dart';
 import 'package:toc_toc_prof/src/ui/widgets/widgets_generic.dart';
 import 'package:toc_toc_prof/src/utils/colors.dart';
-//import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:toc_toc_prof/src/utils/fonts.dart';
 import 'package:toc_toc_prof/src/utils/functions_utils.dart';
 import 'package:toc_toc_prof/src/utils/strings.dart';
@@ -280,7 +279,7 @@ class _LoginState extends State<Login> {
     checkConnection().then((value) async {
       if (value) {
         Future callOnBoarding = providerOnBoarding.loginApi(context,_controllerEmail.text.trim(), _controllerPassword.text.trim());
-        await callOnBoarding.then((response) {Get.to(const HomePage());}, onError: (error) {
+        await callOnBoarding.then((response) {Get.offAll(const HomePage());}, onError: (error) {
           showSnackBarError(error);
         });
       } else {

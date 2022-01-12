@@ -1,3 +1,4 @@
+import 'package:feature_discovery/feature_discovery.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:flutter_zoom_drawer/flutter_zoom_drawer.dart';
@@ -7,12 +8,14 @@ import 'package:toc_toc_prof/src/animations/animate_button.dart';
 import 'package:toc_toc_prof/src/models/address.dart';
 import 'package:toc_toc_prof/src/models/history/history_item.dart';
 import 'package:toc_toc_prof/src/models/user.dart';
-import 'package:toc_toc_prof/src/ui/home/sectionsMenu/History/history_detail.dart';
 import 'package:toc_toc_prof/src/ui/home/sectionsMenu/History/history_page_specific_dates.dart';
+import 'package:toc_toc_prof/src/ui/home/sectionsMenu/History/sub_order_page.dart';
 import 'package:toc_toc_prof/src/ui/widgets/widgets_generic.dart';
 import 'package:toc_toc_prof/src/utils/colors.dart';
+import 'package:toc_toc_prof/src/utils/constants.dart';
 import 'package:toc_toc_prof/src/utils/fonts.dart';
 import 'package:toc_toc_prof/src/utils/functions_utils.dart';
+import 'package:toc_toc_prof/src/utils/preferences.dart';
 import 'package:toc_toc_prof/src/utils/strings.dart';
 
 class HistoryPage extends StatefulWidget {
@@ -23,6 +26,7 @@ class HistoryPage extends StatefulWidget {
 }
 
 class _HistoryPageState extends State<HistoryPage> {
+  final _prefs = Preferences();
   final controllerHistory = Get.put(ProviderHistory());
   //end day
   DateTime now = DateTime.now();
@@ -30,6 +34,13 @@ class _HistoryPageState extends State<HistoryPage> {
 
   @override
   void initState() {
+    if (!_prefs.tourShowedNotification) {
+      FeatureDiscovery.discoverFeatures(context, const <String>{
+        Constants.keySearch,
+      });
+      _prefs.tourShowedNotification = true;
+    }
+
     actionDateHistory();
     super.initState();
   }
@@ -40,25 +51,7 @@ class _HistoryPageState extends State<HistoryPage> {
     return Scaffold(
       body: Column(
         children: [
-          appBarCustom(
-              context,
-              Strings.history,
-              IconButton(
-                icon: const Icon(
-                  Icons.menu,
-                  color: Colors.white,
-                ),
-                onPressed: () => ZoomDrawer.of(context)!.toggle(),
-              ),
-              InkWell(
-                onTap: () {
-                  pushPageCustom( const HistoryPageSpecificDates() );
-                },
-                child: const Image(
-                  image: AssetImage('assets/imgs/ic_history.png'),
-                  height: 20,
-                ),
-              )),
+          appBar(),
           hasData
               ? hasNotifications(context)
               : isEmpty(context, Strings.sorry, Strings.noServices)
@@ -66,17 +59,57 @@ class _HistoryPageState extends State<HistoryPage> {
       ),
     );
   }
-
+Widget appBar(){
+    return  appBarCustom(
+        context,
+        Strings.history,
+        IconButton(
+          icon: const Icon(
+            Icons.menu,
+            color: Colors.white,
+          ),
+          onPressed: () => ZoomDrawer.of(context)!.toggle(),
+        ),
+        InkWell(
+          onTap: () {
+            pushPageCustom( const HistoryPageSpecificDates() );
+          },
+          child:  const DescribedFeatureOverlay(
+              featureId: Constants.keySearch,
+              // Unique id that identifies this overlay.
+              targetColor: CustomColors.dark_blue_300,
+              textColor: Colors.white,
+              backgroundColor: CustomColors.dark_blue_300,
+              backgroundOpacity: 0.9,
+              title: Text(
+                Strings.msgTutorialSearch,
+                style: TextStyle(fontSize: 19, fontFamily: Fonts.fontSemiBold),
+              ),
+              pulseDuration: Duration(seconds: 1),
+              enablePulsingAnimation: true,
+              overflowMode: OverflowMode.extendBackground,
+              openDuration: Duration(seconds: 1),
+            tapTarget: Image(
+              image: AssetImage('assets/imgs/ic_history.png'),
+              height: 20,
+            ),
+            child: Image(
+              image: AssetImage('assets/imgs/ic_history.png'),
+              height: 20,
+            ),
+          )
+        ));
+}
   Widget hasNotifications(BuildContext context) {
     return AnimationLimiter(
-      child: ListHistory()
+      child: Expanded(
+          child: listHistory())
     );
   }
-  Widget ListHistory(){
+  Widget listHistory(){
     return Obx(
         () => controllerHistory.listItems.isEmpty?emptyHistory():ListView.builder(
-          padding: EdgeInsets.all(0.0),
-          physics: AlwaysScrollableScrollPhysics(),
+          padding: const EdgeInsets.all(0.0),
           shrinkWrap: true,
           itemCount: controllerHistory.listItems.length,
           scrollDirection: Axis.vertical,
@@ -200,7 +233,7 @@ class _HistoryPageState extends State<HistoryPage> {
                           height: 30,
                           child: AnimateButton(
                             pressEvent: () {
-                              pushPageCustom( HistoryDetail(historyItems: historyItems,));
+                              pushPageCustom( SubOrderPage(historyItems: historyItems,));
                             },
                             body: Container(
                               decoration: BoxDecoration(

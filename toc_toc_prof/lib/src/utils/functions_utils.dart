@@ -26,8 +26,9 @@ List<DataMenu> getMenu() {
   return menu;
 }
 
+
 List<String> getKeysGuide() {
-  return  [Constants.keyHome,Constants.keyProfile,Constants.keyNotifications,Constants.keyHistory,Constants.keyHelp];
+  return  [Constants.keyHome,Constants.keyProfile,Constants.keyNotifications,Constants.keyHistory,Constants.keyHelp, Constants.keySearch];
 }
 
 bool validateUrl(String url){

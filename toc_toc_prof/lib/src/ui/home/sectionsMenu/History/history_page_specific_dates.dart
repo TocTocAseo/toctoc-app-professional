@@ -2,13 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:flutter_zoom_drawer/flutter_zoom_drawer.dart';
 import 'package:get/get.dart';
-import 'package:intl/intl.dart';
 import 'package:toc_toc_prof/src/Services/provider_history.dart';
 import 'package:toc_toc_prof/src/animations/animate_button.dart';
 import 'package:toc_toc_prof/src/models/address.dart';
 import 'package:toc_toc_prof/src/models/history/history_item.dart';
 import 'package:toc_toc_prof/src/models/user.dart';
-import 'package:toc_toc_prof/src/ui/home/sectionsMenu/History/history_detail.dart';
+import 'package:toc_toc_prof/src/ui/home/sectionsMenu/History/sub_order_page.dart';
 import 'package:toc_toc_prof/src/ui/widgets/widgets_generic.dart';
 import 'package:toc_toc_prof/src/utils/colors.dart';
 import 'package:toc_toc_prof/src/utils/fonts.dart';
@@ -41,10 +40,10 @@ class _HistoryPageSpecificDatesState extends State<HistoryPageSpecificDates> {
               Strings.history,
               IconButton(
                 icon: const Icon(
-                  Icons.menu,
-                  color: Colors.transparent,
+                  Icons.arrow_back_ios_new,
+                  color: Colors.white,
                 ),
-                onPressed: () => ZoomDrawer.of(context)!.toggle(),
+                onPressed: () => Navigator.pop(context),
               ),
               const IconButton(
                   icon: Icon(
@@ -86,7 +85,9 @@ class _HistoryPageSpecificDatesState extends State<HistoryPageSpecificDates> {
             ],
           ),
           const SizedBox(height: 15),
-          ListHistory(),
+          Container(
+              height: MediaQuery.of(context).size.height*0.589,
+              child: ListHistory()),
         ],
       ),
     ));
@@ -362,7 +363,7 @@ class _HistoryPageSpecificDatesState extends State<HistoryPageSpecificDates> {
                           height: 30,
                           child: AnimateButton(
                             pressEvent: () {
-                              pushPageCustom( HistoryDetail(historyItems: historyItems,));
+                              pushPageCustom( SubOrderPage(historyItems: historyItems,));
                             },
                             body: Container(
                               decoration: BoxDecoration(
