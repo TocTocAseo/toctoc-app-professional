@@ -45,6 +45,7 @@ class Strings {
 
   static const String cancel = 'Cancelar';
 
+  static const String hi = 'Hola, ';
   /*OnBoarding*/
   static const String resendCode  =    'Reenviar código';
 
@@ -130,6 +131,12 @@ class Strings {
  /*Helper center*/
 static const String contactUs =                        'Contáctate con nosotros';
 static const String attentionLines =                   'Nuestras líneas de atención son:';
-static const String whatsapp =                         'Whatsapp';
+static const String whatsappBogota =                   'Whatsapp de Bogotá';
+static const String whatsappMedellin =                 'Whatsapp de Medellín';
 static const String attentionLine =                    'Línea de atención';
+static const String medellinWp =                       '318 610 3890';
+static const String bogotaWp =                         '316 472 4190';
+static const String numberAttentionLine =              '317 816 3597';
+
+
 }

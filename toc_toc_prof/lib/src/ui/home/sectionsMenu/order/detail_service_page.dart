@@ -51,7 +51,8 @@ class _DetailServicePageState extends State<DetailServicePage> {
                       itemHeaderClient(widget.order),
                       itemDataService(),
                       sectionOtherActivities(),
-                      sectionComments(),
+                      ((widget.order.comments??'') != '') ?
+                      sectionComments(): Container(),
                       Container(
                         padding: const EdgeInsets.symmetric(
                             horizontal: 10, vertical: 5),

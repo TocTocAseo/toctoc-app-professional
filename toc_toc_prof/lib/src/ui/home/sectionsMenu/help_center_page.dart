@@ -103,14 +103,45 @@ class HelpCenterPage extends StatelessWidget {
                             Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: const [
-                                Text(Strings.whatsapp,
+                                Text(Strings.whatsappBogota,
                                   style: TextStyle(
                                       color: CustomColors.text_blue,
                                       fontSize: 18,
                                       fontFamily: Fonts.fontBook
                                   ),
                                 ),
-                                Text("313 455554545454",
+                                Text(Strings.bogotaWp,
+                                  style: TextStyle(
+                                      color: CustomColors.gray,
+                                      fontSize: 18,
+                                      fontFamily: Fonts.fontBook
+                                  ),
+
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 20),
+                        const Divider(color: CustomColors.gray,),
+                        const SizedBox(height: 20),
+                        Row(
+                          children:  [
+                            const Image(
+                                height: 40,
+                                image: AssetImage('assets/imgs/ic_call.png',)),
+                            const SizedBox(width: 5),
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: const [
+                                Text(Strings.whatsappMedellin,
+                                  style: TextStyle(
+                                      color: CustomColors.text_blue,
+                                      fontSize: 18,
+                                      fontFamily: Fonts.fontBook
+                                  ),
+                                ),
+                                Text(Strings.medellinWp,
                                   style: TextStyle(
                                       color: CustomColors.gray,
                                       fontSize: 18,
@@ -141,7 +172,7 @@ class HelpCenterPage extends StatelessWidget {
                                       fontFamily: Fonts.fontBook
                                   ),
                                 ),
-                                Text("313 455554545454",
+                                Text(Strings.numberAttentionLine,
                                   style: TextStyle(
                                       color: CustomColors.gray,
                                       fontSize: 18,

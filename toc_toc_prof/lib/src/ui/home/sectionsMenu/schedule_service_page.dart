@@ -1,9 +1,12 @@
+import 'dart:convert';
+
 import 'package:feature_discovery/feature_discovery.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_zoom_drawer/flutter_zoom_drawer.dart';
 import 'package:get/get.dart';
 import 'package:toc_toc_prof/src/Services/controller_order.dart';
 import 'package:toc_toc_prof/src/models/order.dart';
+import 'package:toc_toc_prof/src/models/user.dart';
 import 'package:toc_toc_prof/src/ui/home/sectionsMenu/order/detail_service_page.dart';
 import 'package:toc_toc_prof/src/ui/home/widgetsServicesSchedule/widgets.dart';
 import 'package:toc_toc_prof/src/ui/widgets/loading_progress.dart';
@@ -24,6 +27,7 @@ class ScheduleServicePage extends StatefulWidget {
 class _ScheduleServicePageState extends State<ScheduleServicePage> {
   final controllerOrder = Get.put(ControllerOrder());
   final _prefs = Preferences();
+  var user = User.fromJson(jsonDecode(Preferences().dataUser??""));
 
   @override
   void initState() {
@@ -62,38 +66,38 @@ class _ScheduleServicePageState extends State<ScheduleServicePage> {
                   child: Padding(
                     padding: const EdgeInsets.all(15),
                     child: Column(
-                      children: const [
+                      children:  [
                         Text(
-                          "Hola, Test",
-                          style: TextStyle(
+                          Strings.hi + (user.fullName??"Usuario"),
+                          style: const TextStyle(
                               fontSize: 23,
                               fontFamily: Fonts.fontSemiBold,
                               color: CustomColors.light_blue),
                         ),
-                        SizedBox(
+                        const SizedBox(
                           height: 12,
                         ),
-                        Text(
+                        const Text(
                           Strings.great,
                           style: TextStyle(
                               fontSize: 19,
                               fontFamily: Fonts.fontSemiBold,
                               color: CustomColors.dark_blue_300),
                         ),
-                        SizedBox(
+                        const SizedBox(
                           height:3,
                         ),
-                        Text(
+                        const Text(
                           Strings.newServiceSchedule,
                           style: TextStyle(
                               fontSize: 18,
                               fontFamily: Fonts.fontBook,
                               color: CustomColors.dark_blue_300),
                         ),
-                        SizedBox(
+                        const SizedBox(
                           height: 3,
                         ),
-                        Text(
+                        const Text(
                           Strings.letsGo,
                           style: TextStyle(
                               fontSize: 19,

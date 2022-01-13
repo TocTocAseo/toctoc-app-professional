@@ -6,6 +6,7 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:http/http.dart' as http;
 import 'package:toc_toc_prof/src/models/order.dart';
 import 'package:toc_toc_prof/src/models/order/status_tracking.dart';
+import 'package:toc_toc_prof/src/models/order/suborder.dart';
 import 'package:toc_toc_prof/src/utils/constants.dart';
 import 'package:toc_toc_prof/src/utils/preferences.dart';
 import 'package:toc_toc_prof/src/utils/strings.dart';
@@ -53,6 +54,33 @@ class ControllerOrder extends GetxController {
       throw decodeJson['message'];
     }
   }
+
+/*  Future<Suborder> getSuborder (String id)async {
+    Map params = {
+      "suborder": id
+    };
+    isLoading.value = true;
+    var header = {
+      "Content-Type": "application/json".toString(),
+      Constants.authToken: _prefs.tokenAuth.toString()
+    };
+    var body = jsonEncode(params);
+
+    final response = await http.post(Uri.parse(
+        Constants.urlBaseAPI + '/order/suborder'
+    ), headers: header, body: body).timeout(const Duration(seconds: 25))
+        .catchError((value) {
+      isLoading.value = false;
+      throw Strings.errorServeTimeOut;
+    });
+        Suborder suborder;
+    if (response.statusCode ==200){
+       suborder = Suborder.fromJson()
+    }else {
+      isLoading.value = false;
+
+    }
+  }*/
 
   Future<List<StatusTracking>> getLtsStatusTracking() async {
     isLoading.value = true;
