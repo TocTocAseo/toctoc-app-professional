@@ -55,7 +55,7 @@ class ControllerOrder extends GetxController {
     }
   }
 
-  Future<Suborder> getSuborder (String id)async {
+  Future<List<Suborder>> getSuborder (String id)async {
     Map params = {
       "suborder": id
     };
@@ -73,15 +73,23 @@ class ControllerOrder extends GetxController {
       isLoading.value = false;
       throw Strings.errorServeTimeOut;
     });
-        Suborder suborder;
-
+     final List<Suborder> suborder = [];
+    Map<String, dynamic> decodeJson = json.decode(response.body);
     if (response.statusCode ==200){
-      Map<String, dynamic> decodeJson = json.decode(response.body);
-       suborder = Suborder.fromJson(decodeJson);
-       return suborder;
+      if(decodeJson['code'] == 100){
+        for (var item in decodeJson ['data'] ['items']) {
+          final notifications = Suborder.fromJson(item);
+          suborder.add(notifications);
+        }
+        isLoading.value = false;
+        return suborder;
+      }else {
+        isLoading.value = false;
+        throw decodeJson['message'];
+      }
     }else {
       isLoading.value = false;
-      return Suborder();
+      throw decodeJson['message'];
     }
   }
 
@@ -92,7 +100,7 @@ class ControllerOrder extends GetxController {
       Constants.authToken: _prefs.tokenAuth.toString()
     };
     final response = await http
-        .get(Uri.parse(Constants.urlBaseAPI + '/order/list-status'),
+        .get(Uri.parse(Constants.urlBaseAPI + '/order/list-status.suborders'),
             headers: header)
         .timeout(const Duration(seconds: 25))
         .catchError((value) {

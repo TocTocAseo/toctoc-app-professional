@@ -21,7 +21,7 @@ customPageTransition(Widget page,PageTransitionType transitionType) {
 }
 
 pushPageCustom(Widget page){
-  Get.to(page,transition: Transition.rightToLeft, curve: Curves.decelerate, duration:  const Duration(milliseconds: 500));
+  Get.to( page,transition: Transition.rightToLeft, curve: Curves.decelerate, duration:  const Duration(milliseconds: 500));
 }
 pushReplaceAllPageCustom(Widget page){
   Get.offAll(page,transition: Transition.rightToLeft, curve: Curves.decelerate, duration:  const Duration(milliseconds: 500));

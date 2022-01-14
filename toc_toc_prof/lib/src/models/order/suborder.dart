@@ -1,4 +1,5 @@
 import 'package:toc_toc_prof/src/models/Response/response_area.dart';
+import 'package:toc_toc_prof/src/models/order/activity.dart';
 import 'package:toc_toc_prof/src/models/order/status_tracking.dart';
 
 class Suborder {
@@ -26,7 +27,7 @@ class Suborder {
   String? rateProfessional;
   String? statusRateService;
   String? statusRateProfessional;
-  List<dynamic>? activities;
+  List<Activity>? activities;
   List<ResponseArea>? areas;
   StatusTracking? suborderStatus;
 
@@ -40,7 +41,7 @@ class Suborder {
     rateProfessional: json["rateProfessional"].toString(),
     statusRateService: json["statusRateService"],
     statusRateProfessional: json["statusRateProfessional"],
-    activities: json["activities"]== []?null:List<dynamic>.from(json["activities"].map((x) => x)),
+    activities:json["activities"]==[]?null: List<Activity>.from(json["areas"].map((x) => Activity.fromJson(x))),
     areas:json["areas"]==[]?null: List<ResponseArea>.from(json["areas"].map((x) => ResponseArea.fromJson(x))),
     suborderStatus:json["suborderStatus"]==null?null:StatusTracking.fromJson(json["suborderStatus"]),
   );

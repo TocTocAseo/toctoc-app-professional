@@ -50,7 +50,8 @@ class _DetailServicePageState extends State<DetailServicePage> {
                     children: [
                       itemHeaderClient(widget.order),
                       itemDataService(),
-                      sectionOtherActivities(),
+                      (widget.order.gifts?.length??0) != 0 ?
+                      sectionOtherActivities(widget.order):Container(),
                       ((widget.order.comments??'') != '') ?
                       sectionComments(): Container(),
                       Container(
@@ -173,7 +174,7 @@ class _DetailServicePageState extends State<DetailServicePage> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
                Text(
-                Strings.serviceNum+"${widget.order.id??'0'}",
+                Strings.serviceNum+"${widget.order.suborders!.isNotEmpty?widget.order.suborders![0].id:'0'}",
                 style: const TextStyle(
                     fontSize: 21,
                     fontFamily: Fonts.fontSemiBold,
@@ -246,19 +247,19 @@ class _DetailServicePageState extends State<DetailServicePage> {
     );
   }
 
-  Widget listItemsExtraBenefits() {
+  Widget listItemsExtraBenefits(Order order) {
     return ListView.builder(
-      itemCount: 3,
+      itemCount: order.gifts?.length ?? 0 ,
       physics: const NeverScrollableScrollPhysics(),
       padding: const EdgeInsets.only(top: 5),
       shrinkWrap: true,
       itemBuilder: (_, int index) {
-        return itemExtraBenefit();
+        return itemExtraBenefit(order);
       },
     );
   }
 
-  Widget itemExtraBenefit() {
+  Widget itemExtraBenefit(Order order) {
     return Container(
       margin: const EdgeInsets.only(bottom: 5),
       child: Row(
@@ -271,9 +272,9 @@ class _DetailServicePageState extends State<DetailServicePage> {
           const SizedBox(
             width: 10,
           ),
-          const Text(
-            "Cocinar",
-            style: TextStyle(
+           Text(
+            order.gifts?[0].gift?.giftProperties?.name??"",
+            style: const TextStyle(
                 fontSize: 19,
                 fontFamily: Fonts.fontBook,
                 color: CustomColors.dark_blue_300),
@@ -283,7 +284,7 @@ class _DetailServicePageState extends State<DetailServicePage> {
     );
   }
 
-  Widget sectionOtherActivities() {
+  Widget sectionOtherActivities(Order order) {
     return Container(
       width: double.infinity,
       margin: const EdgeInsets.all(15),
@@ -311,7 +312,7 @@ class _DetailServicePageState extends State<DetailServicePage> {
                     fontFamily: Fonts.fontSemiBold,
                     color: CustomColors.dark_blue_300),
               ),
-              listItemsExtraBenefits()
+              listItemsExtraBenefits(order)
             ],
           ),
         ),

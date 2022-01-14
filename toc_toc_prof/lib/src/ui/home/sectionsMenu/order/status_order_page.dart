@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:toc_toc_prof/src/Services/controller_order.dart';
 import 'package:toc_toc_prof/src/models/order.dart';
 import 'package:toc_toc_prof/src/models/order/status_tracking.dart';
+import 'package:toc_toc_prof/src/models/order/suborder.dart';
 import 'package:toc_toc_prof/src/ui/widgets/loading_progress.dart';
 import 'package:toc_toc_prof/src/ui/widgets/widgets_generic.dart';
 import 'package:toc_toc_prof/src/utils/colors.dart';
@@ -123,7 +124,7 @@ class _StatusOrderPageState extends State<StatusOrderPage> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        Strings.serviceNum + "${order.id ?? '0'}",
+                        Strings.serviceNum + "${order.suborders![0].id ?? '0'}",
                         style: const TextStyle(
                             fontSize: 16,
                             fontFamily: Fonts.fontSemiBold,
@@ -153,6 +154,7 @@ class _StatusOrderPageState extends State<StatusOrderPage> {
   Widget sectionStatus() {
     return Container(
       width: double.infinity,
+      height: MediaQuery.of(context).size.height*0.67,
       margin: const EdgeInsets.all(15),
       decoration: const BoxDecoration(
           borderRadius: BorderRadius.all(Radius.circular(15)),
@@ -234,10 +236,7 @@ class _StatusOrderPageState extends State<StatusOrderPage> {
         itemBuilder: (_, int index) {
           return itemStatusOrder(
               controllerOrder.listStatusTrackingOrder[index],
-              controllerOrder.listStatusTrackingOrder.firstWhere(
-                  (status) => status.isActive == false,
-                  orElse: () =>
-                      controllerOrder.listStatusTrackingOrder[index]));
+              controllerOrder.listStatusTrackingOrder.firstWhere((status) => status.isActive == false, orElse: () => StatusTracking(id: 9,name: 'uuu') ));
         },
       ),
     );
@@ -248,8 +247,7 @@ class _StatusOrderPageState extends State<StatusOrderPage> {
       if (value) {
         Future callOrders = controllerOrder.getLtsStatusTracking();
         await callOrders.then((response) {
-          controllerOrder.listStatusTrackingOrder.value = validateStatusOrder(
-              response, widget.order.suborders![0].suborderStatus!);
+          controllerOrder.listStatusTrackingOrder.value = validateStatusOrder(response, widget.order.suborders![0].suborderStatus!);
         }, onError: (error) {
           showSnackBarError(error);
         });
@@ -268,7 +266,23 @@ class _StatusOrderPageState extends State<StatusOrderPage> {
             tracking.id.toString());
         await callOrders.then((response) {
           showSnackBar(response.toString());
-          getServices();
+          getSuborder(
+              widget.order.suborders![0].id.toString()
+          );
+        }, onError: (error) {
+          showSnackBarError(error);
+        });
+      } else {
+        showSnackBarError(Strings.errorInternet);
+      }
+    });
+  }
+  void getServices() {
+    checkConnection().then((value) async {
+      if (value) {
+        Future callOrders = controllerOrder.getLtsOrders();
+        await callOrders.then((response) {
+          print (widget.order.suborders![0]);
         }, onError: (error) {
           showSnackBarError(error);
         });
@@ -278,16 +292,14 @@ class _StatusOrderPageState extends State<StatusOrderPage> {
     });
   }
 
-  void getServices() {
-    checkConnection().then((value) async {
-      if (value) {
-        Future callOrders = controllerOrder.getLtsOrders();
-        await callOrders.then((response) {}, onError: (error) {
-          showSnackBarError(error);
-        });
-      } else {
-        showSnackBarError(Strings.errorInternet);
-      }
+  Future getSuborder(String idSuborder) async {
+    Future  callSubOrder = controllerOrder.getSuborder(idSuborder);
+    await callSubOrder.then((response) {
+      widget.order.suborders![0] =response[0];
+      getServices();
+      print(widget.order.suborders![0]);
+    }, onError: (error) {
+      showSnackBarError(error);
     });
   }
 }

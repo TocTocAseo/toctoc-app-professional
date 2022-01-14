@@ -144,11 +144,15 @@ List<StatusTracking> validateStatusOrder(List<StatusTracking> ltsStatus,StatusTr
   List<StatusTracking> ltsStatusValidate = [];
   bool found = false;
   for (var status in ltsStatus) {
-    if(status.id == statusOrder.id&&status.id!=2&&status.id!=5){
+    if(status.id == statusOrder.id
+      //  &&status.id!=2&&status.id!=5
+    ){
       status.isActive = true;
       ltsStatusValidate.add(status);
       found = true;
-    }else if(status.id!=2&&status.id!=5){
+    }else
+      //if(status.id!=2&&status.id!=5)
+    {
       status.isActive=!found;
       ltsStatusValidate.add(status);
     }

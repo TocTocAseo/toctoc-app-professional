@@ -301,7 +301,7 @@ class _HistoryDetailState extends State<HistoryDetail> {
                                 color: CustomColors.dark_blue_300)),
                       ],
                     ),
-                    Text((historyItems.gifts?[0].gift?.giftProperties?.name??"")??"",
+                    Text((historyItems.gifts?[0].gift?.giftProperties?.name??""),
                         style: const TextStyle(
                             fontSize: 17,
                             fontFamily: Fonts.fontBook,

@@ -1,3 +1,4 @@
+import 'package:toc_toc_prof/src/models/history/gift.dart';
 import 'package:toc_toc_prof/src/models/order/client.dart';
 import 'package:toc_toc_prof/src/models/order/status_tracking.dart';
 import 'package:toc_toc_prof/src/models/professional.dart';
@@ -20,6 +21,7 @@ class Order {
     this.address,
     this.orderStatus,
     this.professional,
+    this.gifts,
     this.client,
     this.createdAt
   });
@@ -37,6 +39,7 @@ class Order {
   Address? address;
   StatusTracking? orderStatus;
   Professional? professional;
+  List<Gifts>? gifts;
   Client? client;
   DateTime? createdAt;
 
@@ -54,6 +57,7 @@ class Order {
     address: Address.fromJson(json["address"]),
     orderStatus: json["orderStatus"]==null?null:StatusTracking.fromJson(json["orderStatus"]),
     professional: Professional.fromJson(json["professional"]),
+    gifts: List<Gifts>.from(json["gifts"].map((x) => Gifts.fromJson(x))),
     client: Client.fromJson(json["user"]),
     createdAt: DateTime.parse(json["createdAt"]),
   );
