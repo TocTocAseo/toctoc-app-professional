@@ -1,8 +1,11 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:toc_toc_prof/src/Services/controller_order.dart';
 import 'package:toc_toc_prof/src/models/order.dart';
 import 'package:toc_toc_prof/src/models/order/area.dart';
+import 'package:toc_toc_prof/src/models/user.dart';
 import 'package:toc_toc_prof/src/ui/home/sectionsMenu/order/location_order_page.dart';
 import 'package:toc_toc_prof/src/ui/home/sectionsMenu/order/status_order_page.dart';
 import 'package:toc_toc_prof/src/ui/home/widgetsServicesSchedule/widgets.dart';
@@ -11,7 +14,9 @@ import 'package:toc_toc_prof/src/ui/widgets/widgets_generic.dart';
 import 'package:toc_toc_prof/src/utils/colors.dart';
 import 'package:toc_toc_prof/src/utils/fonts.dart';
 import 'package:toc_toc_prof/src/utils/functions_utils.dart';
+import 'package:toc_toc_prof/src/utils/preferences.dart';
 import 'package:toc_toc_prof/src/utils/strings.dart';
+import 'package:transparent_image/transparent_image.dart';
 
 class DetailServicePage extends StatefulWidget {
   final Order order;
@@ -24,6 +29,7 @@ class DetailServicePage extends StatefulWidget {
 class _DetailServicePageState extends State<DetailServicePage> {
   final controllerOrder = Get.put(ControllerOrder());
 
+  var user = User.fromJson(jsonDecode(Preferences().dataUser??""));
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -96,13 +102,21 @@ class _DetailServicePageState extends State<DetailServicePage> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.max,
                 children: [
-                  const Padding(
-                    padding: EdgeInsets.only(
+                   Padding(
+                    padding: const EdgeInsets.only(
                       left: 20,
                     ),
-                    child: CircleAvatar(
-                      radius: 30,
-                      backgroundColor: Colors.redAccent,
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.all(const Radius.circular(100)),
+                      child: FadeInImage.memoryNetwork(
+                        fit: BoxFit.fill,
+                        placeholder: kTransparentImage,
+                        image: user.photoUrl??
+                            'assets/imgs/ic_empty.png',
+                        height: 80,
+                        width: 80,
+
+                      ),
                     ),
                   ),
                   Expanded(

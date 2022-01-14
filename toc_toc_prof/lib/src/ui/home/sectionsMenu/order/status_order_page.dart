@@ -1,16 +1,20 @@
+import 'dart:convert';
+
 import 'package:dotted_line/dotted_line.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:toc_toc_prof/src/Services/controller_order.dart';
 import 'package:toc_toc_prof/src/models/order.dart';
 import 'package:toc_toc_prof/src/models/order/status_tracking.dart';
-import 'package:toc_toc_prof/src/models/order/suborder.dart';
+import 'package:toc_toc_prof/src/models/user.dart';
 import 'package:toc_toc_prof/src/ui/widgets/loading_progress.dart';
 import 'package:toc_toc_prof/src/ui/widgets/widgets_generic.dart';
 import 'package:toc_toc_prof/src/utils/colors.dart';
 import 'package:toc_toc_prof/src/utils/fonts.dart';
 import 'package:toc_toc_prof/src/utils/functions_utils.dart';
+import 'package:toc_toc_prof/src/utils/preferences.dart';
 import 'package:toc_toc_prof/src/utils/strings.dart';
+import 'package:transparent_image/transparent_image.dart';
 
 class StatusOrderPage extends StatefulWidget {
   final Order order;
@@ -24,6 +28,8 @@ class StatusOrderPage extends StatefulWidget {
 class _StatusOrderPageState extends State<StatusOrderPage> {
   final controllerOrder = Get.find<ControllerOrder>();
   List status = [1, 2, 3];
+
+  var user = User.fromJson(jsonDecode(Preferences().dataUser??""));
 
   @override
   void initState() {
@@ -106,13 +112,21 @@ class _StatusOrderPageState extends State<StatusOrderPage> {
           child: Row(
             mainAxisSize: MainAxisSize.max,
             children: [
-              const Padding(
-                padding: EdgeInsets.only(
+               Padding(
+                padding: const EdgeInsets.only(
                   left: 20,
                 ),
-                child: CircleAvatar(
-                  radius: 30,
-                  backgroundColor: Colors.redAccent,
+                child: ClipRRect(
+                  borderRadius: const BorderRadius.all(Radius.circular(100)),
+                  child: FadeInImage.memoryNetwork(
+                    fit: BoxFit.fill,
+                    placeholder: kTransparentImage,
+                    image: user.photoUrl??
+                        'assets/imgs/ic_empty.png',
+                    height: 60,
+                    width: 60,
+
+                  ),
                 ),
               ),
               Expanded(
@@ -265,7 +279,7 @@ class _StatusOrderPageState extends State<StatusOrderPage> {
             widget.order.suborders![0].id.toString(),
             tracking.id.toString());
         await callOrders.then((response) {
-          showSnackBar(response.toString());
+          showSnackBar(Strings.changeStatus);
           getSuborder(
               widget.order.suborders![0].id.toString()
           );
@@ -298,6 +312,7 @@ class _StatusOrderPageState extends State<StatusOrderPage> {
       widget.order.suborders![0] =response[0];
       getServices();
       print(widget.order.suborders![0]);
+      getStatusTracking();
     }, onError: (error) {
       showSnackBarError(error);
     });

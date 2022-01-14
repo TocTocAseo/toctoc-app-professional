@@ -17,6 +17,7 @@ import 'package:toc_toc_prof/src/utils/fonts.dart';
 import 'package:toc_toc_prof/src/utils/functions_utils.dart';
 import 'package:toc_toc_prof/src/utils/preferences.dart';
 import 'package:toc_toc_prof/src/utils/strings.dart';
+import 'package:transparent_image/transparent_image.dart';
 
 class HistoryPage extends StatefulWidget {
   const HistoryPage({Key? key}) : super(key: key);
@@ -188,19 +189,20 @@ Widget appBar(){
                         decoration: const BoxDecoration(
                             borderRadius: BorderRadius.all(Radius.circular(12))),
                         child:
-                            const Image(
+                        (user?.photoUrl??'null').contains('null') ?   const Image(
                               height: 80,
                               width: 80,
                               image: AssetImage('assets/imgs/ic_empty.png'),
-                            )
-                       /* FadeInImage.memoryNetwork(
+                            ):
+                        FadeInImage.memoryNetwork(
                           fit: BoxFit.fill,
                           placeholder: kTransparentImage,
                           image: user?.photoUrl??
                               'assets/imgs/ic_empty.png',
-                          height: 80,
-                          width: 80,
-                        )*/
+                          height: 60,
+                          width: 60,
+
+                        ),
                       )
                     ],
                   ),

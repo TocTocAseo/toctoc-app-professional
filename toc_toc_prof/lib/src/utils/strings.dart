@@ -114,6 +114,7 @@ class Strings {
 
   /*Successfull*/
   static const String deleteNotification =          'Tu notificación se ha eliminado de manera exitosa';
+  static const String changeStatus =                'El estado se ha cambiado de manera correcta';
 
   /*Profile*/
   static const String name_completed =               'Nombre completo';
