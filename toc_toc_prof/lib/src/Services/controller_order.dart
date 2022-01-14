@@ -55,7 +55,7 @@ class ControllerOrder extends GetxController {
     }
   }
 
-/*  Future<Suborder> getSuborder (String id)async {
+  Future<Suborder> getSuborder (String id)async {
     Map params = {
       "suborder": id
     };
@@ -74,13 +74,16 @@ class ControllerOrder extends GetxController {
       throw Strings.errorServeTimeOut;
     });
         Suborder suborder;
+
     if (response.statusCode ==200){
-       suborder = Suborder.fromJson()
+      Map<String, dynamic> decodeJson = json.decode(response.body);
+       suborder = Suborder.fromJson(decodeJson);
+       return suborder;
     }else {
       isLoading.value = false;
-
+      return Suborder();
     }
-  }*/
+  }
 
   Future<List<StatusTracking>> getLtsStatusTracking() async {
     isLoading.value = true;
