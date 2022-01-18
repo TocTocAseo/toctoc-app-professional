@@ -23,4 +23,6 @@ class CustomColors {
   static const backgroundColor =          Color(0xFFF5F5FD);
   static const purple =                   Color(0xFFD7D7F8);
   static const black =                    Color(0xFF000000);
+  static const red =                      Color(0xFFFD7E7E);
+  static const yellow =                   Color(0xFFF9BF1C);
 }

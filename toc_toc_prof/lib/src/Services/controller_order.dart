@@ -164,4 +164,72 @@ class ControllerOrder extends GetxController {
       throw decodeJson['message'];
     }
   }
+
+
+  Future<bool> userComment (String id, String comment)async {
+    Map params = {
+      "suborder": id,
+      "comment": comment
+    };
+    isLoading.value = true;
+    var header = {
+      "Content-Type": "application/json".toString(),
+      Constants.authToken: _prefs.tokenAuth.toString()
+    };
+    var body = jsonEncode(params);
+
+    final response = await http.post(Uri.parse(
+        Constants.urlBaseAPI + '/order/comment-suborder'
+    ), headers: header, body: body).timeout(const Duration(seconds: 25))
+        .catchError((value) {
+      isLoading.value = false;
+      throw Strings.errorServeTimeOut;
+    });
+    Map<String, dynamic> decodeJson = json.decode(response.body);
+    if (response.statusCode ==200){
+      if(decodeJson['code'] == 100){
+        isLoading.value = false;
+        return true;
+      }else {
+        isLoading.value = false;
+        return false;
+      }
+    }else {
+      isLoading.value = false;
+      return false;
+    }
+  }
+  Future<bool> userRating (String id, String rate)async {
+    Map params = {
+      "suborder": id,
+      "rate": rate
+    };
+    isLoading.value = true;
+    var header = {
+      "Content-Type": "application/json".toString(),
+      Constants.authToken: _prefs.tokenAuth.toString()
+    };
+    var body = jsonEncode(params);
+
+    final response = await http.post(Uri.parse(
+        Constants.urlBaseAPI + '/order/rate-user'
+    ), headers: header, body: body).timeout(const Duration(seconds: 25))
+        .catchError((value) {
+      isLoading.value = false;
+      throw Strings.errorServeTimeOut;
+    });
+    Map<String, dynamic> decodeJson = json.decode(response.body);
+    if (response.statusCode ==200){
+      if(decodeJson['code'] == 100){
+        isLoading.value = false;
+        return true;
+      }else {
+        isLoading.value = false;
+        return false;
+      }
+    }else {
+      isLoading.value = false;
+      return false;
+    }
+  }
 }

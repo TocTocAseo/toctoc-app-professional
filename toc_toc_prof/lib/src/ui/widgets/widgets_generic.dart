@@ -164,6 +164,7 @@ Widget btnCustom(double? width,String nameButton, Color colorBackground, Color c
             nameButton,
             style: TextStyle(
               fontFamily: Fonts.fontMedium,
+              fontSize: 17,
               color: colorText,
             ),
           ),

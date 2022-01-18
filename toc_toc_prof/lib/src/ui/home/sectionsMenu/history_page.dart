@@ -11,11 +11,13 @@ import 'package:toc_toc_prof/src/models/user.dart';
 import 'package:toc_toc_prof/src/ui/home/sectionsMenu/History/history_page_specific_dates.dart';
 import 'package:toc_toc_prof/src/ui/home/sectionsMenu/History/sub_order_page.dart';
 import 'package:toc_toc_prof/src/ui/widgets/widgets_generic.dart';
+import 'package:toc_toc_prof/src/utils/back_handle.dart';
 import 'package:toc_toc_prof/src/utils/colors.dart';
 import 'package:toc_toc_prof/src/utils/constants.dart';
 import 'package:toc_toc_prof/src/utils/fonts.dart';
 import 'package:toc_toc_prof/src/utils/functions_utils.dart';
 import 'package:toc_toc_prof/src/utils/preferences.dart';
+import 'package:toc_toc_prof/src/utils/singleton.dart';
 import 'package:toc_toc_prof/src/utils/strings.dart';
 import 'package:transparent_image/transparent_image.dart';
 
@@ -48,15 +50,19 @@ class _HistoryPageState extends State<HistoryPage> {
 
   @override
   Widget build(BuildContext context) {
+    singleton.contextGlobal = context;
     bool hasData = true;
     return Scaffold(
-      body: Column(
-        children: [
-          appBar(),
-          hasData
-              ? hasNotifications(context)
-              : isEmpty(context, Strings.sorry, Strings.noServices)
-        ],
+      body: WillPopScope(
+        onWillPop: backHandle.callToast,
+        child: Column(
+          children: [
+            appBar(),
+            hasData
+                ? hasNotifications(context)
+                : isEmpty(context, Strings.sorry, Strings.noServices)
+          ],
+        ),
       ),
     );
   }

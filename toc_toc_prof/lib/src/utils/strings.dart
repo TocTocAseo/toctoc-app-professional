@@ -80,8 +80,10 @@ class Strings {
   static const String googleMaps        = 'Google maps';
 
   /*status*/
-  static const String status              = 'Estado';
-  static const String next              = 'Siguiente';
+  static const String status                = 'Estado';
+  static const String next                  = 'Siguiente';
+  static const String changeSta             = 'Cambiar estado';
+  static const String comment               = 'Comentario';
 
   static const String msgTutorialHomeMenu    =     'En este menú, podrás ver tus servicios programados.';
   static const String msgTutorialHomeProfile  =    'Encontraras informacion de tu perfil.';
@@ -139,5 +141,10 @@ static const String medellinWp =                       '318 610 3890';
 static const String bogotaWp =                         '316 472 4190';
 static const String numberAttentionLine =              '317 816 3597';
 
+static const String exitAppMessage =                   'Presiona nuevamente para salir.';
 
+/*Comments*/
+static const String writeMessage =                     'Escribe un mensaje al cliente.';
+static const String rateUser =                         'Califica al usuario';
+static const String rateOneToFive =                    'Califica de 1 a 5';
 }

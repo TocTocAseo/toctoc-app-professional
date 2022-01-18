@@ -1,5 +1,4 @@
 import 'dart:io';
-
 import 'package:encrypt/encrypt.dart';
 import 'package:flutter/material.dart' as ui;
 import 'package:intl/intl.dart';
@@ -7,9 +6,11 @@ import 'package:toc_toc_prof/src/models/address.dart';
 import 'package:toc_toc_prof/src/models/data_menu.dart';
 import 'package:toc_toc_prof/src/models/order/status_tracking.dart';
 import 'package:toc_toc_prof/src/ui/widgets/widgets_generic.dart';
+
 import 'package:toc_toc_prof/src/utils/strings.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'constants.dart';
+
 
 Pattern patternEmail = r'^(([^<>()[\]\\.,;:\s@\"]+(\.[^<>()[\]\\.,;:\s@\"]+)*)|(\".+\"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$';
 Pattern patternPassword = r'^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[A-Za-z\d\W\_].{7,}$';

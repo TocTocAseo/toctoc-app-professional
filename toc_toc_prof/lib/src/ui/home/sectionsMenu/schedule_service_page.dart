@@ -1,6 +1,5 @@
 import 'dart:convert';
 
-import 'package:feature_discovery/feature_discovery.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_zoom_drawer/flutter_zoom_drawer.dart';
 import 'package:get/get.dart';
@@ -11,10 +10,12 @@ import 'package:toc_toc_prof/src/ui/home/sectionsMenu/order/detail_service_page.
 import 'package:toc_toc_prof/src/ui/home/widgetsServicesSchedule/widgets.dart';
 import 'package:toc_toc_prof/src/ui/widgets/loading_progress.dart';
 import 'package:toc_toc_prof/src/ui/widgets/widgets_generic.dart';
+import 'package:toc_toc_prof/src/utils/back_handle.dart';
 import 'package:toc_toc_prof/src/utils/colors.dart';
 import 'package:toc_toc_prof/src/utils/fonts.dart';
 import 'package:toc_toc_prof/src/utils/functions_utils.dart';
 import 'package:toc_toc_prof/src/utils/preferences.dart';
+import 'package:toc_toc_prof/src/utils/singleton.dart';
 import 'package:toc_toc_prof/src/utils/strings.dart';
 
 class ScheduleServicePage extends StatefulWidget {
@@ -28,7 +29,7 @@ class _ScheduleServicePageState extends State<ScheduleServicePage> {
   final controllerOrder = Get.put(ControllerOrder());
   final _prefs = Preferences();
   var user = User.fromJson(jsonDecode(Preferences().dataUser??""));
-
+  bool shouldPop = false;
   @override
   void initState() {
     getServices();
@@ -37,92 +38,96 @@ class _ScheduleServicePageState extends State<ScheduleServicePage> {
 
   @override
   Widget build(BuildContext context) {
+    singleton.contextGlobal = context;
    if(!_prefs.tourShowed) ZoomDrawer.of(context)!.toggle();
     return Scaffold(
-      body: Scaffold(
-        body: Stack(
-          children: [
-            Column(
-              children: [
-                appBarCustom(
-                    context,
-                    Strings.schedule,
-                    IconButton(
-                      icon: const Icon(
-                        Icons.menu,
-                        color: Colors.white,
+      body: WillPopScope(
+        onWillPop: backHandle.callToast,
+        child: Scaffold(
+          body: Stack(
+            children: [
+              Column(
+                children: [
+                  appBarCustom(
+                      context,
+                      Strings.schedule,
+                      IconButton(
+                        icon: const Icon(
+                          Icons.menu,
+                          color: Colors.white,
+                        ),
+                        onPressed: () => ZoomDrawer.of(context)!.toggle(),
                       ),
-                      onPressed: () => ZoomDrawer.of(context)!.toggle(),
-                    ),
-                    IconButton(
-                        icon: Image.asset("assets/imgs/ic_notifications.png"),
-                        onPressed: ()=>showSnackBar("Hola"))),
-                Container(
-                  width: double.infinity,
-                  margin: const EdgeInsets.all(15),
-                  decoration: const BoxDecoration(
-                      borderRadius: BorderRadius.all(Radius.circular(15)),
-                      color: Colors.white),
-                  child: Padding(
-                    padding: const EdgeInsets.all(15),
-                    child: Column(
-                      children:  [
-                        Text(
-                          Strings.hi + (user.fullName??"Usuario"),
-                          style: const TextStyle(
-                              fontSize: 23,
-                              fontFamily: Fonts.fontSemiBold,
-                              color: CustomColors.light_blue),
-                        ),
-                        const SizedBox(
-                          height: 12,
-                        ),
-                        const Text(
-                          Strings.great,
-                          style: TextStyle(
-                              fontSize: 19,
-                              fontFamily: Fonts.fontSemiBold,
-                              color: CustomColors.dark_blue_300),
-                        ),
-                        const SizedBox(
-                          height:3,
-                        ),
-                        const Text(
-                          Strings.newServiceSchedule,
-                          style: TextStyle(
-                              fontSize: 18,
-                              fontFamily: Fonts.fontBook,
-                              color: CustomColors.dark_blue_300),
-                        ),
-                        const SizedBox(
-                          height: 3,
-                        ),
-                        const Text(
-                          Strings.letsGo,
-                          style: TextStyle(
-                              fontSize: 19,
-                              fontFamily: Fonts.fontSemiBold,
-                              color: CustomColors.dark_blue_300),
-                        ),
-                      ],
+                      IconButton(
+                          icon: Image.asset("assets/imgs/ic_notifications.png"),
+                          onPressed: ()=>showSnackBar("Hola"))),
+                  Container(
+                    width: double.infinity,
+                    margin: const EdgeInsets.all(15),
+                    decoration: const BoxDecoration(
+                        borderRadius: BorderRadius.all(Radius.circular(15)),
+                        color: Colors.white),
+                    child: Padding(
+                      padding: const EdgeInsets.all(15),
+                      child: Column(
+                        children:  [
+                          Text(
+                            Strings.hi + (user.fullName??"Usuario"),
+                            style: const TextStyle(
+                                fontSize: 23,
+                                fontFamily: Fonts.fontSemiBold,
+                                color: CustomColors.light_blue),
+                          ),
+                          const SizedBox(
+                            height: 12,
+                          ),
+                          const Text(
+                            Strings.great,
+                            style: TextStyle(
+                                fontSize: 19,
+                                fontFamily: Fonts.fontSemiBold,
+                                color: CustomColors.dark_blue_300),
+                          ),
+                          const SizedBox(
+                            height:3,
+                          ),
+                          const Text(
+                            Strings.newServiceSchedule,
+                            style: TextStyle(
+                                fontSize: 18,
+                                fontFamily: Fonts.fontBook,
+                                color: CustomColors.dark_blue_300),
+                          ),
+                          const SizedBox(
+                            height: 3,
+                          ),
+                          const Text(
+                            Strings.letsGo,
+                            style: TextStyle(
+                                fontSize: 19,
+                                fontFamily: Fonts.fontSemiBold,
+                                color: CustomColors.dark_blue_300),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
-                ),
-                Expanded(
-                  child: Container(
-                      margin: const EdgeInsets.symmetric(horizontal: 15),
-                      decoration: const BoxDecoration(
-                          borderRadius: BorderRadius.all(Radius.circular(15)),
-                          color: Colors.white),
-                      child: listItemsService()),
-                )
-              ],
-            ),
-            Obx(() =>
-                Visibility(
-                    visible: controllerOrder.isLoading.value,
-                    child: const LoadingProgress()))
-          ],
+                  Expanded(
+                    child: Container(
+                        margin: const EdgeInsets.symmetric(horizontal: 15),
+                        decoration: const BoxDecoration(
+                            borderRadius: BorderRadius.all(Radius.circular(15)),
+                            color: Colors.white),
+                        child: listItemsService()),
+                  )
+                ],
+              ),
+              Obx(() =>
+                  Visibility(
+                      visible: controllerOrder.isLoading.value,
+                      child: const LoadingProgress()))
+            ],
+          ),
         ),
       ),
     );

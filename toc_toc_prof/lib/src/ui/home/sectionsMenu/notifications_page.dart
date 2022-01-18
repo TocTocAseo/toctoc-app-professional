@@ -4,9 +4,11 @@ import 'package:get/get.dart';
 import 'package:toc_toc_prof/src/Services/provider_notification.dart';
 import 'package:toc_toc_prof/src/models/notification/notification_professional.dart';
 import 'package:toc_toc_prof/src/ui/widgets/widgets_generic.dart';
+import 'package:toc_toc_prof/src/utils/back_handle.dart';
 import 'package:toc_toc_prof/src/utils/colors.dart';
 import 'package:toc_toc_prof/src/utils/fonts.dart';
 import 'package:toc_toc_prof/src/utils/functions_utils.dart';
+import 'package:toc_toc_prof/src/utils/singleton.dart';
 import 'package:toc_toc_prof/src/utils/strings.dart';
 
 class NotificationsPage extends StatefulWidget {
@@ -27,30 +29,34 @@ class _NotificationsPageState extends State<NotificationsPage> {
 
   @override
   Widget build(BuildContext context) {
+    singleton.contextGlobal = context;
     bool hasData = true;
     return Scaffold(
-      body: Column(
-        children: [
-          appBarCustom(
-              context,
-              Strings.notifications,
-              IconButton(
-                icon: const Icon(
-                  Icons.menu,
-                  color: Colors.white,
-                ),
-                onPressed: () => ZoomDrawer.of(context)!.toggle(),
-              ),
-              const IconButton(
-                  icon: Icon(
+      body: WillPopScope(
+        onWillPop: backHandle.callToast,
+        child: Column(
+          children: [
+            appBarCustom(
+                context,
+                Strings.notifications,
+                IconButton(
+                  icon: const Icon(
                     Icons.menu,
-                    color: Colors.transparent,
+                    color: Colors.white,
                   ),
-                  onPressed: null)),
-          hasData
-              ? hasNotifications(context)
-              : isEmpty(context, Strings.ohNo, Strings.noData)
-        ],
+                  onPressed: () => ZoomDrawer.of(context)!.toggle(),
+                ),
+                const IconButton(
+                    icon: Icon(
+                      Icons.menu,
+                      color: Colors.transparent,
+                    ),
+                    onPressed: null)),
+            hasData
+                ? hasNotifications(context)
+                : isEmpty(context, Strings.ohNo, Strings.noData)
+          ],
+        ),
       ),
     );
   }

@@ -7,6 +7,7 @@ import 'package:toc_toc_prof/src/Services/controller_order.dart';
 import 'package:toc_toc_prof/src/models/order.dart';
 import 'package:toc_toc_prof/src/models/order/status_tracking.dart';
 import 'package:toc_toc_prof/src/models/user.dart';
+import 'package:toc_toc_prof/src/ui/home/sectionsMenu/order/comment_user.dart';
 import 'package:toc_toc_prof/src/ui/widgets/loading_progress.dart';
 import 'package:toc_toc_prof/src/ui/widgets/widgets_generic.dart';
 import 'package:toc_toc_prof/src/utils/colors.dart';
@@ -48,7 +49,13 @@ class _StatusOrderPageState extends State<StatusOrderPage> {
               children: [
                 appBar(),
                 itemHeaderClient(widget.order),
-                sectionStatus()
+                sectionStatus(),
+                const SizedBox(height: 5),
+                btnCustom(
+                    180, Strings.comment, CustomColors.red, Colors.white,
+                        () {
+                          ()=>   pushPageCustom(  CommentUserPage(id: widget.order.suborders![0].id,));
+                    }),
               ],
             ),
             Obx(() => Visibility(
@@ -59,7 +66,6 @@ class _StatusOrderPageState extends State<StatusOrderPage> {
       ),
     );
   }
-
   Widget appBar() {
     return Container(
       width: double.infinity,
@@ -168,7 +174,7 @@ class _StatusOrderPageState extends State<StatusOrderPage> {
   Widget sectionStatus() {
     return Container(
       width: double.infinity,
-      height: MediaQuery.of(context).size.height*0.67,
+      height: MediaQuery.of(context).size.height*0.60,
       margin: const EdgeInsets.all(15),
       decoration: const BoxDecoration(
           borderRadius: BorderRadius.all(Radius.circular(15)),
@@ -228,7 +234,7 @@ class _StatusOrderPageState extends State<StatusOrderPage> {
             Visibility(
               visible: status == statusNext,
               child: btnCustom(
-                  140, Strings.accept, CustomColors.dark_blue_300, Colors.white,
+                  140, Strings.changeSta, CustomColors.dark_blue_300, Colors.white,
                   () {
                 changeStatusTracking(statusNext);
               }),
