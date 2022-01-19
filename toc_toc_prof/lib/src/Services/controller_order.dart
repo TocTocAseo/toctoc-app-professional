@@ -192,11 +192,11 @@ class ControllerOrder extends GetxController {
         return true;
       }else {
         isLoading.value = false;
-        return false;
+        throw decodeJson['message'];
       }
     }else {
       isLoading.value = false;
-      return false;
+      throw decodeJson['message'];
     }
   }
   Future<bool> userRating (String id, String rate)async {
@@ -225,11 +225,11 @@ class ControllerOrder extends GetxController {
         return true;
       }else {
         isLoading.value = false;
-        return false;
+        throw decodeJson['message'];
       }
     }else {
       isLoading.value = false;
-      return false;
+      throw decodeJson['message'];
     }
   }
 }

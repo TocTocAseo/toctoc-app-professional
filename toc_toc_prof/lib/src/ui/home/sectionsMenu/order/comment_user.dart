@@ -4,18 +4,18 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:toc_toc_prof/src/Services/controller_order.dart';
-import 'package:toc_toc_prof/src/models/order.dart';
 import 'package:toc_toc_prof/src/models/user.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:toc_toc_prof/src/ui/widgets/widgets_generic.dart';
 import 'package:toc_toc_prof/src/utils/colors.dart';
 import 'package:toc_toc_prof/src/utils/fonts.dart';
+import 'package:toc_toc_prof/src/utils/functions_utils.dart';
 import 'package:toc_toc_prof/src/utils/preferences.dart';
 import 'package:toc_toc_prof/src/utils/strings.dart';
 
 class CommentUserPage extends StatefulWidget {
   final int? id;
-  const CommentUserPage({ Key? key, required this.id}) : super(key: key);
+  const CommentUserPage({Key? key, required this.id}) : super(key: key);
 
   @override
   State<CommentUserPage> createState() => _CommentUserPage();
@@ -25,49 +25,49 @@ class _CommentUserPage extends State<CommentUserPage> {
   final controllerOrder = Get.put(ControllerOrder());
   var _controllerComment = TextEditingController();
   var _commentFocus = FocusNode();
-  String commentData="";
-  String ratingData="";
-  String rateService ="0";
-  var user = User.fromJson(jsonDecode(Preferences().dataUser??""));
+  String commentData = "";
+  String ratingData = "";
+  String rateService = "0";
+  var user = User.fromJson(jsonDecode(Preferences().dataUser ?? ""));
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: Stack(
         children: [
-           SingleChildScrollView(
-             child: Padding(
-               padding: const EdgeInsets.all(10),
-               child: Container(
-          color: CustomColors.white_500,
-          child:   Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                   children: [
-                     const SizedBox(height: 90),
-                     const Text(Strings.writeMessage,
-                     style: TextStyle(
-                         fontSize: 19,
-                         fontFamily: Fonts.fontSemiBold,
-                         color: CustomColors.dark_blue_300
-                     ),),
-                     comment(),
-                     const SizedBox(height: 20),
-                     rating(),
-                     const SizedBox(height: 20),
-                     Row(
-                       mainAxisAlignment: MainAxisAlignment.center,
-                       children: [
-                         btnCustom(
-                             150, Strings.send, CustomColors.text_blue, Colors.white,
-                                 () {
-                                    sendData(widget.id.toString(), commentData );
-                             }),
-                       ],
-                     ),
-                   ],
-                 )
+          SingleChildScrollView(
+            child: Padding(
+              padding: const EdgeInsets.all(10),
+              child: Container(
+                  color: CustomColors.white_500,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const SizedBox(height: 90),
+                      const Text(
+                        Strings.writeMessage,
+                        style: TextStyle(
+                            fontSize: 19,
+                            fontFamily: Fonts.fontSemiBold,
+                            color: CustomColors.dark_blue_300),
+                      ),
+                      comment(),
+                      const SizedBox(height: 20),
+                      rating(),
+                      const SizedBox(height: 20),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          btnCustom(150, Strings.send, CustomColors.text_blue,
+                              Colors.white, () {
+                            sendComment(widget.id.toString(), commentData ?? "",
+                                context);
+                          }),
+                        ],
+                      ),
+                    ],
+                  )),
+            ),
           ),
-             ),
-           ),
           appBarCustom(
               context,
               Strings.schedule,
@@ -86,14 +86,13 @@ class _CommentUserPage extends State<CommentUserPage> {
     );
   }
 
- Widget comment (){
+  Widget comment() {
     return Container(
       width: double.infinity,
-      height: MediaQuery.of(context).size.height*0.2,
+      height: MediaQuery.of(context).size.height * 0.2,
       margin: const EdgeInsets.all(15),
-      decoration:  BoxDecoration(
-          borderRadius: BorderRadius.circular(10),
-          color: Colors.white),
+      decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(10), color: Colors.white),
       child: TextFormField(
         controller: _controllerComment,
         inputFormatters: <TextInputFormatter>[
@@ -117,14 +116,13 @@ class _CommentUserPage extends State<CommentUserPage> {
         maxLength: 120,
         textAlign: TextAlign.start,
         onChanged: (String value) {
-          String result;
-          result = value;
-          if (result.length > 120) {
-            result = result.substring(0, 120);
-            _controllerComment.text = result;
-            commentData =_controllerComment.text;
-            _controllerComment.selection =
-                TextSelection.fromPosition(TextPosition(offset: result.length));
+          commentData = value;
+
+          if (commentData.length > 120) {
+            commentData = commentData.substring(0, 120);
+            _controllerComment.text = commentData;
+            _controllerComment.selection = TextSelection.fromPosition(
+                TextPosition(offset: commentData.length));
           }
         },
         textCapitalization: TextCapitalization.sentences,
@@ -132,31 +130,37 @@ class _CommentUserPage extends State<CommentUserPage> {
         focusNode: _commentFocus,
       ),
     );
- }
- Widget rating(){
+  }
+
+  Widget rating() {
     return Container(
       width: double.infinity,
-      height: MediaQuery.of(context).size.height*0.25,
+      height: MediaQuery.of(context).size.height * 0.25,
       margin: const EdgeInsets.all(15),
-      decoration:  BoxDecoration(
-          borderRadius: BorderRadius.circular(10),
-          color: Colors.white),
+      decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(10), color: Colors.white),
       child: Padding(
         padding: const EdgeInsets.all(10),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text(Strings.rateUser, style: TextStyle(
-                fontFamily: Fonts.fontSemiBold,
-                fontSize: 19,
-                color: CustomColors.black),),
+            const Text(
+              Strings.rateUser,
+              style: TextStyle(
+                  fontFamily: Fonts.fontSemiBold,
+                  fontSize: 19,
+                  color: CustomColors.black),
+            ),
             const SizedBox(height: 10),
             const Divider(color: CustomColors.gray),
             const SizedBox(height: 10),
-            const Text(Strings.rateOneToFive, style: TextStyle(
-                fontFamily: Fonts.fontSemiBold,
-                fontSize: 17,
-                color: CustomColors.text_blue),),
+            const Text(
+              Strings.rateOneToFive,
+              style: TextStyle(
+                  fontFamily: Fonts.fontSemiBold,
+                  fontSize: 17,
+                  color: CustomColors.text_blue),
+            ),
             const SizedBox(height: 10),
             /*Rating*/
             RatingBar.builder(
@@ -177,8 +181,32 @@ class _CommentUserPage extends State<CommentUserPage> {
         ),
       ),
     );
- }
- Future sendData( String id, String comment) async{
-   Future  callSubOrder = controllerOrder.userComment(id, comment);
- }
+  }
+
+  Future sendComment(String id, String comment, BuildContext context) async {
+    checkConnection().then((value) async {
+      Future<bool> callComment = controllerOrder.userComment(id, comment);
+      await callComment.then((value) => {sendRating(id, context)},
+          onError: (error) {
+        showSnackBarError(Strings.noComment);
+      });
+    });
+  }
+
+  Future sendRating(String id, BuildContext context) async {
+    checkConnection().then((value) async {
+      Future<bool> callRating = controllerOrder.userRating(id, rateService);
+      await callRating.then((value) => {showSnackBar(Strings.ratingAndComment),
+      Future.delayed(const Duration(milliseconds: 1000), () {
+   Get.back();
+        Get.back();
+
+      })
+
+      },
+          onError: (error) {
+        showSnackBarError(Strings.noComment);
+      });
+    });
+  }
 }

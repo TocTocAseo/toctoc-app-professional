@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
-import 'package:flutter_zoom_drawer/flutter_zoom_drawer.dart';
 import 'package:get/get.dart';
 import 'package:toc_toc_prof/src/Services/provider_history.dart';
 import 'package:toc_toc_prof/src/animations/animate_button.dart';

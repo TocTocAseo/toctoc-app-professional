@@ -147,4 +147,7 @@ static const String exitAppMessage =                   'Presiona nuevamente para
 static const String writeMessage =                     'Escribe un mensaje al cliente.';
 static const String rateUser =                         'Califica al usuario';
 static const String rateOneToFive =                    'Califica de 1 a 5';
+static const String noComment =                        'No se pudo agregar el comentario';
+static const String noRating =                         'No se pudo calificar al profesional';
+static const String ratingAndComment =                 'Tu comentario y calificación se han enviado de forma exitosa';
 }

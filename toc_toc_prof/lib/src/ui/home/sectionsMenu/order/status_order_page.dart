@@ -54,7 +54,7 @@ class _StatusOrderPageState extends State<StatusOrderPage> {
                 btnCustom(
                     180, Strings.comment, CustomColors.red, Colors.white,
                         () {
-                          ()=>   pushPageCustom(  CommentUserPage(id: widget.order.suborders![0].id,));
+                          pushPageCustom(  CommentUserPage(id: widget.order.suborders![0].id,));
                     }),
               ],
             ),
@@ -313,14 +313,16 @@ class _StatusOrderPageState extends State<StatusOrderPage> {
   }
 
   Future getSuborder(String idSuborder) async {
-    Future  callSubOrder = controllerOrder.getSuborder(idSuborder);
-    await callSubOrder.then((response) {
-      widget.order.suborders![0] =response[0];
-      getServices();
-      print(widget.order.suborders![0]);
-      getStatusTracking();
-    }, onError: (error) {
-      showSnackBarError(error);
+    checkConnection().then((value) async {
+      Future callSubOrder = controllerOrder.getSuborder(idSuborder);
+      await callSubOrder.then((response) {
+        widget.order.suborders![0] = response[0];
+        getServices();
+        print(widget.order.suborders![0]);
+        getStatusTracking();
+      }, onError: (error) {
+        showSnackBarError(error);
+      });
     });
   }
 }
