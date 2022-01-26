@@ -23,7 +23,7 @@ class _ProfilePageState extends State<ProfilePage> {
   final _controllerName = TextEditingController();
   final _controllerEmail= TextEditingController();
   final _controllerphone= TextEditingController();
-  var user = User.fromJson(jsonDecode(Preferences().dataUser??""));
+  var user = User.fromJson(jsonDecode(Preferences().dataUser));
 
   @override
   Widget build(BuildContext context) {

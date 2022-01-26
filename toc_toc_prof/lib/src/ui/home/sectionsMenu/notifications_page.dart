@@ -20,6 +20,7 @@ class NotificationsPage extends StatefulWidget {
 
 class _NotificationsPageState extends State<NotificationsPage> {
   final controllerNotification = Get.put(ProviderNotifications());
+  bool hasData = true;
  // var listNotification = <ItemsNotifications>[];
   @override
   void initState() {
@@ -30,7 +31,7 @@ class _NotificationsPageState extends State<NotificationsPage> {
   @override
   Widget build(BuildContext context) {
     singleton.contextGlobal = context;
-    bool hasData = true;
+
     return Scaffold(
       body: WillPopScope(
         onWillPop: backHandle.callToast,
@@ -137,12 +138,16 @@ class _NotificationsPageState extends State<NotificationsPage> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text(
-                    itemsNotifications.message??"",
-                    style: const TextStyle(
-                        color: CustomColors.notification_blue,
-                        fontSize: 17,
-                        fontFamily: Fonts.fontBook),
+                  Container(
+                    width: MediaQuery.of(context).size.width*0.5,
+                    child: Text(
+                      itemsNotifications.message??"",
+                      maxLines: 3,
+                      style: const TextStyle(
+                          color: CustomColors.notification_blue,
+                          fontSize: 17,
+                          fontFamily: Fonts.fontBook),
+                    ),
                   ),
                   /*Option delete Notification*/
                   InkWell(
@@ -197,6 +202,7 @@ class _NotificationsPageState extends State<NotificationsPage> {
          }else{
            showSnackBarError(Strings.noDeleteNotification);}
         }, onError: (error){
+          hasData = false;
           showSnackBarError(error);
         });
 

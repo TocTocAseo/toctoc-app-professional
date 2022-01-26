@@ -28,7 +28,7 @@ class ScheduleServicePage extends StatefulWidget {
 class _ScheduleServicePageState extends State<ScheduleServicePage> {
   final controllerOrder = Get.put(ControllerOrder());
   final _prefs = Preferences();
-  var user = User.fromJson(jsonDecode(Preferences().dataUser??""));
+  var user = User.fromJson(jsonDecode(Preferences().dataUser));
   bool shouldPop = false;
   @override
   void initState() {

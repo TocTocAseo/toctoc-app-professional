@@ -12,6 +12,7 @@ class Strings {
   static const String schedule = 'Programación';
   static const String noSchedule = 'Aún no tienes ninguna programación.';
   static const String noOrder = 'Aún no tienes ninguna orden.';
+  static const String noNumbers = 'Lo sentimos, no se puede acceder a los números solicitados.';
   static const String profile = 'Mi perfil';
   static const String great = '¡Genial!';
   static const String newServiceSchedule = 'Te han hecho una programación de servicio';
@@ -134,12 +135,6 @@ class Strings {
  /*Helper center*/
 static const String contactUs =                        'Contáctate con nosotros';
 static const String attentionLines =                   'Nuestras líneas de atención son:';
-static const String whatsappBogota =                   'Whatsapp de Bogotá';
-static const String whatsappMedellin =                 'Whatsapp de Medellín';
-static const String attentionLine =                    'Línea de atención';
-static const String medellinWp =                       '318 610 3890';
-static const String bogotaWp =                         '316 472 4190';
-static const String numberAttentionLine =              '317 816 3597';
 
 static const String exitAppMessage =                   'Presiona nuevamente para salir.';
 

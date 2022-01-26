@@ -30,7 +30,7 @@ class _StatusOrderPageState extends State<StatusOrderPage> {
   final controllerOrder = Get.find<ControllerOrder>();
   List status = [1, 2, 3];
 
-  var user = User.fromJson(jsonDecode(Preferences().dataUser??""));
+  var user = User.fromJson(jsonDecode(Preferences().dataUser));
 
   @override
   void initState() {

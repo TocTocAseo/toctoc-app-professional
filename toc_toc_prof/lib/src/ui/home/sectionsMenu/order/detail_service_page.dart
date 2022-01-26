@@ -29,7 +29,7 @@ class DetailServicePage extends StatefulWidget {
 class _DetailServicePageState extends State<DetailServicePage> {
   final controllerOrder = Get.put(ControllerOrder());
 
-  var user = User.fromJson(jsonDecode(Preferences().dataUser??""));
+  var user = User.fromJson(jsonDecode(Preferences().dataUser));
   @override
   Widget build(BuildContext context) {
     return Scaffold(

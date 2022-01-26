@@ -96,7 +96,7 @@ openDialogCustom(ui.BuildContext context, String image, String titleAlert,
   return ui.showDialog(
       context: context,
       barrierDismissible: false,
-      builder: (_) => alertCustomMessage(
+      builder: (_) => alertCloseSession(
           image, titleAlert, textAlert, actionNegative, actionPositive));
 }
 // 'dd-MM-yyyy', "es_CO"

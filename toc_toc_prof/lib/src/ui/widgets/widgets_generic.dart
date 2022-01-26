@@ -580,3 +580,127 @@ Widget alertCustomMessage(String image, String titleAlert, String textAlert,
     ),
   );
 }
+
+Widget alertCloseSession(String image, String titleAlert, String textAlert,
+    Function actionNegative, Function actionPositive) {
+  return WillPopScope(
+    onWillPop: () async => false,
+    child: Scaffold(
+      backgroundColor: Colors.transparent,
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: <Widget>[
+            Stack(
+              children: [
+                Container(
+                  margin: const EdgeInsets.symmetric(horizontal: 35, vertical: 10),
+                  decoration:  BoxDecoration(
+                    border: Border.all(color: CustomColors.light_blue, width: 3),
+                    borderRadius: const BorderRadius.all(Radius.circular(20)),
+                    color: CustomColors.white,
+                  ),
+                  child: Container(
+                    margin: const EdgeInsets.only(top: 5, right: 5),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children:[
+                        const SizedBox(height: 20),
+                        Visibility(
+                          visible: titleAlert.isNotEmpty?true:false,
+                          child: const Center(
+                            child: Padding(
+                              padding: EdgeInsets.symmetric(horizontal: 20),
+                              child: Text(
+                                Strings.exitApp,
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                    fontFamily: Fonts.fontSemiBold,
+                                    color: CustomColors.dark_blue_300,
+                                    fontSize: 20),
+                              ),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 20),
+                        Center(
+                          child: Image.asset(
+                            image,
+                            fit: BoxFit.fill,
+                            height: 50,
+                            width: 50,
+                          ),
+                        ),
+                        const SizedBox(height: 10),
+                        Visibility(
+                          visible: titleAlert.isNotEmpty?true:false,
+                          child: Center(
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(horizontal: 20),
+                              child: Text(
+                                titleAlert,
+                                textAlign: TextAlign.center,
+                                style: const TextStyle(
+                                    fontFamily: Fonts.fontBook,
+                                    color: CustomColors.dark_blue_300,
+                                    fontSize: 18),
+                              ),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 10),
+                        Visibility(
+                          visible: textAlert.isNotEmpty?true:false,
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 50),
+                            child: Text(
+                              textAlert,
+                              textAlign: TextAlign.center,
+                              style: const TextStyle(
+                                  fontFamily: Fonts.fontBook,
+                                  color: CustomColors.dark_blue_300,
+                                  fontSize: 15),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 15),
+                      ],
+                    ),
+                  ),
+                ),
+                Align(
+                  alignment: Alignment.topRight,
+                  child: Container(
+                    margin: const EdgeInsets.symmetric(horizontal: 25),
+                    child: SizedBox(
+                      width: 30,
+                      height: 30,
+                      child: AnimateButton(
+                        pressEvent: actionNegative,
+                        body: Container(
+                          decoration: const BoxDecoration(
+                              color: CustomColors.light_blue,
+                              borderRadius: BorderRadius.all(Radius.circular(100))),
+                          child: const Image(
+                            height: 30,
+                            width: 30,
+                            fit: BoxFit.fill,
+                            image: AssetImage('assets/imgs/ic_close_blue.png'),
+                          )
+                        ),
+                      ),
+                    )
+                  ),
+                ),
+              ],
+            ),
+
+            const SizedBox(height: 10,),
+            btnCustom(120, Strings.accept, CustomColors.light_blue, Colors.white, actionPositive)
+          ],
+        ),
+
+      ),
+    ),
+  );
+}

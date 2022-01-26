@@ -28,7 +28,7 @@ class _CommentUserPage extends State<CommentUserPage> {
   String commentData = "";
   String ratingData = "";
   String rateService = "0";
-  var user = User.fromJson(jsonDecode(Preferences().dataUser ?? ""));
+  var user = User.fromJson(jsonDecode(Preferences().dataUser));
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -59,7 +59,7 @@ class _CommentUserPage extends State<CommentUserPage> {
                         children: [
                           btnCustom(150, Strings.send, CustomColors.text_blue,
                               Colors.white, () {
-                            sendComment(widget.id.toString(), commentData ?? "",
+                            sendComment(widget.id.toString(), commentData ,
                                 context);
                           }),
                         ],
