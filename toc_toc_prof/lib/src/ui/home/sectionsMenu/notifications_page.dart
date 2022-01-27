@@ -136,10 +136,10 @@ class _NotificationsPageState extends State<NotificationsPage> {
                 height: 5,
               ),
               Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                mainAxisAlignment: MainAxisAlignment.spaceAround,
                 children: [
                   Container(
-                    width: MediaQuery.of(context).size.width*0.5,
+                    width: MediaQuery.of(context).size.width*0.50,
                     child: Text(
                       itemsNotifications.message??"",
                       maxLines: 3,
@@ -159,7 +159,7 @@ class _NotificationsPageState extends State<NotificationsPage> {
                       child: Image(
                         image: AssetImage('assets/imgs/ic_delete.png'),
                         fit: BoxFit.cover,
-                        height: 27, width: 27,
+                        height: 30, width: 30,
                       ),
                     ),
                   ),
