@@ -4,12 +4,17 @@ import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:get/get_navigation/src/root/get_material_app.dart';
 import 'package:toc_toc_prof/src/Services/provider_on_boarding.dart';
+import 'package:toc_toc_prof/src/Services/push_notifications/notification_push.dart';
 import 'package:toc_toc_prof/src/utils/colors.dart';
 import 'package:toc_toc_prof/src/utils/preferences.dart';
 //import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:toc_toc_prof/src/ui/onBoarding/splash.dart';
 
 Future<void> main() async {
+  //Push notifications
+  WidgetsFlutterBinding.ensureInitialized();
+  await NotificationsPushServices.initializeApp();
+
   WidgetsFlutterBinding.ensureInitialized();
   await Preferences().initPrefs();
   final providerOnBoarding = ProviderOnBoarding();
@@ -17,10 +22,25 @@ Future<void> main() async {
   runApp(const MyApp());
 }
 
-class MyApp extends StatelessWidget {
+class MyApp extends StatefulWidget {
   const MyApp({Key? key}) : super(key: key);
 
-  // This widget is the root of your application.
+  @override
+  State<MyApp> createState() => _MyAppState();
+}
+class _MyAppState extends State<MyApp> {
+  final GlobalKey<ScaffoldMessengerState> scaffoldKey = GlobalKey<ScaffoldMessengerState>();
+  @override
+  void initState() {
+    super.initState();
+    NotificationsPushServices.messagesStream.listen((event) {
+      print("MyApp: ${event}");
+
+
+      final snackBar = SnackBar(content: Text(event));
+      scaffoldKey.currentState?.showSnackBar(snackBar);
+    });
+  }
   @override
   Widget build(BuildContext context) {
     SystemChrome.setSystemUIOverlayStyle(
@@ -32,6 +52,7 @@ class MyApp extends StatelessWidget {
     ]);
 
     return  GetMaterialApp(
+      scaffoldMessengerKey: scaffoldKey,
       builder: (BuildContext context, Widget? child) {
         final MediaQueryData data = MediaQuery.of(context);
         return FeatureDiscovery(
