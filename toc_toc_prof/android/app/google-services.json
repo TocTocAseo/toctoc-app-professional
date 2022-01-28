@@ -1,0 +1,98 @@
+{
+  "project_info": {
+    "project_number": "272991988981",
+    "project_id": "toctoc-328921",
+    "storage_bucket": "toctoc-328921.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:272991988981:android:adaf483f7109c63374e9bc",
+        "android_client_info": {
+          "package_name": "co.kubo.toctoc_prof"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "272991988981-sjcjmm0ltnmc9ov90okdh90cruno7fls.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBlXMt2IgM6BmJOO1mtJVycc7FYyYfbMnY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "272991988981-sjcjmm0ltnmc9ov90okdh90cruno7fls.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "272991988981-cue3q1ud00a1l8rn1msks2u1kjfabcf9.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.kubo.toctoc"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:272991988981:android:58da6f1cb9a8644a74e9bc",
+        "android_client_info": {
+          "package_name": "com.kubo.toctoc"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "272991988981-2quginn4jatqccsanrbh74fphcce10cn.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.kubo.toctoc",
+            "certificate_hash": "d6356e9d2dbe8015cab7b762af2e77878d8384bc"
+          }
+        },
+        {
+          "client_id": "272991988981-fg4inj341o4srvk2jv367mii74d9d08j.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.kubo.toctoc",
+            "certificate_hash": "bb9e22cf4c711ca2461d8467f0bffd980f01c412"
+          }
+        },
+        {
+          "client_id": "272991988981-sjcjmm0ltnmc9ov90okdh90cruno7fls.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBlXMt2IgM6BmJOO1mtJVycc7FYyYfbMnY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "272991988981-sjcjmm0ltnmc9ov90okdh90cruno7fls.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "272991988981-cue3q1ud00a1l8rn1msks2u1kjfabcf9.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.kubo.toctoc"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
