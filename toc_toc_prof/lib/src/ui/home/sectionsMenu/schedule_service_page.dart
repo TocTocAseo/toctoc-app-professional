@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_zoom_drawer/flutter_zoom_drawer.dart';
 import 'package:get/get.dart';
 import 'package:toc_toc_prof/src/Services/controller_order.dart';
+import 'package:toc_toc_prof/src/Services/provider_notification.dart';
 import 'package:toc_toc_prof/src/models/order.dart';
 import 'package:toc_toc_prof/src/models/user.dart';
 import 'package:toc_toc_prof/src/ui/home/sectionsMenu/order/detail_service_page.dart';
@@ -27,6 +28,7 @@ class ScheduleServicePage extends StatefulWidget {
 
 class _ScheduleServicePageState extends State<ScheduleServicePage> {
   final controllerOrder = Get.put(ControllerOrder());
+  final controllerNotification = Get.find<ProviderNotifications>();
   final _prefs = Preferences();
   var user = User.fromJson(jsonDecode(Preferences().dataUser));
   bool shouldPop = false;
@@ -58,9 +60,11 @@ class _ScheduleServicePageState extends State<ScheduleServicePage> {
                         ),
                         onPressed: () => ZoomDrawer.of(context)!.toggle(),
                       ),
-                      IconButton(
-                          icon: Image.asset("assets/imgs/ic_notifications.png"),
-                          onPressed: ()=>showSnackBar("Hola"))),
+                      Obx((){
+                        return IconButton(
+                            icon: Image.asset("assets/imgs/"+controllerNotification.icon.value),
+                            onPressed: ()=>showSnackBar("Hola"));
+                      }),),
                   Container(
                     width: double.infinity,
                     margin: const EdgeInsets.all(15),

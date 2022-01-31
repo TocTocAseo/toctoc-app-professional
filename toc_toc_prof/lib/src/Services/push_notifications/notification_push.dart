@@ -10,11 +10,11 @@ class NotificationsPushServices{
   static Stream<String> get messagesStream => streamController.stream;
 
   static Future _openHandler(RemoteMessage message) async{
-    //print('on Open Handler ${message.messageId}');
+  //  print('on Open Handler ${message.messageId}');
     streamController.add(message.notification?.title??"No title");
   }
   static Future _openHandler2(RemoteMessage message) async{
-    //print('on Open Handler2 ${message.messageId}');
+   // print('on Open Handler2 ${message.messageId}');
     streamController.add(message.notification?.title??"No title");
   }
   static Future _openHandler3(RemoteMessage message) async{

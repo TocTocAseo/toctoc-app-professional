@@ -11,6 +11,7 @@ class ProviderNotifications extends GetxController{
   final _prefs = Preferences();
   var isLoading = false.obs;
   var listNotification = <ItemsNotifications>[].obs;
+  RxString icon = "ic_notification_white.png".obs;
 
   //Get notifications
  Future<List<ItemsNotifications>>getNotifications ()async {
@@ -47,6 +48,11 @@ class ProviderNotifications extends GetxController{
      throw decodeJson['message'];
    }
  }
+
+  set updateInProgressCredit(String? credit) {
+    icon.value = credit!;
+    update();
+  }
 
  //Delete notification
 Future <int> deleteNotification (String id)async {

@@ -1,4 +1,3 @@
-import 'package:feature_discovery/feature_discovery.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_zoom_drawer/flutter_zoom_drawer.dart';
 import 'package:toc_toc_prof/src/models/data_menu.dart';
@@ -18,7 +17,6 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
-
   DataMenu currentItem = getMenu().elementAt(0);
 
 
@@ -48,7 +46,7 @@ class _HomePageState extends State<HomePage> {
   getScreen() {
     switch (currentItem.index) {
       case 1:
-        return  const ScheduleServicePage();
+        return   const ScheduleServicePage();
       case 2:
         return const ProfilePage();
       case 3:
