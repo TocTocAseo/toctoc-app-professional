@@ -4,6 +4,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
 import 'package:toc_toc_prof/src/models/Response/response_user.dart';
+import 'package:toc_toc_prof/src/models/data_menu.dart';
 import 'package:toc_toc_prof/src/models/professional.dart';
 import 'package:toc_toc_prof/src/utils/constants.dart';
 import 'package:toc_toc_prof/src/utils/functions_utils.dart';
@@ -15,6 +16,7 @@ class ProviderOnBoarding extends GetxController {
   var isLoading = false.obs;
   var isViewPWD = false.obs;
   var professional = Professional().obs;
+  var dataMenu =  getMenu().elementAt(0).obs;
 
   Future getAccessTokenApp() async {
     final response = await http
@@ -180,5 +182,9 @@ class ProviderOnBoarding extends GetxController {
       isLoading.value = false;
       throw decodeJson['message'];
     }
+  }
+  set updateDataMenu(DataMenu? credit) {
+    dataMenu.value = credit!;
+    update();
   }
 }

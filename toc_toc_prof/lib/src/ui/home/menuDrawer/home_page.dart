@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_zoom_drawer/flutter_zoom_drawer.dart';
+import 'package:get/get.dart';
+import 'package:toc_toc_prof/src/Services/provider_on_boarding.dart';
 import 'package:toc_toc_prof/src/models/data_menu.dart';
 import 'package:toc_toc_prof/src/ui/home/menuDrawer/menu_page.dart';
 import 'package:toc_toc_prof/src/ui/home/sectionsMenu/help_center_page.dart';
@@ -17,9 +19,13 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
-  DataMenu currentItem = getMenu().elementAt(0);
+  final controllerOnBoarding = Get.put(ProviderOnBoarding());
 
-
+@override
+void initState() {
+    super.initState();
+    controllerOnBoarding.dataMenu.value = getMenu().elementAt(0);
+}
 
   @override
   Widget build(BuildContext context) {
@@ -28,9 +34,9 @@ class _HomePageState extends State<HomePage> {
       controller: _drawerController,
       menuScreen: Builder(
         builder: (context)=>MenuPage(
-            currentItem: currentItem,
+            currentItem: controllerOnBoarding.dataMenu.value,
             onSelectedItem: (value) {
-              setState(()=>currentItem = value);
+              setState(()=>controllerOnBoarding.dataMenu.value = value);
               ZoomDrawer.of(context)!.close();
             },
           )
@@ -44,7 +50,7 @@ class _HomePageState extends State<HomePage> {
   }
 
   getScreen() {
-    switch (currentItem.index) {
+    switch (controllerOnBoarding.dataMenu.value.index) {
       case 1:
         return   const ScheduleServicePage();
       case 2:

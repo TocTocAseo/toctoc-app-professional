@@ -5,8 +5,10 @@ import 'package:flutter_zoom_drawer/flutter_zoom_drawer.dart';
 import 'package:get/get.dart';
 import 'package:toc_toc_prof/src/Services/controller_order.dart';
 import 'package:toc_toc_prof/src/Services/provider_notification.dart';
+import 'package:toc_toc_prof/src/Services/provider_on_boarding.dart';
 import 'package:toc_toc_prof/src/models/order.dart';
 import 'package:toc_toc_prof/src/models/user.dart';
+import 'package:toc_toc_prof/src/ui/home/sectionsMenu/notifications_page.dart';
 import 'package:toc_toc_prof/src/ui/home/sectionsMenu/order/detail_service_page.dart';
 import 'package:toc_toc_prof/src/ui/home/widgetsServicesSchedule/widgets.dart';
 import 'package:toc_toc_prof/src/ui/widgets/loading_progress.dart';
@@ -29,6 +31,7 @@ class ScheduleServicePage extends StatefulWidget {
 class _ScheduleServicePageState extends State<ScheduleServicePage> {
   final controllerOrder = Get.put(ControllerOrder());
   final controllerNotification = Get.find<ProviderNotifications>();
+  final controllerOnBoarding = Get.find<ProviderOnBoarding>();
   final _prefs = Preferences();
   var user = User.fromJson(jsonDecode(Preferences().dataUser));
   bool shouldPop = false;
@@ -63,7 +66,11 @@ class _ScheduleServicePageState extends State<ScheduleServicePage> {
                       Obx((){
                         return IconButton(
                             icon: Image.asset("assets/imgs/"+controllerNotification.icon.value),
-                            onPressed: ()=>showSnackBar("Hola"));
+                            onPressed: (){
+                              controllerNotification.icon.value = "ic_notification_white.png";
+                              pushPageCustom( const NotificationsPage());
+                              //controllerOnBoarding.dataMenu.value = getMenu().elementAt(2);
+                            });
                       }),),
                   Container(
                     width: double.infinity,

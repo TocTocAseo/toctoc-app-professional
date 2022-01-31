@@ -12,6 +12,7 @@ import 'package:toc_toc_prof/src/utils/singleton.dart';
 import 'package:toc_toc_prof/src/utils/strings.dart';
 
 class NotificationsPage extends StatefulWidget {
+
   const NotificationsPage({Key? key}) : super(key: key);
 
   @override
@@ -41,11 +42,18 @@ class _NotificationsPageState extends State<NotificationsPage> {
                 context,
                 Strings.notifications,
                 IconButton(
-                  icon: const Icon(
-                    Icons.menu,
-                    color: Colors.white,
+                  icon: Image.asset(
+                    changeIcon(),
+                    width: 30,
                   ),
-                  onPressed: () => ZoomDrawer.of(context)!.toggle(),
+                  onPressed: () => {
+                if(Navigator.canPop(context)){
+                  Navigator.pop(context)
+                }else{
+                  ZoomDrawer.of(context)!.toggle()
+                }
+
+                  },
                 ),
                 const IconButton(
                     icon: Icon(
@@ -113,6 +121,15 @@ class _NotificationsPageState extends State<NotificationsPage> {
         ],
       ),
     );
+  }
+  changeIcon(){
+    if(Navigator.canPop(context)){
+      var icon =  "assets/imgs/ic_arrow_back.png";
+      return icon;
+    }else{
+      var icon =  "assets/imgs/ic_menu.png";
+      return icon;
+    }
   }
 
   Widget itemOrder(BuildContext context, ItemsNotifications itemsNotifications) {
