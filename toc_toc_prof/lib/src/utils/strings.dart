@@ -39,6 +39,8 @@ class Strings {
   static const String extraBenefits = '¡Beneficios Extra!';
   static const String commentsAdditional = 'Comentarios adicionales';
   static const String startRoute = 'Iniciar recorridos';
+  static const String gangService = 'Servicio de brigada';
+  static const String meters = 'Cantidad de metros cuadrados';
 
   static const String notifications = 'Notificaciones';
   static const String history = 'Historial';

@@ -56,15 +56,22 @@ class _DetailServicePageState extends State<DetailServicePage> {
                     children: [
                       itemHeaderClient(widget.order),
                       itemDataService(),
-                      (widget.order.gifts?.length??0) != 0 ?
-                      sectionOtherActivities(widget.order):Container(),
-                      ((widget.order.comments??'') != '') ?
-                      sectionComments(): Container(),
+                      ((widget.order.type ?? "") == "gang")
+                          ? gangImage()
+                          : Container(),
+                      (widget.order.gifts?.length ?? 0) != 0
+                          ? sectionOtherActivities(widget.order)
+                          : Container(),
+                      ((widget.order.comments ?? '') != '')
+                          ? sectionComments()
+                          : Container(),
                       Container(
                         padding: const EdgeInsets.symmetric(
                             horizontal: 10, vertical: 5),
                         child: buttonCustom(
-                                ()=>pushPageCustom(  StatusOrderPage(order: widget.order,)),
+                            () => pushPageCustom(StatusOrderPage(
+                                  order: widget.order,
+                                )),
                             Strings.startRoute,
                             CustomColors.dark_blue_300),
                       ),
@@ -75,7 +82,7 @@ class _DetailServicePageState extends State<DetailServicePage> {
               )
             ],
           ),
-          Obx(()=> Visibility(
+          Obx(() => Visibility(
               visible: controllerOrder.isLoading.value,
               child: const LoadingProgress()))
         ],
@@ -83,11 +90,11 @@ class _DetailServicePageState extends State<DetailServicePage> {
     );
   }
 
-  Widget itemHeaderClient(Order order){
+  Widget itemHeaderClient(Order order) {
     return Container(
       width: double.infinity,
       margin: const EdgeInsets.all(15),
-      decoration:  const BoxDecoration(
+      decoration: const BoxDecoration(
           borderRadius: BorderRadius.all(Radius.circular(15)),
           color: CustomColors.light_blue),
       child: SizedBox(
@@ -102,20 +109,19 @@ class _DetailServicePageState extends State<DetailServicePage> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.max,
                 children: [
-                   Padding(
+                  Padding(
                     padding: const EdgeInsets.only(
                       left: 20,
                     ),
                     child: ClipRRect(
-                      borderRadius: BorderRadius.all(const Radius.circular(100)),
+                      borderRadius:
+                          BorderRadius.all(const Radius.circular(100)),
                       child: FadeInImage.memoryNetwork(
                         fit: BoxFit.fill,
                         placeholder: kTransparentImage,
-                        image: user.photoUrl??
-                            'assets/imgs/ic_empty.png',
+                        image: user.photoUrl ?? 'assets/imgs/ic_empty.png',
                         height: 80,
                         width: 80,
-
                       ),
                     ),
                   ),
@@ -125,10 +131,8 @@ class _DetailServicePageState extends State<DetailServicePage> {
                         horizontal: 15,
                       ),
                       child: Column(
-                        crossAxisAlignment:
-                        CrossAxisAlignment.start,
-                        mainAxisAlignment:
-                        MainAxisAlignment.start,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisAlignment: MainAxisAlignment.start,
                         children: [
                           const Text(
                             Strings.client,
@@ -138,14 +142,14 @@ class _DetailServicePageState extends State<DetailServicePage> {
                                 color: Colors.white),
                           ),
                           Text(
-                            order.client?.fullName??'',
+                            order.client?.fullName ?? '',
                             style: const TextStyle(
                                 fontSize: 18,
                                 fontFamily: Fonts.fontSemiBold,
                                 color: Colors.white),
                           ),
-                           Text(
-                             addressClient(order.address!),
+                          Text(
+                            addressClient(order.address!),
                             style: const TextStyle(
                                 fontSize: 18,
                                 fontFamily: Fonts.fontBook,
@@ -154,10 +158,12 @@ class _DetailServicePageState extends State<DetailServicePage> {
                           const SizedBox(
                             height: 10,
                           ),
-                          buttonCustomIconOutLine((){
-                            pushPageCustom( LocationOrderPage(address: order.address!,));
-                          },
-                              Strings.viewLocation, Colors.white,Icons.arrow_forward_ios_rounded),
+                          buttonCustomIconOutLine(() {
+                            pushPageCustom(LocationOrderPage(
+                              address: order.address!,
+                            ));
+                          }, Strings.viewLocation, Colors.white,
+                              Icons.arrow_forward_ios_rounded),
                           const SizedBox(
                             height: 10,
                           ),
@@ -187,26 +193,47 @@ class _DetailServicePageState extends State<DetailServicePage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-               Text(
-                Strings.serviceNum+"${widget.order.suborders!.isNotEmpty?widget.order.suborders![0].id:'0'}",
+              Text(
+                Strings.serviceNum +
+                    "${widget.order.suborders!.isNotEmpty ? widget.order.suborders![0].id : '0'}",
                 style: const TextStyle(
                     fontSize: 21,
                     fontFamily: Fonts.fontSemiBold,
                     color: CustomColors.light_blue),
               ),
               const Divider(),
-              const SizedBox(height: 10,),
-              itemService(Strings.date, widget.order.suborders!.isNotEmpty?widget.order.suborders![0].dateOrder??'':'dd-MM-yyyy'),
-              itemService(Strings.service, typeService(widget.order.type??'')),
-              itemService(Strings.hour,  widget.order.suborders!.isNotEmpty?widget.order.suborders![0].startHour??'':'h:mm a'),
-              itemService(Strings.zone, widget.order.address?.typeHouse??''),
-              const SizedBox(height: 20,),
-              itemService(Strings.neighborhood, widget.order.address?.neighborhood??''),
+              const SizedBox(
+                height: 10,
+              ),
+              itemService(
+                  Strings.date,
+                  widget.order.suborders!.isNotEmpty
+                      ? widget.order.suborders![0].dateOrder ?? ''
+                      : 'dd-MM-yyyy'),
+              itemService(
+                  Strings.service, typeService(widget.order.type ?? '')),
+              itemService(
+                  Strings.hour,
+                  widget.order.suborders!.isNotEmpty
+                      ? widget.order.suborders![0].startHour ?? ''
+                      : 'h:mm a'),
+              itemService(Strings.zone, widget.order.address?.typeHouse ?? ''),
+              const SizedBox(
+                height: 20,
+              ),
+              itemService(Strings.neighborhood,
+                  widget.order.address?.neighborhood ?? ''),
               //itemService(Strings.location, "kk uajuq"),
-              itemService(Strings.innerLock,widget.order.address?.interior??''),
-              const SizedBox(height: 10,),
-              itemService(Strings.indications,widget.order.address?.indication??''),
-              const SizedBox(height: 10,),
+              itemService(
+                  Strings.innerLock, widget.order.address?.interior ?? ''),
+              const SizedBox(
+                height: 10,
+              ),
+              itemService(
+                  Strings.indications, widget.order.address?.indication ?? ''),
+              const SizedBox(
+                height: 10,
+              ),
             ],
           ),
         ),
@@ -216,12 +243,17 @@ class _DetailServicePageState extends State<DetailServicePage> {
 
   Widget listItemsOtherActivities() {
     return ListView.builder(
-      itemCount: widget.order.suborders!.isNotEmpty?  widget.order.suborders![0].areas!.isNotEmpty ?widget.order.suborders![0].areas!.length:0:0,
+      itemCount: widget.order.suborders!.isNotEmpty
+          ? widget.order.suborders![0].areas!.isNotEmpty
+              ? widget.order.suborders![0].areas!.length
+              : 0
+          : 0,
       padding: const EdgeInsets.only(top: 8),
       physics: const NeverScrollableScrollPhysics(),
       shrinkWrap: true,
       itemBuilder: (_, int index) {
-        return itemOtherActivities(widget.order.suborders![0].areas![index].area!);
+        return itemOtherActivities(
+            widget.order.suborders![0].areas![index].area!);
       },
     );
   }
@@ -235,8 +267,8 @@ class _DetailServicePageState extends State<DetailServicePage> {
               borderRadius: const BorderRadius.all(Radius.circular(5)),
               child: FadeInImage.assetNetwork(
                 fit: BoxFit.cover,
-                placeholder:  "assets/imgs/ic_star_discount.png",
-                image: area.photoUrl??'',
+                placeholder: "assets/imgs/ic_star_discount.png",
+                image: area.photoUrl ?? '',
                 height: 55,
                 width: 60,
               ),
@@ -244,8 +276,8 @@ class _DetailServicePageState extends State<DetailServicePage> {
             const SizedBox(
               width: 10,
             ),
-             Text(
-              area.name??'',
+            Text(
+              area.name ?? '',
               style: const TextStyle(
                   fontSize: 19,
                   fontFamily: Fonts.fontBook,
@@ -263,7 +295,7 @@ class _DetailServicePageState extends State<DetailServicePage> {
 
   Widget listItemsExtraBenefits(Order order) {
     return ListView.builder(
-      itemCount: order.gifts?.length ?? 0 ,
+      itemCount: order.gifts?.length ?? 0,
       physics: const NeverScrollableScrollPhysics(),
       padding: const EdgeInsets.only(top: 5),
       shrinkWrap: true,
@@ -286,8 +318,8 @@ class _DetailServicePageState extends State<DetailServicePage> {
           const SizedBox(
             width: 10,
           ),
-           Text(
-            order.gifts?[0].gift?.giftProperties?.name??"",
+          Text(
+            order.gifts?[0].gift?.giftProperties?.name ?? "",
             style: const TextStyle(
                 fontSize: 19,
                 fontFamily: Fonts.fontBook,
@@ -296,6 +328,81 @@ class _DetailServicePageState extends State<DetailServicePage> {
         ],
       ),
     );
+  }
+
+  Widget gangImage() {
+    return Container(
+        width: double.infinity,
+        margin: const EdgeInsets.all(15),
+        decoration: const BoxDecoration(
+            borderRadius: BorderRadius.all(Radius.circular(15)),
+            color: Colors.white),
+        child: SizedBox(
+            child: Padding(
+                padding:
+                    const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: const [
+                        Text(
+                          Strings.gangService,
+                          style: TextStyle(
+                              fontSize: 19,
+                              fontFamily: Fonts.fontSemiBold,
+                              color: CustomColors.dark_blue_300),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 30),
+                Visibility(
+                  visible:true,
+                      child:(
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const Text(
+                                Strings.meters,
+                                style: TextStyle(
+                                    fontSize: 18,
+                                    fontFamily: Fonts.fontSemiBold,
+                                    color: CustomColors.dark_blue_300),
+                              ),
+
+                              Text(
+                                (widget.order.meters??"") + " metros "+String.fromCharCodes(Runes('\u33A1')),
+                                style: const TextStyle(
+                                    fontSize: 16,
+                                    fontFamily: Fonts.fontSemiBold,
+                                    color: CustomColors.dark_blue_300),
+                              ),
+                            ],
+                          )
+                      )
+                    ),
+                    const SizedBox(height: 10),
+                    const Divider(color: CustomColors.gray,),
+                    const SizedBox(height: 10),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        ClipRRect(
+                          borderRadius:
+                          const BorderRadius.all(Radius.circular(20)),
+                          child: FadeInImage.memoryNetwork(
+                            fit: BoxFit.fill,
+                            placeholder: kTransparentImage,
+                            image: user.photoUrl ?? 'assets/imgs/ic_empty.png',
+                            height: 100,
+                            width: 100,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ))));
   }
 
   Widget sectionOtherActivities(Order order) {
@@ -367,8 +474,8 @@ class _DetailServicePageState extends State<DetailServicePage> {
                 ],
               ),
               const Divider(),
-               Text(
-                widget.order.comments??'',
+              Text(
+                widget.order.comments ?? '',
                 style: const TextStyle(
                     fontSize: 19,
                     fontFamily: Fonts.fontBook,
