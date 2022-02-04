@@ -1,5 +1,6 @@
 import 'package:toc_toc_prof/src/models/history/gift.dart';
 import 'package:toc_toc_prof/src/models/order/client.dart';
+import 'package:toc_toc_prof/src/models/order/image_order.dart';
 import 'package:toc_toc_prof/src/models/order/status_tracking.dart';
 import 'package:toc_toc_prof/src/models/professional.dart';
 import 'package:toc_toc_prof/src/models/order/suborder.dart';
@@ -23,7 +24,8 @@ class Order {
     this.professional,
     this.gifts,
     this.client,
-    this.createdAt
+    this.createdAt,
+    this.imageOrder
   });
 
   int? id;
@@ -42,6 +44,7 @@ class Order {
   List<Gifts>? gifts;
   Client? client;
   DateTime? createdAt;
+  List<ImageOrder>? imageOrder;
 
   factory Order.fromJson(Map<String, dynamic> json) => Order(
     id: json["id"],
@@ -59,6 +62,7 @@ class Order {
     professional: Professional.fromJson(json["professional"]),
     gifts: List<Gifts>.from(json["gifts"].map((x) => Gifts.fromJson(x))),
     client: Client.fromJson(json["user"]),
+    imageOrder: List<ImageOrder>.from(json["images"].map((x) => ImageOrder.fromJson(x))),
     createdAt: DateTime.parse(json["createdAt"]),
   );
 

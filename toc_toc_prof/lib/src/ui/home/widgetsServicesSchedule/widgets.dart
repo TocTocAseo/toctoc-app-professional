@@ -5,6 +5,7 @@ import 'package:toc_toc_prof/src/utils/colors.dart';
 import 'package:toc_toc_prof/src/utils/fonts.dart';
 import 'package:toc_toc_prof/src/utils/functions_utils.dart';
 import 'package:toc_toc_prof/src/utils/strings.dart';
+import 'package:transparent_image/transparent_image.dart';
 
 Widget itemService(String label,String textItem){
   return Row(
@@ -48,7 +49,7 @@ Widget itemListService(Order order, BuildContext context){
                 child: CircleAvatar(
                   radius: 35,
                   backgroundColor: Colors.grey.withOpacity(.3),
-                  child: validateUrl(order.client?.photoUrl??'null')?Container():Image.asset("assets/imgs/img_not_found.png",width: 30,),
+                  child: validateUrl(order.client?.photoUrl??'null')?userPhoto(order.client?.photoUrl):Image.asset("assets/imgs/img_not_found.png",width: 30,),
                 ),
               ),
               Expanded(
@@ -114,6 +115,22 @@ Widget itemListService(Order order, BuildContext context){
           ),
           const Divider()
         ],
+      ),
+    ),
+  );
+}
+Widget userPhoto(String? photo){
+  return Container(
+    child: ClipRRect(
+      borderRadius: const BorderRadius.all(Radius.circular(100)),
+      child: FadeInImage.memoryNetwork(
+        fit: BoxFit.fill,
+        placeholder: kTransparentImage,
+        image: photo??
+            'assets/imgs/ic_empty.png',
+        height: 80,
+        width: 80,
+
       ),
     ),
   );

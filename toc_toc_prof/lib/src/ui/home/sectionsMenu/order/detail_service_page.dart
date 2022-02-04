@@ -394,7 +394,7 @@ class _DetailServicePageState extends State<DetailServicePage> {
                           child: FadeInImage.memoryNetwork(
                             fit: BoxFit.fill,
                             placeholder: kTransparentImage,
-                            image: user.photoUrl ?? 'assets/imgs/ic_empty.png',
+                            image: widget.order.imageOrder?[0].image ?? 'assets/imgs/ic_empty.png',
                             height: 100,
                             width: 100,
                           ),
