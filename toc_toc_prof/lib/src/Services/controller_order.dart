@@ -46,10 +46,12 @@ class ControllerOrder extends GetxController {
         listOrderSchedule.value = listOrders;
         return listOrders;
       } else {
+        listOrderSchedule.value = [];
         isLoading.value = false;
         throw decodeJson['message'];
       }
     } else {
+      listOrderSchedule.value = [];
       isLoading.value = false;
       throw decodeJson['message'];
     }

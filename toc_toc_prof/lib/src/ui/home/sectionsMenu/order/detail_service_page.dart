@@ -56,10 +56,10 @@ class _DetailServicePageState extends State<DetailServicePage> {
                     children: [
                       itemHeaderClient(widget.order),
                       itemDataService(),
-                      ((widget.order.type ?? "") == "gang")
+                      ((widget.order.type ?? "") == "gang" && widget.order.imageOrder!.isNotEmpty)
                           ? gangImage()
                           : Container(),
-                      (widget.order.gifts?.length ?? 0) != 0
+                      ((widget.order.gifts?.length ?? 0) != 0 )
                           ? sectionOtherActivities(widget.order)
                           : Container(),
                       ((widget.order.comments ?? '') != '')
@@ -433,7 +433,7 @@ class _DetailServicePageState extends State<DetailServicePage> {
                     fontFamily: Fonts.fontSemiBold,
                     color: CustomColors.dark_blue_300),
               ),
-              listItemsExtraBenefits(order)
+            listItemsExtraBenefits(order)
             ],
           ),
         ),

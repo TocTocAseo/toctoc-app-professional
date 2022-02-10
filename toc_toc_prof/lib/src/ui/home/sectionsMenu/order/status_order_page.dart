@@ -7,7 +7,9 @@ import 'package:toc_toc_prof/src/Services/controller_order.dart';
 import 'package:toc_toc_prof/src/models/order.dart';
 import 'package:toc_toc_prof/src/models/order/status_tracking.dart';
 import 'package:toc_toc_prof/src/models/user.dart';
+import 'package:toc_toc_prof/src/ui/home/menuDrawer/home_page.dart';
 import 'package:toc_toc_prof/src/ui/home/sectionsMenu/order/comment_user.dart';
+import 'package:toc_toc_prof/src/ui/home/sectionsMenu/schedule_service_page.dart';
 import 'package:toc_toc_prof/src/ui/widgets/loading_progress.dart';
 import 'package:toc_toc_prof/src/ui/widgets/widgets_generic.dart';
 import 'package:toc_toc_prof/src/utils/colors.dart';
@@ -280,6 +282,7 @@ class _StatusOrderPageState extends State<StatusOrderPage> {
   void changeStatusTracking(StatusTracking tracking) {
     checkConnection().then((value) async {
       if (value) {
+
         Future callOrders = controllerOrder.changeStatusOrder(
             widget.order.client!.id!,
             widget.order.suborders![0].id.toString(),
@@ -314,11 +317,22 @@ class _StatusOrderPageState extends State<StatusOrderPage> {
 
   Future getSuborder(String idSuborder) async {
     checkConnection().then((value) async {
+
       Future callSubOrder = controllerOrder.getSuborder(idSuborder);
       await callSubOrder.then((response) {
         widget.order.suborders![0] = response[0];
         getServices();
         print(widget.order.suborders![0]);
+        if(widget.order.suborders![0].suborderStatus!.id ==5){
+          Navigator.pushAndRemoveUntil(
+            context,
+            MaterialPageRoute(
+              builder: (BuildContext context) => const HomePage(),
+            ),
+                (route) => false,
+          );
+         /// Navigator.pushReplacement(context, MaterialPageRoute(builder: (BuildContext context) => const ScheduleServicePage()));
+        }
         getStatusTracking();
       }, onError: (error) {
         showSnackBarError(error);

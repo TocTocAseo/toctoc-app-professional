@@ -186,6 +186,7 @@ class _CommentUserPage extends State<CommentUserPage> {
   Future sendComment(String id, String comment, BuildContext context) async {
     checkConnection().then((value) async {
       Future<bool> callComment = controllerOrder.userComment(id, comment);
+
       await callComment.then((value) => {sendRating(id, context)},
           onError: (error) {
         showSnackBarError(Strings.noComment);
@@ -198,7 +199,7 @@ class _CommentUserPage extends State<CommentUserPage> {
       Future<bool> callRating = controllerOrder.userRating(id, rateService);
       await callRating.then((value) => {showSnackBar(Strings.ratingAndComment),
       Future.delayed(const Duration(milliseconds: 1000), () {
-   Get.back();
+         Get.back();
         Get.back();
 
       })

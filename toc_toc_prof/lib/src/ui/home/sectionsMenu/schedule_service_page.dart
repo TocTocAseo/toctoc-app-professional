@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_zoom_drawer/flutter_zoom_drawer.dart';
 import 'package:get/get.dart';
+import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:toc_toc_prof/src/Services/controller_order.dart';
 import 'package:toc_toc_prof/src/Services/provider_notification.dart';
 import 'package:toc_toc_prof/src/Services/provider_on_boarding.dart';
@@ -34,6 +35,8 @@ class _ScheduleServicePageState extends State<ScheduleServicePage> {
   final controllerOnBoarding = Get.find<ProviderOnBoarding>();
   final _prefs = Preferences();
   var user = User.fromJson(jsonDecode(Preferences().dataUser));
+  RefreshController refreshController =
+  RefreshController(initialRefresh: false);
   bool shouldPop = false;
   @override
   void initState() {
@@ -44,7 +47,7 @@ class _ScheduleServicePageState extends State<ScheduleServicePage> {
   @override
   Widget build(BuildContext context) {
     singleton.contextGlobal = context;
-   if(!_prefs.tourShowed) ZoomDrawer.of(context)!.toggle();
+    if(!_prefs.tourShowed) ZoomDrawer.of(context)!.toggle();
     return Scaffold(
       body: WillPopScope(
         onWillPop: backHandle.callToast,
@@ -54,24 +57,24 @@ class _ScheduleServicePageState extends State<ScheduleServicePage> {
               Column(
                 children: [
                   appBarCustom(
-                      context,
-                      Strings.schedule,
-                      IconButton(
-                        icon: const Icon(
-                          Icons.menu,
-                          color: Colors.white,
-                        ),
-                        onPressed: () => ZoomDrawer.of(context)!.toggle(),
+                    context,
+                    Strings.schedule,
+                    IconButton(
+                      icon: const Icon(
+                        Icons.menu,
+                        color: Colors.white,
                       ),
-                      Obx((){
-                        return IconButton(
-                            icon: Image.asset("assets/imgs/"+controllerNotification.icon.value),
-                            onPressed: (){
-                              controllerNotification.icon.value = "ic_notification_white.png";
-                              pushPageCustom( const NotificationsPage());
-                              //controllerOnBoarding.dataMenu.value = getMenu().elementAt(2);
-                            });
-                      }),),
+                      onPressed: () => ZoomDrawer.of(context)!.toggle(),
+                    ),
+                    Obx((){
+                      return IconButton(
+                          icon: Image.asset("assets/imgs/"+controllerNotification.icon.value),
+                          onPressed: (){
+                            controllerNotification.icon.value = "ic_notification_white.png";
+                            pushPageCustom( const NotificationsPage());
+                            //controllerOnBoarding.dataMenu.value = getMenu().elementAt(2);
+                          });
+                    }),),
                   Container(
                     width: double.infinity,
                     margin: const EdgeInsets.all(15),
@@ -129,7 +132,25 @@ class _ScheduleServicePageState extends State<ScheduleServicePage> {
                         decoration: const BoxDecoration(
                             borderRadius: BorderRadius.all(Radius.circular(15)),
                             color: Colors.white),
-                        child: listItemsService()),
+                        child: SmartRefresher(
+                            enablePullDown: true,
+                            enablePullUp: false,
+                            footer: const ClassicFooter(
+                              loadingText: 'Cargando...',
+                              textStyle: TextStyle(
+                                  fontFamily: Fonts.fontSemiBold,
+                                  fontSize: 17,
+                                  color: CustomColors.dark_blue_300),
+                            ),
+                            header: const MaterialClassicHeader(
+                              color: CustomColors.white,
+                              backgroundColor: CustomColors.dark_blue_300,
+                            ),
+                            physics: const BouncingScrollPhysics(),
+                            controller: refreshController,
+                            onRefresh: _onRefresh,
+                            onLoading: _onLoading,
+                            child: listItemsService())),
                   )
                 ],
               ),
@@ -146,7 +167,7 @@ class _ScheduleServicePageState extends State<ScheduleServicePage> {
 
   Widget listItemsService() {
     return Obx(
-      () =>controllerOrder.listOrderSchedule.isEmpty?emptySchedule():ListView.builder(
+          () =>controllerOrder.listOrderSchedule.isEmpty?emptySchedule():ListView.builder(
         itemCount: controllerOrder.listOrderSchedule.length,
         physics: const BouncingScrollPhysics(),
         shrinkWrap: true,
@@ -174,4 +195,18 @@ class _ScheduleServicePageState extends State<ScheduleServicePage> {
     });
   }
 
+
+  /*Refresh list*/
+  void _onRefresh() async {
+    getServices();
+    refreshController.refreshCompleted();
+  }
+
+  /*Refresh list loading*/
+  void _onLoading() async {
+    await Future.delayed(Duration(milliseconds: 1000));
+    if (mounted)
+      refreshController.loadComplete();
+
+  }
 }
