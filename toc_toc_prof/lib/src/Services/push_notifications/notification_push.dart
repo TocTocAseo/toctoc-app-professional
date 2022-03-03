@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:toc_toc_prof/src/utils/preferences.dart';
 
 class NotificationsPushServices{
   static FirebaseMessaging messaging = FirebaseMessaging.instance;
@@ -27,6 +28,8 @@ class NotificationsPushServices{
    await Firebase.initializeApp();
    token = await FirebaseMessaging.instance.getToken();
    print( "Token: ${token} ==");
+   final prefs = Preferences();
+   prefs.tokenPush = token??"";
 
    //handler app en debug
     FirebaseMessaging.onBackgroundMessage(_openHandler);

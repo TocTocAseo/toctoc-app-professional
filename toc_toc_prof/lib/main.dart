@@ -14,10 +14,9 @@ import 'package:toc_toc_prof/src/ui/onBoarding/splash.dart';
 Future<void> main() async {
   //Push notifications
   WidgetsFlutterBinding.ensureInitialized();
+  await Preferences().initPrefs();
   await NotificationsPushServices.initializeApp();
 
-  WidgetsFlutterBinding.ensureInitialized();
-  await Preferences().initPrefs();
   final providerOnBoarding = ProviderOnBoarding();
 //  await providerOnBoarding.getAccessTokenApp();
   runApp(const MyApp());

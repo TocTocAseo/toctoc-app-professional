@@ -1,6 +1,7 @@
 import 'package:feature_discovery/feature_discovery.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:toc_toc_prof/main.dart';
 import 'package:toc_toc_prof/src/Services/provider_on_boarding.dart';
 import 'package:toc_toc_prof/src/models/data_menu.dart';
 import 'package:toc_toc_prof/src/ui/onBoarding/login.dart';
@@ -124,7 +125,10 @@ class _MenuPageState extends State<MenuPage> {
       onTap: () => openDialogCustom(context, "assets/imgs/ic_logout.png",
           Strings.logOutMessage, "", () => Get.back(), () async {
         await _prefs.clearPrefs();
-        await callAccessToken();
+        Navigator.of(context, rootNavigator: true).pushAndRemoveUntil(
+            MaterialPageRoute(builder: (context) => const MyApp()),
+                (Route<dynamic> route) => false);
+       // await callAccessToken();
       }),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

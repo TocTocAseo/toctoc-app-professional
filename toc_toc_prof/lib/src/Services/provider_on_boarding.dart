@@ -47,7 +47,7 @@ class ProviderOnBoarding extends GetxController {
       "iv": mapEncrypt['iv'],
       "platform": platformDevice(),
       "type": 'lc',
-      "pushToken": '',
+      "pushToken": _prefs.tokenPush.toString(),
       "version": '1.0.0',
     };
 
