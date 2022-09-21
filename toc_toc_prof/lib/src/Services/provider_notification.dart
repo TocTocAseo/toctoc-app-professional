@@ -44,6 +44,7 @@ class ProviderNotifications extends GetxController{
         throw decodeJson['message'];
       }
    }else{
+     listNotification.value = [];
      isLoading.value = false;
      throw decodeJson['message'];
    }
@@ -72,6 +73,7 @@ Future <int> deleteNotification (String id)async {
      isLoading.value = false;
      throw Strings.errorServeTimeOut;
    });
+   Map<String, dynamic> decodedJson = json.decode(response.body);
    if (response.statusCode ==200){
      return 200;
    }else {
