@@ -25,8 +25,8 @@ class _HistoryPageSpecificDatesState extends State<HistoryPageSpecificDates> {
   final controllerHistory = Get.put(ProviderHistory());
   //end day
   DateTime now = DateTime.now();
-  DateTime _startDate = DateTime.now();
-  DateTime _finishDate = DateTime.now();
+  DateTime? _startDate;
+  DateTime? _finishDate;
 
   @override
   Widget build(BuildContext context) {
@@ -121,10 +121,8 @@ class _HistoryPageSpecificDatesState extends State<HistoryPageSpecificDates> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                       formatDate(_startDate, 'yyyy-MM-dd', "es_CO") ==
-                           formatDate(now, 'yyyy-MM-dd', "es_CO")
-                          ? "Fecha inicio"
-                          : formatDate(_startDate, 'yyyy-MM-dd', "es_CO"),
+                      _startDate == null ? "Fecha inicio"
+                          : formatDate(_startDate!, 'yyyy-MM-dd', "es_CO"),
                       style: const TextStyle(
                           fontSize: 18,
                           fontFamily: Fonts.fontRegular,
@@ -144,7 +142,8 @@ class _HistoryPageSpecificDatesState extends State<HistoryPageSpecificDates> {
                 showDatePicker(
                         context: context,
                         initialDate:
-                            _startDate == null ? DateTime.now() : _startDate,
+                            //_startDate == null ? DateTime.now() : _startDate,
+                        DateTime.now(),
                         firstDate: DateTime(2020),
                         lastDate: DateTime.now())
                     .then((date) => {
@@ -187,10 +186,8 @@ class _HistoryPageSpecificDatesState extends State<HistoryPageSpecificDates> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      formatDate(_finishDate, 'yyyy-MM-dd', "es_CO") ==
-                          formatDate(now, 'yyyy-MM-dd', "es_CO")
-                          ? "Fecha final"
-                          : formatDate(_finishDate, 'yyyy-MM-dd', "es_CO"),
+                      _finishDate == null ? "Fecha final"
+                          : formatDate(_finishDate!, 'yyyy-MM-dd', "es_CO"),
                       style: const TextStyle(
                           fontSize: 18,
                           fontFamily: Fonts.fontRegular,
@@ -210,9 +207,10 @@ class _HistoryPageSpecificDatesState extends State<HistoryPageSpecificDates> {
                 showDatePicker(
                         context: context,
                         initialDate:
-                            _finishDate == null ? DateTime.now() : _finishDate,
-                        firstDate: _startDate,
-                        lastDate: DateTime.now()
+                         //   _finishDate == null ? DateTime.now() : _finishDate,
+                        DateTime.now(),
+                        firstDate:DateTime.now(),
+                        lastDate: DateTime.now().add(const Duration(days: 90))
                         // DateTime.now()
                         )
                     .then((date) => {
@@ -399,20 +397,13 @@ class _HistoryPageSpecificDatesState extends State<HistoryPageSpecificDates> {
   void actionDateHistory() {
     checkConnection().then((value) async {
       if (value) {
-        if (formatDate(_startDate, 'yyyy-MM-dd', "es_CO") ==
-            formatDate(now, 'yyyy-MM-dd', "es_CO") ||
-              formatDate(_finishDate, 'yyyy-MM-dd', "es_CO")==
-                  formatDate(now, 'yyyy-MM-dd', "es_CO")) {
-          showSnackBarError(Strings.noDate);
-        } else {
-          var startDate = formatDate(_startDate, 'yyyy-MM-dd', "es_CO");
-          var fisishDate = formatDate(_finishDate, 'yyyy-MM-dd', "es_CO");
-          Future<List<HistoryItems>?> getHistory = controllerHistory
-              .getHistoryOrder(context, startDate, fisishDate, "0", "10");
-          await getHistory.then((response) {}, onError: (error) {
-            showSnackBarError(error);
-          });
-        }
+        var startDate = formatDate(_startDate ?? DateTime.now(), 'yyyy-MM-dd', "es_CO");
+        var fisishDate = formatDate(_finishDate ?? DateTime.now(), 'yyyy-MM-dd', "es_CO");
+        Future<List<HistoryItems>?> getHistory = controllerHistory
+            .getHistoryOrder(context, startDate, fisishDate, "0", "10");
+        await getHistory.then((response) {}, onError: (error) {
+          showSnackBarError(error);
+        });
       } else {
         showSnackBarError(Strings.errorInternet);
       }
